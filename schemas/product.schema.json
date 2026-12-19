@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "colmeia-cti/schemas/product.schema.json",
+  "title": "Colmeia CTI product (YAML front-matter)",
+  "type": "object",
+  "required": ["id", "title", "cadence", "period", "audience", "status", "tlp", "produced_by", "reused", "knowledge_updates", "created"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^PRD-[0-9]{8}-[a-z0-9][a-z0-9-]{1,60}$"},
+    "title": {"type": "string", "minLength": 3, "maxLength": 200},
+    "cadence": {"enum": ["weekly", "monthly", "adhoc"]},
+    "period": {"type": "string", "minLength": 4},
+    "audience": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "status": {"enum": ["draft", "challenged", "approved", "published"]},
+    "tlp": {"enum": ["CLEAR", "GREEN", "AMBER", "AMBER+STRICT", "RED"]},
+    "produced_by": {
+      "type": "object",
+      "required": ["bee", "run"],
+      "additionalProperties": false,
+      "properties": {
+        "bee": {"type": "string"},
+        "run": {"type": "string"},
+        "task": {"type": "string"}
+      }
+    },
+    "reused": {"type": "array", "items": {"type": "string"}},
+    "knowledge_updates": {"type": "array", "items": {"type": "string"}},
+    "approved_by": {"type": "string"},
+    "approved_on": {"type": "string", "format": "date"},
+    "attachments": {"type": "array", "items": {"type": "string"}},
+    "created": {"type": "string", "format": "date"}
+  }
+}

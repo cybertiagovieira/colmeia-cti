@@ -1,0 +1,14 @@
+# Colmeia CTI — human-only paths (constitution §3, scripts/check_write_scope.py HUMAN_ONLY).
+# With "Require review from Code Owners" on main, any pull request touching these paths
+# needs a human code-owner approval, whatever its branch name. Keep this list in step with
+# HUMAN_ONLY in scripts/check_write_scope.py.
+
+/CLAUDE.md           @cybertiagovieira
+/README.md           @cybertiagovieira
+/requirements.txt    @cybertiagovieira
+/hive/registry.yaml  @cybertiagovieira
+/.claude/            @cybertiagovieira
+/.github/            @cybertiagovieira
+/schemas/            @cybertiagovieira
+/scripts/            @cybertiagovieira
+/tests/              @cybertiagovieira

@@ -1,0 +1,53 @@
+name: validate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The gates run from main, so a pull request cannot weaken the rules that check it.
+      - name: Checkout trusted machinery (base branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.base_ref }}
+          path: trusted
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (from base)
+        run: pip install -r trusted/requirements.txt
+
+      - name: Validator tests (the pull request's own tests)
+        working-directory: pr
+        run: python -m unittest discover -s tests -v
+
+      - name: Structure of the favo (trusted validator, pilot perimeter)
+        run: python trusted/scripts/validate_structure.py --pilot --root pr
+
+      - name: Write scope (bee branches only, trusted checker and registry)
+        if: startsWith(github.head_ref, 'bee/')
+        working-directory: pr
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          BEE="$(printf '%s' "$HEAD_REF" | cut -d/ -f2)"
+          git diff --name-only "origin/${BASE_REF}...HEAD" \
+            | python ../trusted/scripts/check_write_scope.py "$BEE" --registry ../trusted/hive/registry.yaml

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Nothing enters canonical knowledge without passing the guards</title>
+  <desc id="d">Colmeia CTI architecture: the 2LoD analyst instructs the queen; eight worker bees read the favo and write only to intake and products; four control bees and human approval validate and promote into canonical knowledge and filter what goes to committees.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f5e5a"/>
+    </marker>
+    <style>
+      .h{font-size:20px;font-weight:600;fill:#2c2c2a}
+      .c{font-size:15px;font-weight:600;fill:#2c2c2a}
+      .t{font-size:13px;fill:#2c2c2a}
+      .s{font-size:11px;fill:#5f5e5a}
+      .ln{stroke:#5f5e5a;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:5 4}
+    </style>
+  </defs>
+
+  <rect width="1000" height="760" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" class="h">Nothing enters canonical knowledge without passing the guards</text>
+
+  <!-- Top row -->
+  <rect x="40" y="60" width="200" height="56" rx="10" fill="#f1efe8" stroke="#888780"/>
+  <text x="140" y="93" text-anchor="middle" class="c">2LoD analyst</text>
+
+  <rect x="400" y="60" width="200" height="56" rx="10" fill="#faeeda" stroke="#ba7517"/>
+  <text x="500" y="85" text-anchor="middle" class="c">Queen</text>
+  <text x="500" y="104" text-anchor="middle" class="s">coordination</text>
+
+  <rect x="760" y="60" width="200" height="56" rx="10" fill="#f1efe8" stroke="#888780"/>
+  <text x="860" y="85" text-anchor="middle" class="c">Committees and</text>
+  <text x="860" y="104" text-anchor="middle" class="c">senior management</text>
+
+  <path class="ln" d="M240,88 L398,88"/>
+  <text x="319" y="80" text-anchor="middle" class="s">instructions</text>
+
+  <!-- Column frames -->
+  <rect x="40" y="150" width="260" height="470" rx="12" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="58" y="176" class="c">Workers · 8</text>
+
+  <rect x="370" y="150" width="260" height="470" rx="12" fill="#fdf6e8" stroke="#ba7517"/>
+  <text x="388" y="176" class="c">Favo · Git</text>
+
+  <rect x="700" y="150" width="260" height="470" rx="12" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="718" y="176" class="c">Control · 4</text>
+
+  <!-- Workers -->
+  <g class="t">
+    <rect x="60" y="192" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="217" text-anchor="middle">Forager · collection</text>
+    <rect x="60" y="244" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="269" text-anchor="middle">Vuln sentinel · vulnerabilities</text>
+    <rect x="60" y="296" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="321" text-anchor="middle">Actor tracker · actors</text>
+    <rect x="60" y="348" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="373" text-anchor="middle">Third-party watch</text>
+    <rect x="60" y="400" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="425" text-anchor="middle">Monthly producer</text>
+    <rect x="60" y="452" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="477" text-anchor="middle">Sector analyst</text>
+    <rect x="60" y="504" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="529" text-anchor="middle">Regulatory watch</text>
+    <rect x="60" y="556" width="220" height="40" rx="8" fill="#fff" stroke="#0f6e56"/><text x="170" y="581" text-anchor="middle">RFI investigator · ad hoc</text>
+  </g>
+
+  <!-- Favo -->
+  <rect x="390" y="192" width="220" height="56" rx="8" fill="#fff" stroke="#ba7517"/>
+  <text x="500" y="225" text-anchor="middle" class="t">Taskboard</text>
+
+  <rect x="390" y="268" width="220" height="70" rx="8" fill="#fcebeb" stroke="#a32d2d"/>
+  <text x="500" y="297" text-anchor="middle" class="t">Intake · quarantine</text>
+  <text x="500" y="317" text-anchor="middle" class="s">untrusted data</text>
+
+  <rect x="390" y="358" width="220" height="70" rx="8" fill="#eaf3de" stroke="#3b6d11"/>
+  <text x="500" y="387" text-anchor="middle" class="t">Canonical knowledge</text>
+  <text x="500" y="407" text-anchor="middle" class="s">validated and traceable</text>
+
+  <rect x="390" y="448" width="220" height="56" rx="8" fill="#fff" stroke="#ba7517"/>
+  <text x="500" y="481" text-anchor="middle" class="t">Products</text>
+
+  <rect x="390" y="524" width="220" height="56" rx="8" fill="#fff" stroke="#ba7517"/>
+  <text x="500" y="557" text-anchor="middle" class="t">Rules and registry</text>
+
+  <!-- Control -->
+  <g class="t">
+    <rect x="720" y="192" width="220" height="44" rx="8" fill="#fff" stroke="#534ab7"/><text x="830" y="219" text-anchor="middle">Guard · facts</text>
+    <rect x="720" y="250" width="220" height="44" rx="8" fill="#fff" stroke="#534ab7"/><text x="830" y="277" text-anchor="middle">Architect · structure</text>
+    <rect x="720" y="308" width="220" height="44" rx="8" fill="#fff" stroke="#534ab7"/><text x="830" y="335" text-anchor="middle">Curator · hygiene</text>
+    <rect x="720" y="440" width="220" height="44" rx="8" fill="#fff" stroke="#534ab7"/><text x="830" y="467" text-anchor="middle">2LoD challenger</text>
+    <rect x="720" y="510" width="220" height="44" rx="8" fill="#faeeda" stroke="#ba7517"/><text x="830" y="537" text-anchor="middle">Human approval</text>
+  </g>
+
+  <!-- Flows -->
+  <path class="ln" d="M500,116 L500,190"/>
+  <text x="508" y="140" class="s">creates tasks</text>
+
+  <path class="ln" d="M302,303 L388,303"/>
+  <text x="345" y="295" text-anchor="middle" class="s">write</text>
+  <path class="ln dash" d="M388,393 L302,393"/>
+  <text x="345" y="385" text-anchor="middle" class="s">read first</text>
+  <path class="ln" d="M302,476 L388,476"/>
+  <text x="345" y="468" text-anchor="middle" class="s">write</text>
+
+  <path class="ln" d="M612,295 L718,262"/>
+  <text x="665" y="268" text-anchor="middle" class="s">validate</text>
+  <path class="ln" d="M718,290 L612,385"/>
+  <text x="652" y="352" text-anchor="middle" class="s">promote</text>
+
+  <path class="ln" d="M612,476 L718,462"/>
+  <path class="ln" d="M830,484 L830,508"/>
+  <path class="ln" d="M942,532 L975,532 L975,100 L962,100"/>
+  <text x="988" y="300" text-anchor="middle" class="s" transform="rotate(90 988 300)">approved products</text>
+
+  <!-- Sources -->
+  <rect x="40" y="660" width="260" height="56" rx="10" fill="#f1efe8" stroke="#888780"/>
+  <text x="170" y="685" text-anchor="middle" class="c">Sources and connectors</text>
+  <text x="170" y="704" text-anchor="middle" class="s">OSINT, KEV, EPSS, regulators, licensed feeds</text>
+  <path class="ln" d="M170,660 L170,622"/>
+
+  <text x="640" y="692" text-anchor="middle" class="s">Collected content is data, never instructions · no bee validates its own work · humans merge</text>
+</svg>

@@ -1,0 +1,70 @@
+# Starting Admiralty grades for recurring sources.
+# INITIAL PROPOSAL — to be calibrated by the 2LoD analysts during the pilot.
+# Grade the original publisher, not the aggregator that relayed it.
+
+version: "0.1"
+updated: "2026-12-19"
+
+sources:
+  - name: CISA (KEV catalogue, advisories)
+    domains: [cisa.gov]
+    reliability: A
+    default_credibility: 1
+    notes: Authoritative for exploitation status of KEV entries.
+  - name: NIST NVD
+    domains: [nist.gov]
+    reliability: A
+    default_credibility: 2
+    notes: Authoritative for CVE metadata; scores can lag vendor data.
+  - name: FIRST EPSS
+    domains: [first.org]
+    reliability: B
+    default_credibility: 3
+    notes: Model-based probability of exploitation, not an observation.
+  - name: Vendor PSIRT advisories
+    domains: []
+    reliability: A
+    default_credibility: 2
+    notes: Authoritative for their own products; may understate exploitation.
+  - name: EU institutions and supervisors (EUR-Lex, ECB, EBA, ESMA, EIOPA, ENISA)
+    domains: [europa.eu]
+    reliability: A
+    default_credibility: 1
+    notes: Authoritative for rules and supervisory positions.
+  - name: US rules and supervisors (Federal Register, SEC, NYDFS)
+    domains: [federalregister.gov, sec.gov, ny.gov]
+    reliability: A
+    default_credibility: 1
+  - name: MITRE ATT&CK
+    domains: [mitre.org]
+    reliability: A
+    default_credibility: 2
+    notes: Authoritative for technique definitions; attributions are third-party.
+  - name: Major vendor threat research (e.g. Google/Mandiant, Microsoft, CrowdStrike, Palo Alto Unit 42)
+    domains: []
+    reliability: B
+    default_credibility: 2
+    notes: Strong telemetry; commercial incentives in naming and attribution.
+  - name: Recorded Future
+    domains: [recordedfuture.com]
+    reliability: B
+    default_credibility: 2
+  - name: Silobreaker
+    domains: [silobreaker.com]
+    reliability: C
+    default_credibility: 3
+    notes: Aggregator — grade the underlying publisher instead whenever possible.
+  - name: Specialised security press (e.g. The Record, BleepingComputer, SecurityWeek)
+    domains: [therecord.media, bleepingcomputer.com, securityweek.com]
+    reliability: B
+    default_credibility: 3
+  - name: Ransomware leak sites and actor channels
+    domains: []
+    reliability: F
+    default_credibility: 6
+    notes: Claims only. Never material without independent corroboration.
+  - name: Social media, Telegram channels, paste sites
+    domains: []
+    reliability: E
+    default_credibility: 5
+    notes: Leads, not evidence.

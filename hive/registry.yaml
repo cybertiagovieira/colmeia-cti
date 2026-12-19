@@ -1,0 +1,164 @@
+# Colmeia CTI — bee registry
+# writes: glob patterns matched with fnmatch ("*" also matches "/").
+# Enforced in CI by scripts/check_write_scope.py. Human-only paths are refused for every bee.
+# Changing this file is a human decision (pull request merged by a person).
+
+version: "0.1"
+updated: "2026-12-19"
+
+bees:
+  - id: queen
+    name: Queen
+    caste: queen
+    description: Receives instructions, decomposes them into tasks, dispatches bees, tracks progress and synthesises results.
+    value: Single entry point; nothing is lost between bees.
+    audience: [2LoD analyst]
+    cadence: continuous
+    triggers: [project-conversation]
+    skills: [queen-dispatch, hive-protocol]
+    connectors: [github]
+    writes: ["hive/taskboard/*", "hive/messages/*", "hive/decisions/*", "products/adhoc/*"]
+
+  - id: forager
+    name: Forager
+    caste: worker
+    description: Collects and normalises public threat signals and licensed-source items into the intake quarantine.
+    value: Coverage and de-duplication before analysis.
+    audience: [other bees]
+    cadence: weekly
+    triggers: [schedule]
+    skills: [hive-protocol, forager-intake]
+    connectors: [web, recorded-future, silobreaker]
+    writes: ["intake/*", "products/weekly/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: vuln-sentinel
+    name: Vulnerability sentinel
+    caste: worker
+    description: Tracks CVE, CISA KEV, FIRST EPSS and critical vendor advisories; prioritises by real exploitation.
+    value: Prioritisation by exploitation, not by CVSS alone.
+    audience: [CISO office, 1LoD operations, 2LoD]
+    cadence: weekly
+    triggers: [schedule]
+    skills: [hive-protocol, vuln-sentinel]
+    connectors: [web, recorded-future]
+    writes: ["intake/*", "products/weekly/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: actor-tracker
+    name: Actor tracker
+    caste: worker
+    description: Maintains threat-actor and campaign profiles relevant to financial services; issues event-driven geopolitical alerts.
+    value: Links threats to scenarios and to the Risk Appetite Framework.
+    audience: [CRO, SOC, Risk Committee]
+    cadence: weekly and on event
+    triggers: [schedule, api]
+    skills: [hive-protocol, actor-campaign-tracker]
+    connectors: [web, recorded-future, silobreaker]
+    writes: ["intake/*", "products/weekly/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: third-party-watch
+    name: Third-party watch
+    caste: worker
+    description: Adverse cyber news on critical providers (cloud, payments, core banking, market infrastructure) and on public counterparties in scope.
+    value: Early detection of concentration risk and cyber-driven credit risk.
+    audience: [TPRM, Senior Credit Officers]
+    cadence: weekly and on request
+    triggers: [schedule, api]
+    skills: [hive-protocol, third-party-watch]
+    connectors: [web, bitsight, recorded-future]
+    writes: ["intake/*", "products/weekly/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: monthly-producer
+    name: Monthly producer
+    caste: worker
+    description: Monthly AI, Cloud and Digital Assets briefings with a delta against the previous edition read from the favo.
+    value: Continuity between editions and fewer analyst hours per edition.
+    audience: [Group CRO, Risk Committee]
+    cadence: monthly
+    triggers: [schedule]
+    skills: [hive-protocol, monthly-ai-threat-intelligence-briefing, monthly-cloud-threat-briefing, monthly-digital-assets-crypto-risk-outlook]
+    connectors: [web]
+    writes: ["intake/*", "products/monthly/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: sector-analyst
+    name: Sector analyst
+    caste: worker
+    description: Sector Cyber Resilience & Credit Intelligence edition (Q01–Q15 framework).
+    value: Translates sector cyber risk into credit risk.
+    audience: [Senior Credit Officers, 1LoD]
+    cadence: monthly or on request
+    triggers: [schedule, api]
+    skills: [hive-protocol, "cyber-sectorial-intelligence:cyber-sectorial-analysis", "cyber-sectorial-intelligence:silobreaker-sectorial-analysis", q01-q15-coverage-check]
+    connectors: [web, silobreaker]
+    writes: ["intake/*", "products/monthly/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: reg-watch
+    name: Regulatory watch
+    caste: worker
+    description: Regulatory and supervisory watch — DORA, NIS2, ECB/SSM, EBA, ESMA, BIS/FSB, SEC, NYDFS.
+    value: Anticipates requirements and supervisory expectations.
+    audience: [Compliance, 2LoD, CRO]
+    cadence: weekly
+    triggers: [schedule]
+    skills: [hive-protocol, reg-watch]
+    connectors: [web]
+    writes: ["intake/*", "products/weekly/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: rfi-investigator
+    name: RFI investigator
+    caste: worker
+    description: Answers ad hoc requests for information and runs deep investigations, always starting from the favo.
+    value: Speed with traceability.
+    audience: [Senior management, committees, 1LoD]
+    cadence: on request
+    triggers: [project-conversation, api]
+    skills: [hive-protocol, deep-research]
+    connectors: [web, recorded-future, silobreaker]
+    writes: ["intake/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: guard
+    name: Guard
+    caste: control
+    description: Factual validation — sources, dates, corroboration, Admiralty grading, prompt-injection screening.
+    value: No fact without a verifiable source.
+    audience: [internal]
+    cadence: every pull request
+    triggers: [github-pull-request]
+    skills: [hive-protocol, guard-fact-validation]
+    connectors: [web, github]
+    writes: ["validation/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: architect
+    name: Architect
+    caste: control
+    description: Structural validation — schemas, metadata, taxonomies, product templates, duplicates — and promotion of approved drafts into canonical knowledge.
+    value: Knowledge that is searchable and comparable.
+    audience: [internal]
+    cadence: every pull request
+    triggers: [github-pull-request]
+    skills: [hive-protocol, architect-structure-validation, q01-q15-coverage-check]
+    connectors: [github]
+    writes: ["knowledge/*", "intake/*", "validation/reports/*", "hive/taskboard/*", "hive/messages/*"]
+
+  - id: challenger
+    name: 2LoD challenger
+    caste: control
+    description: Second-line challenge of premises, materiality and alignment with the Risk Appetite Framework before any committee product.
+    value: Conclusions that withstand the committee.
+    audience: [2LoD analyst]
+    cadence: before every committee product
+    triggers: [project-conversation]
+    skills: [hive-protocol, challenger-2lod]
+    connectors: [github]
+    writes: ["hive/taskboard/*", "hive/messages/*"]
+
+  - id: curator
+    name: Curator
+    caste: control
+    description: Knowledge hygiene — duplicates and aliases, expired review dates, index and lessons, periodic validation summary.
+    value: The favo does not rot.
+    audience: [internal]
+    cadence: weekly
+    triggers: [schedule]
+    skills: [hive-protocol, curator]
+    connectors: [github]
+    writes: ["knowledge/*", "intake/*", "validation/reports/*", "hive/decisions/*", "hive/taskboard/*", "hive/messages/*"]

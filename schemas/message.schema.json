@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "colmeia-cti/schemas/message.schema.json",
+  "title": "Colmeia CTI message between bees (YAML front-matter)",
+  "type": "object",
+  "required": ["id", "type", "from", "to", "subject", "created", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^MSG-[0-9]{8}-[a-z0-9][a-z0-9-]{1,60}$"},
+    "type": {"enum": ["request", "finding", "handoff", "challenge", "validation", "decision"]},
+    "from": {"type": "string"},
+    "to": {"type": "string"},
+    "task": {"type": "string"},
+    "subject": {"type": "string", "minLength": 3, "maxLength": 200},
+    "created": {"type": "string", "format": "date"},
+    "due": {"type": "string", "format": "date"},
+    "refs": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["open", "answered", "closed"]}
+  }
+}

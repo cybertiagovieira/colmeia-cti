@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "colmeia-cti/schemas/task.schema.json",
+  "title": "Colmeia CTI task (YAML front-matter)",
+  "type": "object",
+  "required": ["id", "title", "kind", "bee", "status", "requested_by", "created"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^TASK-[0-9]{8}-[a-z0-9][a-z0-9-]{1,60}$"},
+    "title": {"type": "string", "minLength": 3, "maxLength": 160},
+    "kind": {"enum": ["scheduled-weekly", "scheduled-monthly", "research", "validation", "adhoc"]},
+    "bee": {"type": "string"},
+    "status": {"enum": ["open", "doing", "blocked", "done", "cancelled"]},
+    "requested_by": {"enum": ["queen", "schedule", "api", "analyst"]},
+    "created": {"type": "string", "format": "date"},
+    "due": {"type": "string", "format": "date"},
+    "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "acceptance": {"type": "array", "items": {"type": "string"}}
+  }
+}

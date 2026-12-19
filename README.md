@@ -1,0 +1,70 @@
+# Colmeia CTI — pilot starter kit
+
+A kit for setting up the test version of the Cyber Threat Intelligence hive: a **favo** (shared knowledge in structured, versioned folders), a **queen** (coordination) and **12 specialised bees** that read before they produce and only write to canonical knowledge after validation.
+
+Architecture document: [Colmeia CTI — Reference architecture and pilot](https://claude.ai/artifact/88hNV4tcnMfLHsHgERX7z5) (copy in `docs/colmeia-cti-architecture.md`). Context of the conversation that started this project: `docs/conversation-context.md`.
+
+**In this folder (Hive):** the root `CLAUDE.md` holds the graphify rules and stays untouched. The hive constitution lives in `.claude/rules/hive-constitution.md`, which Claude Code loads at startup alongside `CLAUDE.md`.
+
+## What is in the kit
+
+| Path | Contents |
+| --- | --- |
+| `.claude/rules/hive-constitution.md` | Hive constitution: the laws every bee follows; Claude Code loads it automatically in every session |
+| `hive/project-instructions.md` | The queen's instructions, to paste into the project (Projects, beta) |
+| `hive/registry.yaml` | Registry of the 13 bees: role, cadence, skills, connectors and the folders they may write to |
+| `hive/schedule.md` | Cadences, triggers (calendar, GitHub, API) and network domains |
+| `hive/taskboard/` | Taskboard: `open/`, `doing/`, `done/` |
+| `hive/messages/` | Each bee's inbox |
+| `hive/decisions/` | Architecture decisions (ADRs) and lessons learned |
+| `intake/` | Quarantine: everything collected comes in here as a draft |
+| `knowledge/` | Validated canonical knowledge, by type |
+| `products/` | Weekly, monthly and ad hoc products |
+| `validation/` | Source reliability registry and periodic reports |
+| `schemas/` | JSON schemas for objects, tasks, messages and products |
+| `scripts/` | Structural validator and write-scope check |
+| `tests/` | Validator tests, with synthetic data |
+| `.claude/agents/` | Profiles of the 13 bees |
+| `.claude/skills/` | 4 base skills: common protocol, queen dispatch, factual validation, structural validation |
+| `.github/` | Pull request template, automatic check on every PR, and CODEOWNERS for human-only paths |
+| `docs/` | Architecture document, diagram, project reference and conversation context |
+
+## Getting started in 7 steps
+
+1. **Repository:** create a private `colmeia-cti` repository with this content. Protect the `main` branch: require a pull request, the `validate` check and code-owner review.
+2. **Claude GitHub App:** install it on the repository so cloud sessions can clone it and open pull requests.
+3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
+4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). Licensed API keys as environment secrets, never in the repository.
+5. **Connectors:** connect in claude.ai only the licensed connectors the pilot uses (e.g. Recorded Future, Bitsight).
+6. **First cycle:** ask the queen: *"Propose the forager's weekly scheduled task and the guard and architect tasks for every pull request, as described in hive/schedule.md."* Approve them before they are created.
+7. **Check:** after the first run, confirm the forager's pull request, the guard and architect verdicts and the green automatic check; then the promotion pull request into `knowledge/`.
+
+## Skills: what exists and what is missing
+
+- **In the kit:** `hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`.
+- **Already on the claude.ai account:** monthly AI, Cloud and Digital Assets briefings, `cyber-sectorial-analysis`, the `cyber-sectorial-intelligence` plugin, `q01-q15-coverage-check`, `deep-research`. Cloud threads load the skills enabled on the account.
+- **To build during the pilot:** `forager-intake`, `vuln-sentinel`, `actor-campaign-tracker`, `third-party-watch`, `reg-watch`, `challenger-2lod`, `curator`. Until they exist, the instructions in each bee's profile in `.claude/agents/` are enough for the pilot.
+
+## Life cycle of a knowledge object
+
+1. A bee proposes a draft in `intake/` in a pull request from the branch `bee/<bee>/<task>`.
+2. The guard (facts) and the architect (structure) give their verdicts on the pull request; the automatic check runs the validator.
+3. A human merges.
+4. The architect opens a promotion pull request that moves the object to `knowledge/<type>/` with `status: validated`.
+5. A human merges. Later runs read the object as canonical knowledge.
+
+## Validate locally
+
+```bash
+pip install -r requirements.txt
+python scripts/validate_structure.py --pilot              # validates the whole favo (TLP:CLEAR only)
+python scripts/check_write_scope.py forager intake/x.md   # confirms the bee writes where it may
+python -m unittest discover -s tests -v                   # validator tests
+```
+
+## Pilot data rules
+
+- Public information only, marked `TLP:CLEAR`; with `--pilot`, the validator rejects other markings.
+- No internal bank data: counterparty, supplier or intelligence-requirement lists reveal exposures and stay out of the pilot.
+- Keys and secrets never go in the repository.
+- Bees never change `CLAUDE.md`, `.claude/`, `schemas/`, `scripts/`, `.github/` or `hive/registry.yaml`: these are human-only paths, and the write-scope check fails if they try.
