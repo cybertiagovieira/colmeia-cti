@@ -49,7 +49,7 @@
 ## Open decisions
 
 1. Account and data perimeter: a personal account with public information only, or a corporate Team or Enterprise account.
-2. Where the favo lives: private GitHub recommended.
+2. Where the favo lives: private GitHub was recommended. **Decided 2026-12-19: public GitHub repository, `TLP:CLEAR` only.**
 3. Licensed sources in the pilot: Silobreaker, Recorded Future, Bitsight — only those with API or MCP use.
 4. First 3 bees: recommended forager; guard with architect; monthly producer (Cloud or AI).
 5. Scaling path: self-hosted Managed Agents recommended, subject to the DORA ICT third-party assessment.
@@ -58,7 +58,7 @@
 
 1. Run `graphify update .` in this folder to index the new files.
 2. `pip install -r requirements.txt` and `python -m unittest discover -s tests -v`.
-3. First commit and a private GitHub repository; install the Claude GitHub App; protect `main`.
+3. First commit and a GitHub repository (public, by decision of 2026-12-19); install the Claude GitHub App; protect `main`.
 4. Create the project (Projects, beta) with the repository and paste `hive/project-instructions.md` into its instructions.
 5. First cycle as in `hive/schedule.md`: weekly forager, with the guard and architect on every pull request.
 

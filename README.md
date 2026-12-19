@@ -31,7 +31,7 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 
 ## Getting started in 7 steps
 
-1. **Repository:** create a private `colmeia-cti` repository with this content. Protect the `main` branch: require a pull request, the `validate` check and code-owner review.
+1. **Repository:** the `colmeia-cti` repository on GitHub is **public** (decision of 2026-12-19): everything committed is world-readable, so only `TLP:CLEAR` content goes in. Protect the `main` branch: require a pull request, the `validate` check and code-owner review.
 2. **Claude GitHub App:** install it on the repository so cloud sessions can clone it and open pull requests.
 3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
 4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). Licensed API keys as environment secrets, never in the repository.
@@ -65,6 +65,7 @@ python -m unittest discover -s tests -v                   # validator tests
 ## Pilot data rules
 
 - Public information only, marked `TLP:CLEAR`; with `--pilot`, the validator rejects other markings.
+- The repository is public: tasks, lessons, products and the questions the hive asks are visible to anyone. Nothing that reveals the bank's interests goes in.
 - No internal bank data: counterparty, supplier or intelligence-requirement lists reveal exposures and stay out of the pilot.
 - Keys and secrets never go in the repository.
 - Bees never change `CLAUDE.md`, `.claude/`, `schemas/`, `scripts/`, `.github/` or `hive/registry.yaml`: these are human-only paths, and the write-scope check fails if they try.
