@@ -4,13 +4,20 @@ on:
   pull_request:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
+  # Keep the job id: branch protection requires the "validate" check.
   validate:
+    name: validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: Checkout the pull request
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,16 +38,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies (from base)
-        run: pip install -r trusted/requirements.txt
+      # Wheels only: no package build code runs. Hash checking is on whenever the file has hashes.
+      - name: Install trusted dependencies (from base, isolated environment)
+        run: |
+          python -m venv "$RUNNER_TEMP/trusted-venv"
+          "$RUNNER_TEMP/trusted-venv/bin/pip" install --quiet --only-binary=:all: -r trusted/requirements.txt
 
-      - name: Validator tests (the pull request's own tests)
-        working-directory: pr
-        run: python -m unittest discover -s tests -v
-
+      # The gates run BEFORE any code from the pull request, so that code cannot tamper
+      # with the trusted checkout or its environment on the runner's disk.
       - name: Structure of the favo (trusted validator, pilot perimeter)
-        run: python trusted/scripts/validate_structure.py --pilot --root pr
+        run: '"$RUNNER_TEMP/trusted-venv/bin/python" trusted/scripts/validate_structure.py --pilot --root pr'
 
+      # --no-renames: otherwise moving a human-only file into a bee folder hides the deletion.
       - name: Write scope (bee branches only, trusted checker and registry)
         if: startsWith(github.head_ref, 'bee/')
         working-directory: pr
@@ -49,5 +58,14 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           BEE="$(printf '%s' "$HEAD_REF" | cut -d/ -f2)"
-          git diff --name-only "origin/${BASE_REF}...HEAD" \
-            | python ../trusted/scripts/check_write_scope.py "$BEE" --registry ../trusted/hive/registry.yaml
+          git diff --name-only --no-renames "origin/${BASE_REF}...HEAD" \
+            | "$RUNNER_TEMP/trusted-venv/bin/python" ../trusted/scripts/check_write_scope.py "$BEE" --registry ../trusted/hive/registry.yaml
+
+      # Untrusted from here on: the pull request's own tests and dependencies, in their own environment.
+      - name: Validator tests (the pull request's own tests and dependencies)
+        if: success() || failure()
+        working-directory: pr
+        run: |
+          python -m venv "$RUNNER_TEMP/pr-venv"
+          "$RUNNER_TEMP/pr-venv/bin/pip" install --quiet --only-binary=:all: -r requirements.txt
+          "$RUNNER_TEMP/pr-venv/bin/python" -m unittest discover -s tests -v
