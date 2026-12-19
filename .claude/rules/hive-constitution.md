@@ -67,7 +67,7 @@ Write scopes are listed per bee in `hive/registry.yaml` and enforced in CI by `s
 2. Work on branch `bee/<bee-id>/<task-id>`; commit small, meaningful changes.
 3. Before opening the pull request, run:
    - `python scripts/validate_structure.py --pilot`
-   - `git diff --name-only origin/main...HEAD | python scripts/check_write_scope.py <bee-id>`
+   - `git diff --name-only --no-renames origin/main...HEAD | python scripts/check_write_scope.py <bee-id>`
 4. Open the pull request with `.github/pull_request_template.md`; move the task to `done/` in the same pull request.
 5. The **guard** posts a factual verdict and the **architect** a structural verdict as pull-request comments. CI runs the same validators. A human merges.
 6. The **architect** then opens a promotion pull request (`bee/architect/promote-<task-id>`) that moves approved drafts into `knowledge/`, sets `status: validated` and records both verdicts in `validated_by`. A human merges.

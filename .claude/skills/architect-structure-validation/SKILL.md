@@ -10,7 +10,7 @@ description: Structural validation and promotion by the Colmeia CTI architect be
 1. Run the deterministic checks (bee id from the head branch `bee/<bee-id>/...`):
    ```bash
    python scripts/validate_structure.py --pilot --json
-   git diff --name-only origin/main...HEAD | python scripts/check_write_scope.py <bee-id>
+   git diff --name-only --no-renames origin/main...HEAD | python scripts/check_write_scope.py <bee-id>
    ```
    Any error means REQUEST CHANGES.
 2. **Taxonomies.** ATT&CK ids exist and match the described behaviour; CVE ids are well formed; sector and geography labels match existing objects; TLP is present.
