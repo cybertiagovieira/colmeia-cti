@@ -114,7 +114,7 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 
 | Connector | Role in the hive | Phase | Notes |
 | --- | --- | --- | --- |
-| GitHub (native) | Favo: knowledge, products, pull request review, validation triggers | Pilot | Claude GitHub App installed on the private repository |
+| GitHub (native) | Favo: knowledge, products, pull request review, validation triggers | Pilot | Claude GitHub App installed on the repository (public in the pilot) |
 | Web search and fetch (native) | OSINT collection and source verification | Pilot | No setup |
 | Public sources through the environment's network | CISA KEV, FIRST EPSS, NVD, EUR-Lex, EBA, ECB, Federal Register | Pilot | Domains on the cloud environment's allowlist |
 | Silobreaker (API) | Collection and enrichment, already used in `cyber_fraud_intelligence` | Pilot if licensed | Not found in the connector directory: key as an environment secret or a custom MCP server |
@@ -160,7 +160,7 @@ Once the set stabilises, the skills and profiles are packaged into a `colmeia-ct
 
 - **Account:** a plan with Claude Code and access to Projects (beta). A corporate Team or Enterprise account is preferred; on a personal account, TLP:CLEAR only.
 - **Approvals:** Information Security and Data Protection, on the use of third-party AI and the data perimeter.
-- **Repository:** a private `colmeia-cti` repository created from the kit, with the Claude GitHub App installed and the main branch protected.
+- **Repository:** a `colmeia-cti` repository created from the kit, with the Claude GitHub App installed and the main branch protected. In the pilot it is public (decision of 2026-12-19), so it holds `TLP:CLEAR` content only.
 - **Cloud environment:** public-source domains on the allowlist; licensed API keys as environment secrets, never in the repository.
 - **Outside the pilot:** the bank's counterparty, supplier and intelligence-requirement lists. They reveal exposures and are confidential; use synthetic lists.
 
@@ -230,7 +230,7 @@ Once the set stabilises, the skills and profiles are packaged into a `colmeia-ct
 | Decision | Options | Recommendation |
 | --- | --- | --- |
 | Account and data perimeter | Personal account, public information only; or a corporate Team or Enterprise account | Corporate account; until then, TLP:CLEAR only |
-| Where the favo lives | Private GitHub, SharePoint or Notion | Private GitHub: versioning, pull request review and validation triggers |
+| Where the favo lives | GitHub (public or private), SharePoint or Notion | **Decided 2026-12-19:** public GitHub repository, `TLP:CLEAR` only. Move to a private repository before any non-public data enters the favo |
 | Licensed sources in the pilot | Silobreaker, Recorded Future, Bitsight | Only those already licensed for API or MCP use |
 | First 3 bees | Any combination from the catalogue | Forager; guard with architect; monthly producer (Cloud or AI) |
 | Target scaling path | Enterprise, Managed Agents, self-hosted Managed Agents or own SDK | Self-hosted Managed Agents, subject to the DORA ICT third-party assessment |

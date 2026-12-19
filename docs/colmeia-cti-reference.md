@@ -2,11 +2,11 @@
 
 **Status:** proposed architecture and pilot kit v0.1, 2026-12-19. Full document: [Colmeia CTI — Reference architecture and pilot](https://claude.ai/artifact/88hNV4tcnMfLHsHgERX7z5) (local copy: `docs/colmeia-cti-architecture.md`).
 
-**Where the work lives:** local folder `C:\Users\tivie\Documents\Hive` (Claude Code, Git repository with no commits yet). The hive constitution is in `.claude/rules/hive-constitution.md`; the root `CLAUDE.md` holds the graphify rules. The context of the originating conversation is in `docs/conversation-context.md`.
+**Where the work lives:** local folder `C:\Users\tivie\Documents\Hive` (Claude Code, Git repository pushed to the public GitHub repository `cybertiagovieira/colmeia-cti`). The hive constitution is in `.claude/rules/hive-constitution.md`; the root `CLAUDE.md` holds the graphify rules. The context of the originating conversation is in `docs/conversation-context.md`.
 
 ## Architecture decisions (ADR-0001, proposed)
 
-- **Favo:** a private Git repository, `colmeia-cti`, with structured folders (Markdown with YAML metadata, JSON schemas). It is the single source of truth and the shared memory.
+- **Favo:** a Git repository on GitHub, `colmeia-cti`, public in the pilot (decision of 2026-12-19), with structured folders (Markdown with YAML metadata, JSON schemas). It is the single source of truth and the shared memory.
 - **Queen:** a Claude project (Projects, beta) with instructions and memory; she coordinates, decomposes, dispatches and synthesises, and keeps no knowledge herself.
 - **Bees:** profiles in `.claude/agents/` that wrap domain skills in the common protocol; they run as project threads and scheduled tasks (calendar, GitHub events, API).
 - **Coordination by stigmergy:** a taskboard and inboxes in the favo. Synchronous debate only in interactive agent teams.
@@ -48,4 +48,5 @@
 
 - 6 weeks, public information only (TLP:CLEAR); starts with the forager, the guard with the architect, and the monthly producer.
 - The bank's counterparty, supplier and intelligence-requirement lists stay out of the pilot.
-- Open decisions: account and data perimeter; where the favo lives (private GitHub recommended); licensed sources in the pilot (Silobreaker, Recorded Future, Bitsight); first 3 bees; scaling path.
+- Open decisions: account and data perimeter; licensed sources in the pilot (Silobreaker, Recorded Future, Bitsight); first 3 bees; scaling path.
+- Decided 2026-12-19: the favo lives in a public GitHub repository, so only `TLP:CLEAR` content goes in.
