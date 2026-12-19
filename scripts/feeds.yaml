@@ -1,0 +1,228 @@
+# Colmeia CTI — free OSINT feeds collected by scripts/collect_feeds.py
+# Human-only (scripts/*): a bee cannot change what CI fetches.
+# Grades are starting Admiralty grades, aligned with validation/source-registry.yaml.
+# Every feed is public and needs no key or licence. NVD_API_KEY (free) is optional.
+# lane -> handoff: vulnerabilities and advisories -> vuln-sentinel, threat-research and
+# national-cert -> actor-tracker, regulation -> reg-watch, press -> forager (triage),
+# ransomware-claims -> third-party-watch.
+
+version: "0.1"
+updated: "2026-12-19"
+
+defaults:
+  window_days: 14
+  max_items_per_feed: 40
+  timeout_seconds: 30
+  max_bytes: 25000000
+
+# Terms that mark an item as relevant (case-insensitive, whole words). Items tagged both
+# finance and cyber rank first in SUMMARY.md; the bees still judge relevance.
+finance_terms: [bank, banks, banking, financial, finance, fintech, payment, payments, swift,
+  card, cards, atm, crypto, cryptocurrency, stablecoin, stock, trading, broker, insurer, insurance,
+  credit, lending, fraud, "market infrastructure", clearing, settlement, ecb, eba, esma, fsb,
+  "central bank", nydfs, dora]
+cyber_terms: [cyber, cybersecurity, ransomware, malware, vulnerability, vulnerabilities, exploit,
+  exploited, "zero-day", breach, hack, hacked, hackers, phishing, ddos, outage, incident, intrusion,
+  espionage, apt, "threat actor", "threat actors", cyberattack, cyberattacks, "operational resilience", ict, dora, nis2,
+  "third-party", "supply chain", cloud, "artificial intelligence", deepfake, credential, credentials]
+
+feeds:
+  # --- Vulnerabilities -------------------------------------------------------
+  - id: cisa-kev
+    kind: kev
+    name: CISA Known Exploited Vulnerabilities catalogue
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    publisher: CISA
+    reliability: A
+    credibility: 1
+    lane: vulnerabilities
+
+  - id: nvd-critical
+    kind: nvd
+    name: NIST NVD, critical CVEs published in the window
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0
+    publisher: NIST NVD
+    reliability: A
+    credibility: 2
+    lane: vulnerabilities
+    queries:
+      - {cvssV3Severity: CRITICAL}
+      - {cvssV4Severity: CRITICAL}
+
+  - id: first-epss
+    kind: epss
+    name: FIRST EPSS scores for the CVEs above
+    url: https://api.first.org/data/v1/epss
+    publisher: FIRST
+    reliability: B
+    credibility: 3
+    lane: vulnerabilities
+
+  # --- Advisories and national CERTs -----------------------------------------
+  - id: cisa-advisories
+    kind: rss
+    name: CISA cybersecurity advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    publisher: CISA
+    reliability: A
+    credibility: 2
+    lane: advisories
+
+  - id: cisa-news
+    kind: rss
+    name: CISA news
+    url: https://www.cisa.gov/news.xml
+    publisher: CISA
+    reliability: A
+    credibility: 2
+    lane: national-cert
+
+  - id: ncsc-uk
+    kind: rss
+    name: UK NCSC news, blogs and reports
+    url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+    publisher: NCSC (UK)
+    reliability: A
+    credibility: 2
+    lane: national-cert
+
+  - id: cert-fr
+    kind: rss
+    name: CERT-FR alerts and advisories
+    url: https://www.cert.ssi.gouv.fr/feed/
+    publisher: CERT-FR (ANSSI)
+    reliability: A
+    credibility: 2
+    lane: national-cert
+
+  # --- Regulators and supervisors --------------------------------------------
+  - id: ecb-press
+    kind: rss
+    name: ECB press releases
+    url: https://www.ecb.europa.eu/rss/press.html
+    publisher: European Central Bank
+    reliability: A
+    credibility: 1
+    lane: regulation
+
+  - id: ssm-press
+    kind: rss
+    name: ECB Banking Supervision press releases
+    url: https://www.bankingsupervision.europa.eu/rss/press.html
+    publisher: ECB Banking Supervision
+    reliability: A
+    credibility: 1
+    lane: regulation
+
+  - id: eba
+    kind: rss
+    name: European Banking Authority news
+    url: https://www.eba.europa.eu/rss.xml
+    publisher: EBA
+    reliability: A
+    credibility: 1
+    lane: regulation
+
+  - id: esma
+    kind: rss
+    name: ESMA news
+    url: https://www.esma.europa.eu/rss.xml
+    publisher: ESMA
+    reliability: A
+    credibility: 1
+    lane: regulation
+
+  - id: fsb
+    kind: rss
+    name: Financial Stability Board publications
+    url: https://www.fsb.org/feed/
+    publisher: FSB
+    reliability: A
+    credibility: 1
+    lane: regulation
+
+  - id: bis-press
+    kind: rss
+    name: BIS press releases
+    url: https://www.bis.org/doclist/all_pressrels.rss
+    publisher: BIS
+    reliability: A
+    credibility: 1
+    lane: regulation
+
+  - id: federal-register
+    kind: federal-register
+    name: US Federal Register documents on cybersecurity
+    url: https://www.federalregister.gov/api/v1/documents.json
+    publisher: US Federal Register
+    reliability: A
+    credibility: 1
+    lane: regulation
+    term: cybersecurity
+
+  # --- Vendor threat research ------------------------------------------------
+  - id: microsoft-security
+    kind: rss
+    name: Microsoft Security blog
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+    publisher: Microsoft
+    reliability: B
+    credibility: 2
+    lane: threat-research
+
+  - id: unit42
+    kind: rss
+    name: Palo Alto Networks Unit 42
+    url: https://unit42.paloaltonetworks.com/feed/
+    publisher: Palo Alto Networks Unit 42
+    reliability: B
+    credibility: 2
+    lane: threat-research
+
+  # --- Specialised security press --------------------------------------------
+  - id: the-record
+    kind: rss
+    name: The Record by Recorded Future News
+    url: https://therecord.media/feed
+    publisher: The Record
+    reliability: B
+    credibility: 3
+    lane: press
+
+  - id: bleepingcomputer
+    kind: rss
+    name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    publisher: BleepingComputer
+    reliability: B
+    credibility: 3
+    lane: press
+
+  - id: securityweek
+    kind: rss
+    name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+    publisher: SecurityWeek
+    reliability: B
+    credibility: 3
+    lane: press
+
+  - id: krebsonsecurity
+    kind: rss
+    name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+    publisher: Krebs on Security
+    reliability: B
+    credibility: 3
+    lane: press
+
+  # --- Ransomware leak-site claims (aggregates only) --------------------------
+  # Claims, not facts (law 6). Victim names are not republished in the public snapshot.
+  - id: ransomware-live
+    kind: ransomware-live
+    name: ransomware.live recent leak-site claims (aggregated)
+    url: https://api.ransomware.live/v2/recentvictims
+    publisher: ransomware.live (relaying leak sites)
+    reliability: F
+    credibility: 6
+    lane: ransomware-claims

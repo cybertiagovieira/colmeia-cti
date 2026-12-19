@@ -8,7 +8,8 @@ Create each scheduled task inside the hive project, so it runs as a thread with 
 
 | Bee | Cadence | Trigger | Cron or filter | Saved prompt (summary) |
 | --- | --- | --- | --- | --- |
-| forager | Weekly, Monday 06:37 | Schedule | `CRON_TZ=Europe/Lisbon 37 6 * * 1` | Weekly collection since the last run |
+| collect-feeds (GitHub Actions, not a bee) | Daily 05:23 UTC | Actions schedule; manual *Run workflow* | `23 5 * * *` (UTC) | Free OSINT snapshot to the `feeds` branch (ADR-0002) |
+| forager | Weekly, Monday 06:37 | Schedule | `CRON_TZ=Europe/Lisbon 37 6 * * 1` | Weekly collection since the last run, starting from the `feeds` snapshot |
 | vuln-sentinel | Weekly, Monday 08:13 | Schedule | `CRON_TZ=Europe/Lisbon 13 8 * * 1` | Vulnerability watch; read forager handoffs |
 | reg-watch | Weekly, Tuesday 07:19 | Schedule | `CRON_TZ=Europe/Lisbon 19 7 * * 2` | Regulatory and supervisory watch |
 | actor-tracker | Weekly, Wednesday 07:23; alerts on event | Schedule + API | `CRON_TZ=Europe/Lisbon 23 7 * * 3` | Actor and campaign watch; alert from fire payload |
@@ -30,7 +31,7 @@ Create each scheduled task inside the hive project, so it runs as a thread with 
 
 ## Network (cloud environment, Limited access)
 
-Add these domains for scripts and direct API calls made from the environment. Keep *Allow package managers* checked so `pip install -r requirements.txt` works.
+Routine runs read the `feeds` branch snapshot through git, which the environment already reaches, so they no longer depend on this list (ADR-0002). Add these domains so bees can also open original pages for detail; the first forager run found `www.cisa.gov` refused by the proxy until it is listed. Keep *Allow package managers* checked so `pip install -r requirements.txt` works, and add `raw.githubusercontent.com` as the fallback route to the snapshot.
 
 | Domain | Use |
 | --- | --- |
