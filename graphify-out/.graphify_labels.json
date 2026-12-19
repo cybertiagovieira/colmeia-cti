@@ -1,1 +1,17 @@
-{"0": "Bee Profiles and Products", "1": "Architecture Doc Concepts", "2": "Write-Scope Checker", "3": "Structure Validator", "4": "CI Validation Workflow", "5": "Architecture Diagram", "6": "Platform Mapping and ADR", "7": "Bee Registry Schema", "8": "Valid Test Fixtures", "9": "Source Registry", "10": "Pull Request Template", "11": "Knowledge Object Template", "12": "Self-Validation Fixtures", "13": "Misfiled Message Fixture", "14": "Bad Task Id Fixture", "15": "Wrong Status Fixture", "16": "Misplaced Actor Fixture"}
+{
+  "0": "Bee Profiles and Products",
+  "3": "Structure Validator",
+  "4": "CI Validation Workflow",
+  "5": "Architecture Diagram",
+  "6": "Platform Mapping and ADR",
+  "7": "Bee Registry Schema",
+  "8": "Valid Test Fixtures",
+  "9": "Source Registry",
+  "10": "Pull Request Template",
+  "11": "Knowledge Object Template",
+  "12": "Self-Validation Fixtures",
+  "13": "Misfiled Message Fixture",
+  "14": "Bad Task Id Fixture",
+  "15": "Wrong Status Fixture",
+  "16": "Misplaced Actor Fixture"
+}
