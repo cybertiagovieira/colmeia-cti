@@ -365,6 +365,8 @@ def validate(root: Path, pilot: bool = False, today: dt.date | None = None) -> R
 
     known = {i for area in ids.values() for i in area}
     for rel, fld, ref in refs:
+        if ref.startswith(("http://", "https://")):
+            continue  # external references are the guard's to check
         if "/" in ref or ref.endswith(".md"):
             target = (root / ref).resolve()
             if not target.is_relative_to(root):
