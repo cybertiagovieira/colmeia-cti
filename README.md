@@ -22,7 +22,7 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | `products/` | Weekly, monthly and ad hoc products |
 | `validation/` | Source reliability registry and periodic reports |
 | `schemas/` | JSON schemas for objects, tasks, messages and products |
-| `scripts/` | Structural validator, write-scope check, shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
+| `scripts/` | Structural validator, write-scope check, knowledge index builder (`build_index.py`), shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
 | `tests/` | Validator and collector tests, with synthetic data (no network) |
 | `SECURITY.md` | How to report a vulnerability, and the controls that protect the hive |
 | `.claude/agents/` | Profiles of the 13 bees |
@@ -71,7 +71,8 @@ Bees read it without web access: `git fetch --depth=1 origin feeds && git show o
 pip install -r requirements.txt                           # hash-pinned
 python scripts/validate_structure.py --pilot              # validates the whole favo (TLP:CLEAR only)
 python scripts/check_write_scope.py forager intake/x.md   # confirms the bee writes where it may
-python -m unittest discover -s tests -v                   # validator and collector tests (offline)
+python scripts/build_index.py --check                     # knowledge/INDEX.md matches the objects (drop --check to rebuild)
+python -m unittest discover -s tests -v                   # validator, index and collector tests (offline)
 python scripts/collect_feeds.py --out /tmp/feeds          # a live snapshot, as CI makes it
 ```
 
