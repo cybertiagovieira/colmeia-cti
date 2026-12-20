@@ -61,6 +61,26 @@ jobs:
           git diff --name-only --no-renames "origin/${BASE_REF}...HEAD" \
             | "$RUNNER_TEMP/trusted-venv/bin/python" ../trusted/scripts/check_write_scope.py "$BEE" --registry ../trusted/hive/registry.yaml
 
+      # Warning only: a stale index never fails the job. Trusted builder from base, run before any
+      # pull-request code. Its output quotes pull-request text, so workflow commands are paused.
+      - name: Knowledge index is current (trusted builder, warning only)
+        if: success() || failure()
+        run: |
+          if [ ! -f trusted/scripts/build_index.py ]; then
+            echo "::notice::scripts/build_index.py is not on the base branch yet: index check skipped"
+            exit 0
+          fi
+          token="$("$RUNNER_TEMP/trusted-venv/bin/python" -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::${token}"
+          status=0
+          "$RUNNER_TEMP/trusted-venv/bin/python" trusted/scripts/build_index.py --check --root pr || status=$?
+          echo "::${token}::"
+          if [ "$status" -eq 1 ]; then
+            echo "::warning file=knowledge/INDEX.md::knowledge/INDEX.md is out of date: run python scripts/build_index.py and commit the result"
+          elif [ "$status" -ne 0 ]; then
+            echo "::warning file=knowledge/INDEX.md::the knowledge index could not be checked (exit ${status}): see the step log"
+          fi
+
       # Untrusted from here on: the pull request's own tests and dependencies, in their own environment.
       - name: Validator tests (the pull request's own tests and dependencies)
         if: success() || failure()
