@@ -24,3 +24,23 @@ review_by: 2027-03-19
 ## Summary
 
 Synthetic proposed update used only by the validator tests.
+
+## Facts
+
+- Synthetic fact. [1]
+
+## Inferences
+
+- Synthetic inference.
+
+## Uncertainties
+
+- Synthetic uncertainty.
+
+## 2LoD implications
+
+- **Operational vulnerability:** synthetic.
+
+## Change log
+
+- 2026-12-19: created for the validator tests.

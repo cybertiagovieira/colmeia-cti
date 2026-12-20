@@ -1,11 +1,16 @@
 {
-  "0": "validate_structure.py",
-  "1": "check_write_scope.py",
-  "2": "bees",
-  "3": "steps",
-  "4": "Report",
-  "5": "validate.yml",
-  "6": "sources",
-  "7": "ValidateStructureTests",
-  "8": "WriteScopeTests"
+  "1": "Bee catalogue (queen, 8 workers, 4 control bees)",
+  "2": "check_write_scope.py",
+  "17": "collect_feeds.py",
+  "18": "publish",
+  "19": "feeds",
+  "20": "updates",
+  "21": "Colmeia CTI pilot starter kit",
+  "22": "Colmeia CTI Reference architecture and pilot",
+  "23": "ValidateStructureTests",
+  "24": "Coordination by stigmergy",
+  "25": "Validation gates in series",
+  "26": "Connectors needed",
+  "27": "settings.json",
+  "28": "payload.sh"
 }

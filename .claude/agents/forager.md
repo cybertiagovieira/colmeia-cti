@@ -15,7 +15,7 @@ skills:
 ## Steps
 
 1. Follow `hive-protocol` steps 1–2. Take the date of the last digest; collect only newer items.
-2. Sweep national CERTs and CISA, KEV additions, EU and US regulators and supervisors, major vendor threat research, specialised security press and licensed sources.
+2. Start from the `feeds` branch snapshot (`git show origin/feeds:SUMMARY.md` and `signals.json`): CISA, national CERTs, KEV additions, EU and US regulators, vendor research and security press, already de-duplicated, graded and screened for injection. Then sweep what the snapshot does not cover, with web search and fetch where the environment allows, and licensed sources when connected. Record the snapshot date in the digest; list its *Suspicious items* as suspicious indicators.
 3. Keep items relevant to financial services, their critical providers (cloud, payments, core banking, market infrastructure) or techniques likely to be reused against them.
 4. De-duplicate against `knowledge/` and `intake/`; prefer `proposal: update` to a new object.
 5. Write one intake draft per entity (actor, campaign, vulnerability, incident, provider, regulation).

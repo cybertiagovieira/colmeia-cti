@@ -22,16 +22,17 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | `products/` | Weekly, monthly and ad hoc products |
 | `validation/` | Source reliability registry and periodic reports |
 | `schemas/` | JSON schemas for objects, tasks, messages and products |
-| `scripts/` | Structural validator and write-scope check |
-| `tests/` | Validator tests, with synthetic data |
+| `scripts/` | Structural validator, write-scope check, shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
+| `tests/` | Validator and collector tests, with synthetic data (no network) |
+| `SECURITY.md` | How to report a vulnerability, and the controls that protect the hive |
 | `.claude/agents/` | Profiles of the 13 bees |
 | `.claude/skills/` | 4 base skills: common protocol, queen dispatch, factual validation, structural validation |
-| `.github/` | Pull request template, automatic check on every PR, and CODEOWNERS for human-only paths |
+| `.github/` | Pull request template, the `validate` check on every PR, the daily `collect-feeds` workflow, Dependabot, and CODEOWNERS for human-only paths |
 | `docs/` | Architecture document, diagram, project reference and conversation context |
 
 ## Getting started in 7 steps
 
-1. **Repository:** the `colmeia-cti` repository on GitHub is **public** (decision of 2026-12-19): everything committed is world-readable, so only `TLP:CLEAR` content goes in. Protect the `main` branch: require a pull request, the `validate` check and code-owner review.
+1. **Repository:** the `colmeia-cti` repository on GitHub is **public** (decision of 2026-12-19): everything committed is world-readable, so only `TLP:CLEAR` content goes in. Protect the `main` branch: require a pull request and the `validate` check, and don't let admins bypass them. While the project has one owner, require no approvals, because GitHub doesn't let a pull request's author approve it. Turn on code-owner review once a second reviewer joins.
 2. **Claude GitHub App:** install it on the repository so cloud sessions can clone it and open pull requests.
 3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
 4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). Licensed API keys as environment secrets, never in the repository.
@@ -53,13 +54,25 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 4. The architect opens a promotion pull request that moves the object to `knowledge/<type>/` with `status: validated`.
 5. A human merges. Later runs read the object as canonical knowledge.
 
+## Free OSINT feeds (no paid sources)
+
+The cloud environment can block news and agency sites (the first forager run was blocked this way: see `hive/decisions/ADR-0002-free-osint-feeds-branch.md`). GitHub Actions can reach them, so `.github/workflows/collect-feeds.yml` runs `scripts/collect_feeds.py` every day at 05:23 UTC and publishes a snapshot to the **`feeds` branch**, which is never merged into `main`:
+
+- **Vulnerabilities:** CISA KEV additions and NVD critical CVEs, with FIRST EPSS and a P1–P3 triage tier; the full KEV catalogue for lookups.
+- **Signals:** CISA, UK NCSC and CERT-FR; ECB, ECB Banking Supervision, EBA, ESMA, FSB, BIS and the US Federal Register; Microsoft and Unit 42 research; The Record, BleepingComputer, SecurityWeek and Krebs on Security. Each item carries its Admiralty grade, a finance and cyber relevance tag and the bee it goes to.
+- **Ransomware claims:** counts by group and country from ransomware.live (F6, unverified), without victim names.
+- **Safety:** every string is cleaned and screened for prompt injection, and flagged items are listed under *Suspicious items*.
+
+Bees read it without web access: `git fetch --depth=1 origin feeds && git show origin/feeds:SUMMARY.md`. To add a feed, add it to `scripts/feeds.yaml` in a pull request (human-only). Run the workflow by hand from the Actions tab (*collect-feeds → Run workflow*) once it is on `main`.
+
 ## Validate locally
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt                           # hash-pinned
 python scripts/validate_structure.py --pilot              # validates the whole favo (TLP:CLEAR only)
 python scripts/check_write_scope.py forager intake/x.md   # confirms the bee writes where it may
-python -m unittest discover -s tests -v                   # validator tests
+python -m unittest discover -s tests -v                   # validator and collector tests (offline)
+python scripts/collect_feeds.py --out /tmp/feeds          # a live snapshot, as CI makes it
 ```
 
 ## Pilot data rules
@@ -68,4 +81,5 @@ python -m unittest discover -s tests -v                   # validator tests
 - The repository is public: tasks, lessons, products and the questions the hive asks are visible to anyone. Nothing that reveals the bank's interests goes in.
 - No internal bank data: counterparty, supplier or intelligence-requirement lists reveal exposures and stay out of the pilot.
 - Keys and secrets never go in the repository.
-- Bees never change `CLAUDE.md`, `.claude/`, `schemas/`, `scripts/`, `.github/` or `hive/registry.yaml`: these are human-only paths, and the write-scope check fails if they try.
+- Bees never change `CLAUDE.md`, `.claude/`, `schemas/`, `scripts/`, `tests/`, `.github/`, `docs/`, `hive/registry.yaml`, `hive/schedule.md`, any `README.md` or `TEMPLATE.md`: these are human-only paths (full list in `scripts/check_write_scope.py`), and the write-scope check fails if they try.
+- The validator also refuses credentials, unexpected file types, future dates and knowledge objects without their body sections, and flags instruction-like text for the guard. See `SECURITY.md`.

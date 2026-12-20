@@ -1,0 +1,26 @@
+# Security policy
+
+Colmeia CTI is a public, `TLP:CLEAR` pilot: everything in this repository is world-readable, and nothing internal to any bank belongs here.
+
+## Reporting a vulnerability
+
+Use **Security → Report a vulnerability** on the repository page (GitHub private vulnerability reporting). Please do not open a public issue for a weakness in the hive's gates, workflows or collector. Expect an answer within a week; this is a side project with one maintainer.
+
+## What protects the hive
+
+| Threat | Control |
+| --- | --- |
+| A bee (or a forged `bee/…` branch) rewrites the rules it runs under | Human-only paths in `scripts/check_write_scope.py`, mirrored in `.github/CODEOWNERS`; the check runs in CI from `main`, with `--no-renames` so a moved file cannot hide its deletion |
+| A pull request weakens the validators that judge it | CI runs the validator, the write-scope check and their dependencies from the base branch, **before** any code from the pull request, each in its own virtual environment |
+| Unreviewed changes reach `main` | Branch protection: pull request and the `validate` check required, no admin bypass, a human merges |
+| Credentials in the repository | GitHub secret scanning with push protection; the validator refuses credential patterns in every hive area (`scripts/hive_safety.py`) |
+| Prompt injection through collected content (law 3) | The collector strips markup and hidden characters and flags instruction-like text; the validator flags it in drafts and products for the guard; bees treat all collected text as data |
+| Supply-chain compromise of CI | Actions pinned by commit SHA; Python dependencies pinned with hashes and installed as wheels only; Dependabot with a 7-day cooldown; workflows audited with [zizmor](https://docs.zizmor.sh) |
+| Over-privileged automation | Workflow tokens are read-only by default; only the `publish` job of `collect-feeds` can write, and only to the `feeds` branch, without running any repository or collected code |
+| Hostile feed content | HTTPS-only fetches and redirects, size and time limits, `defusedxml` against entity attacks, links reduced to `http(s)` without tracking parameters, Markdown escaped, ransomware victim names never republished |
+
+## Known limits
+
+- For `pull_request` events GitHub runs the workflow file from the pull request itself, so a change to `.github/workflows/` must be reviewed by a person before merging. Code-owner review is off while the project has one owner; turn it on when a second reviewer joins.
+- The `feeds` branch is not protected. Restrict pushes to it (a repository ruleset allowing only GitHub Actions) if more people get write access.
+- Regex screens miss things. The guard still reviews every pull request, and a human still merges.

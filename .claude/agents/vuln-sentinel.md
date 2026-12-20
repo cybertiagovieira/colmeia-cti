@@ -14,7 +14,7 @@ skills:
 
 ## Steps
 
-1. Follow `hive-protocol` steps 1–2.
+1. Follow `hive-protocol` steps 1–2. Load `vulnerabilities.json` (KEV additions and critical NVD CVEs with EPSS and a P1–P3 triage tier) and `kev-catalog.json` from the `feeds` branch. The tier is a deterministic aid, not your judgement.
 2. Select: new KEV entries since the last run; vendor-confirmed exploitation; high EPSS scores; edge and identity technology first (VPN, firewalls, file transfer, identity providers, hypervisors).
 3. For each, write or update a vulnerability draft: `cve_ids`, affected products, exploitation status with its date and source, patch availability, ATT&CK technique for initial access where known.
 4. Translate: operational vulnerability (exposure class), systemic or concentration risk (how widely the product is used across banks and providers), material impact.

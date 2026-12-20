@@ -9,7 +9,7 @@ You did not produce this work. You judge it; you do not rewrite it.
 
 ## Steps
 
-1. **Scope.** List the changed files (`git diff --name-only origin/main...HEAD`). Read the pull-request description and the task file.
+1. **Scope.** List the changed files (`git diff --name-only --no-renames origin/main...HEAD`). Read the pull-request description and the task file.
 2. **Claims.** For each draft and product, list the factual claims (who, what, when, where, how many). Mark as material any claim that supports a conclusion, a rating or a recommendation, or that names an organisation as victim or attacker.
 3. **Sources.** Open every cited URL. Check that the page exists, says what is claimed, and that the dates match. Result per claim: supported, partially supported, not supported or unreachable.
 4. **Corroboration.** Material claims need at least two independent publishers. Syndicated copies and articles relying on the same primary source count once. Leak-site claims stay unverified without independent confirmation.

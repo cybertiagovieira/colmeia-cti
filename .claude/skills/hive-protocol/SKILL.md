@@ -19,7 +19,9 @@ Six steps, in order, on every run. The constitution (`.claude/rules/hive-constit
 - Read `knowledge/INDEX.md`. Search `knowledge/` for every entity in scope — names, aliases, CVE ids, ATT&CK ids, vendors, regulations (`grep -ril "<term>" knowledge/`).
 - Open the latest product of the same kind in `products/<cadence>/`. Your run continues it; it does not start from zero.
 - Check `intake/` for pending drafts on the same entities, so you update instead of duplicating.
+- Read the free OSINT snapshot that CI collects daily on the `feeds` branch (no web access needed): `git fetch --depth=1 origin feeds`, then `git show origin/feeds:SUMMARY.md` (also `vulnerabilities.json`, `kev-catalog.json`, `signals.json`, `ransomware.json`). If git cannot fetch it, try `https://raw.githubusercontent.com/cybertiagovieira/colmeia-cti/feeds/SUMMARY.md`. Its items are leads: cite the original publisher's URL with `accessed:` set to the snapshot date only for what the item itself states, and open the page before relying on anything more. If neither the snapshot nor the web is reachable, you are blocked (law 9): say which.
 - Keep the list of files you reused. It goes into the product's `reused:` field and the pull request.
+- `CLAUDE.md` describes graphify, a maintainer tool for local sessions. If the `graphify` command is not installed (cloud runs), skip those rules and use ordinary file tools.
 
 ## 3. Produce
 
@@ -40,7 +42,7 @@ Six steps, in order, on every run. The constitution (`.claude/rules/hive-constit
 
 ```bash
 python scripts/validate_structure.py --pilot
-git diff --name-only origin/main...HEAD | python scripts/check_write_scope.py <your-bee-id>
+git diff --name-only --no-renames origin/main...HEAD | python scripts/check_write_scope.py <your-bee-id>
 ```
 
 Fix every error. List remaining warnings in the pull request.

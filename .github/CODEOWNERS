@@ -1,14 +1,25 @@
 # Colmeia CTI — human-only paths (constitution §3, scripts/check_write_scope.py HUMAN_ONLY).
-# With "Require review from Code Owners" on main, any pull request touching these paths
-# needs a human code-owner approval, whatever its branch name. Keep this list in step with
-# HUMAN_ONLY in scripts/check_write_scope.py.
+# Code-owner review is off on main while the project has one owner (decision of
+# 2026-12-19), because GitHub doesn't let a pull request's author approve it. Turn on
+# "Require review from Code Owners" once a second reviewer joins. From then on, any pull
+# request touching these paths needs a human code-owner approval, whatever its branch name.
+# Keep this list in step with HUMAN_ONLY in scripts/check_write_scope.py.
 
-/CLAUDE.md           @cybertiagovieira
-/README.md           @cybertiagovieira
-/requirements.txt    @cybertiagovieira
-/hive/registry.yaml  @cybertiagovieira
-/.claude/            @cybertiagovieira
-/.github/            @cybertiagovieira
-/schemas/            @cybertiagovieira
-/scripts/            @cybertiagovieira
-/tests/              @cybertiagovieira
+/CLAUDE.md                     @cybertiagovieira
+/README.md                     @cybertiagovieira
+/SECURITY.md                   @cybertiagovieira
+/requirements.txt              @cybertiagovieira
+/.gitignore                    @cybertiagovieira
+/.gitattributes                @cybertiagovieira
+/hive/registry.yaml            @cybertiagovieira
+/hive/schedule.md              @cybertiagovieira
+/hive/project-instructions.md  @cybertiagovieira
+/.claude/                      @cybertiagovieira
+/.github/                      @cybertiagovieira
+/docs/                         @cybertiagovieira
+/graphify-out/                 @cybertiagovieira
+/schemas/                      @cybertiagovieira
+/scripts/                      @cybertiagovieira
+/tests/                        @cybertiagovieira
+README.md                      @cybertiagovieira
+TEMPLATE.md                    @cybertiagovieira

@@ -43,3 +43,23 @@ sectors: [financial-services]
 ## Summary
 
 Synthetic object used only by the validator tests.
+
+## Facts
+
+- Synthetic fact. [1]
+
+## Inferences
+
+- Synthetic inference.
+
+## Uncertainties
+
+- Synthetic uncertainty.
+
+## 2LoD implications
+
+- **Operational vulnerability:** synthetic.
+
+## Change log
+
+- 2026-12-19: created for the validator tests.
