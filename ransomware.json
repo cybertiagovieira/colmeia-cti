@@ -1,0 +1,142 @@
+{
+ "generated_at": "2026-12-20T11:54:02Z",
+ "snapshot_date": "2026-12-20",
+ "window": {
+  "since": "2026-12-06",
+  "until": "2026-12-20",
+  "days": 14
+ },
+ "tlp": "CLEAR",
+ "collector": "scripts/collect_feeds.py 0.1",
+ "ransomware": {
+  "claims": 100,
+  "sample_size": 100,
+  "first": "2026-12-12",
+  "last": "2026-12-20",
+  "by_group": [
+   [
+    "medusalocker",
+    14
+   ],
+   [
+    "2027 Dataleaks",
+    11
+   ],
+   [
+    "ven0m",
+    7
+   ],
+   [
+    "qilin",
+    6
+   ],
+   [
+    "emperador",
+    5
+   ],
+   [
+    "rhysida",
+    5
+   ],
+   [
+    "EndZone",
+    4
+   ],
+   [
+    "Vortex",
+    4
+   ],
+   [
+    "play",
+    4
+   ],
+   [
+    "Sub-Rosa",
+    3
+   ],
+   [
+    "Sanguis",
+    3
+   ],
+   [
+    "metaencryptor",
+    3
+   ],
+   [
+    "lockbit5",
+    3
+   ],
+   [
+    "Syntax",
+    2
+   ],
+   [
+    "Shiba",
+    2
+   ]
+  ],
+  "by_country": [
+   [
+    "US",
+    29
+   ],
+   [
+    "unknown",
+    24
+   ],
+   [
+    "CH",
+    9
+   ],
+   [
+    "GB",
+    5
+   ],
+   [
+    "BR",
+    4
+   ],
+   [
+    "ES",
+    4
+   ],
+   [
+    "PH",
+    3
+   ],
+   [
+    "SG",
+    2
+   ],
+   [
+    "AU",
+    2
+   ],
+   [
+    "CA",
+    2
+   ],
+   [
+    "IT",
+    2
+   ],
+   [
+    "DE",
+    2
+   ],
+   [
+    "IN",
+    2
+   ],
+   [
+    "FR",
+    1
+   ],
+   [
+    "IL",
+    1
+   ]
+  ],
+  "note": "Leak-site claims (Admiralty F6): unverified until independently corroborated. Victim names are not republished; query the source directly when a bee needs them."
+ }
+}

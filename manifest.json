@@ -1,0 +1,228 @@
+{
+ "generated_at": "2026-12-20T11:54:02Z",
+ "snapshot_date": "2026-12-20",
+ "window": {
+  "since": "2026-12-06",
+  "until": "2026-12-20",
+  "days": 14
+ },
+ "tlp": "CLEAR",
+ "collector": "scripts/collect_feeds.py 0.1",
+ "feeds": [
+  {
+   "id": "cisa-kev",
+   "name": "CISA Known Exploited Vulnerabilities catalogue",
+   "publisher": "CISA",
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "status": "ok",
+   "items": 49,
+   "error": "",
+   "sha256": "995789d1d2691cf7b98643f2a1bf927ad3aeb4bc507d8ffbdd6b7907c1268bd1"
+  },
+  {
+   "id": "nvd-critical",
+   "name": "NIST NVD, critical CVEs published in the window",
+   "publisher": "NIST NVD",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+   "status": "ok",
+   "items": 51,
+   "error": "",
+   "sha256": "08a06ed6e475952f6820ded75f70397b7b48545bdb0f7af761f51326ceea1b26,b3fba3ecda62a52e511e0a50ac783214463b3beb7043692aa258792f9a2a76c0"
+  },
+  {
+   "id": "cisa-advisories",
+   "name": "CISA cybersecurity advisories",
+   "publisher": "CISA",
+   "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+   "status": "ok",
+   "items": 30,
+   "error": "",
+   "sha256": "524bb93816c523e437e171bbee1235b987dc960cc5eb280feedd0fd2f8499dbb"
+  },
+  {
+   "id": "cisa-news",
+   "name": "CISA news",
+   "publisher": "CISA",
+   "url": "https://www.cisa.gov/news.xml",
+   "status": "ok",
+   "items": 0,
+   "error": "",
+   "sha256": "a9d6a5983818304a8c42a7da4c6d94091d12fc6a2889281fd8f91561ed629acf"
+  },
+  {
+   "id": "ncsc-uk",
+   "name": "UK NCSC news, blogs and reports",
+   "publisher": "NCSC (UK)",
+   "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+   "status": "ok",
+   "items": 3,
+   "error": "",
+   "sha256": "b0ce6497b60d426a0819dae9c6c20f97dee30b71537862216d58a9316d02a0fa"
+  },
+  {
+   "id": "cert-fr",
+   "name": "CERT-FR alerts and advisories",
+   "publisher": "CERT-FR (ANSSI)",
+   "url": "https://www.cert.ssi.gouv.fr/feed/",
+   "status": "ok",
+   "items": 38,
+   "error": "",
+   "sha256": "d87d395cd8226d7d30e32161e1d8d82d25c9a80e1e8c8abcc4c7558a1ee7a946"
+  },
+  {
+   "id": "ecb-press",
+   "name": "ECB press releases",
+   "publisher": "European Central Bank",
+   "url": "https://www.ecb.europa.eu/rss/press.html",
+   "status": "ok",
+   "items": 9,
+   "error": "",
+   "sha256": "1a89205d5818188494a2795824e5b0dcf83a843d463ff6e6ea230d11c810cf34"
+  },
+  {
+   "id": "ssm-press",
+   "name": "ECB Banking Supervision press releases",
+   "publisher": "ECB Banking Supervision",
+   "url": "https://www.bankingsupervision.europa.eu/rss/press.html",
+   "status": "ok",
+   "items": 5,
+   "error": "",
+   "sha256": "24c58a1ed97d844a8f20ec48c08746a2342090319d73b8e634371a1933dfa348"
+  },
+  {
+   "id": "eba",
+   "name": "European Banking Authority news",
+   "publisher": "EBA",
+   "url": "https://www.eba.europa.eu/rss.xml",
+   "status": "ok",
+   "items": 8,
+   "error": "",
+   "sha256": "9e2db3794a37f45a46035464abc088a1b32f073236f1850281f3c3edcbb7ab7a"
+  },
+  {
+   "id": "esma",
+   "name": "ESMA news",
+   "publisher": "ESMA",
+   "url": "https://www.esma.europa.eu/rss.xml",
+   "status": "ok",
+   "items": 10,
+   "error": "",
+   "sha256": "577cbc0e052bcd1b293019831ef4a4754cde86b9586a7ba179ccbb7030ef19b9"
+  },
+  {
+   "id": "fsb",
+   "name": "Financial Stability Board publications",
+   "publisher": "FSB",
+   "url": "https://www.fsb.org/feed/",
+   "status": "ok",
+   "items": 9,
+   "error": "",
+   "sha256": "3a29c906d12b63011efc5b6edebf4912bf9ed51aad8ed97fdf777a205e6e43b7"
+  },
+  {
+   "id": "bis-press",
+   "name": "BIS press releases",
+   "publisher": "BIS",
+   "url": "https://www.bis.org/doclist/all_pressrels.rss",
+   "status": "ok",
+   "items": 3,
+   "error": "",
+   "sha256": "4dba361f319da4a75c6cf86583427ad1d88f3b23292e5021e53398ae79b379f0"
+  },
+  {
+   "id": "federal-register",
+   "name": "US Federal Register documents on cybersecurity",
+   "publisher": "US Federal Register",
+   "url": "https://www.federalregister.gov/api/v1/documents.json",
+   "status": "ok",
+   "items": 23,
+   "error": "",
+   "sha256": "34f902382ef5764053ae15cff081ba950ccec82e13796e393c97abc221ba71a1"
+  },
+  {
+   "id": "microsoft-security",
+   "name": "Microsoft Security blog",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+   "status": "ok",
+   "items": 10,
+   "error": "",
+   "sha256": "816eaccdc8cfc3b09f88e434b35f6d1763f2191c5f8862dccbf7836df853fa2a"
+  },
+  {
+   "id": "unit42",
+   "name": "Palo Alto Networks Unit 42",
+   "publisher": "Palo Alto Networks Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/feed/",
+   "status": "ok",
+   "items": 7,
+   "error": "",
+   "sha256": "b2c133b27686ff5a15238edbfa095a4fb7dd8775e23d840a48565f0bf09f9d9c"
+  },
+  {
+   "id": "the-record",
+   "name": "The Record by Recorded Future News",
+   "publisher": "The Record",
+   "url": "https://therecord.media/feed",
+   "status": "ok",
+   "items": 5,
+   "error": "",
+   "sha256": "b9ef1abe06abeb89c894b2d2641b56a5062fe6b11f2174a79eaf63afc2d326f5"
+  },
+  {
+   "id": "bleepingcomputer",
+   "name": "BleepingComputer",
+   "publisher": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/feed/",
+   "status": "ok",
+   "items": 15,
+   "error": "",
+   "sha256": "f7ea0c73a309abf64df08ea27bf58e2a081ba956bac14b6f9bb5d046583d2240"
+  },
+  {
+   "id": "securityweek",
+   "name": "SecurityWeek",
+   "publisher": "SecurityWeek",
+   "url": "https://www.securityweek.com/feed/",
+   "status": "ok",
+   "items": 10,
+   "error": "",
+   "sha256": "443186d813d0c3d03e70460409806810181f89b2b2968edfdce709108b2e9d0b"
+  },
+  {
+   "id": "krebsonsecurity",
+   "name": "Krebs on Security",
+   "publisher": "Krebs on Security",
+   "url": "https://krebsonsecurity.com/feed/",
+   "status": "ok",
+   "items": 3,
+   "error": "",
+   "sha256": "35894264a3aa8a3a86e0aee558e88ae19cb0bf4b60e748a9600ebe94eef856f0"
+  },
+  {
+   "id": "ransomware-live",
+   "name": "ransomware.live recent leak-site claims (aggregated)",
+   "publisher": "ransomware.live (relaying leak sites)",
+   "url": "https://api.ransomware.live/v2/recentvictims",
+   "status": "ok",
+   "items": 100,
+   "error": "",
+   "sha256": "f0c4efc67c15ac89b97dd4ebb7232b8dc9ae92bd3bb737bcfa52d9ff03267309"
+  },
+  {
+   "id": "first-epss",
+   "name": "FIRST EPSS scores for the CVEs above",
+   "publisher": "FIRST",
+   "url": "https://api.first.org/data/v1/epss",
+   "status": "ok",
+   "items": 98,
+   "error": "",
+   "sha256": "a421d026a3b745fdb9de360a6364bd339234945fe295c0e37c91599c3c3d18f4,1a012fbd4e92d8a2afc8895fad796ef0344558f9c712d1278d17c807c6fa89cd"
+  }
+ ],
+ "kev": {
+  "catalog_version": "2026.12.18",
+  "date_released": "2026-12-18T19:46:51.5617Z",
+  "count": 1861
+ }
+}
