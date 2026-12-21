@@ -1,49 +1,41 @@
 {
- "generated_at": "2026-12-20T11:54:02Z",
- "snapshot_date": "2026-12-20",
+ "generated_at": "2026-12-21T13:20:19Z",
+ "snapshot_date": "2026-12-21",
  "window": {
-  "since": "2026-12-06",
-  "until": "2026-12-20",
+  "since": "2026-12-07",
+  "until": "2026-12-21",
   "days": 14
  },
  "tlp": "CLEAR",
  "collector": "scripts/collect_feeds.py 0.1",
  "ransomware": {
-  "claims": 100,
+  "claims": 99,
   "sample_size": 100,
-  "first": "2026-12-12",
-  "last": "2026-12-20",
+  "first": "2026-12-17",
+  "last": "2026-12-21",
   "by_group": [
    [
+    "N0n",
+    20
+   ],
+   [
     "medusalocker",
-    14
-   ],
-   [
-    "2027 Dataleaks",
-    11
-   ],
-   [
-    "ven0m",
-    7
-   ],
-   [
-    "qilin",
-    6
-   ],
-   [
-    "emperador",
-    5
+    12
    ],
    [
     "rhysida",
-    5
+    8
    ],
    [
-    "EndZone",
+    "ven0m",
+    6
+   ],
+   [
+    "Barracuda",
     4
    ],
    [
-    "Vortex",
+    "emperador",
     4
    ],
    [
@@ -51,11 +43,15 @@
     4
    ],
    [
+    "qilin",
+    3
+   ],
+   [
     "Sub-Rosa",
     3
    ],
    [
-    "Sanguis",
+    "2027 Dataleaks",
     3
    ],
    [
@@ -63,61 +59,53 @@
     3
    ],
    [
-    "lockbit5",
-    3
+    "Wallstreet",
+    2
    ],
    [
-    "Syntax",
+    "Alduin",
     2
    ],
    [
     "Shiba",
+    2
+   ],
+   [
+    "Falcon",
     2
    ]
   ],
   "by_country": [
    [
     "US",
-    29
+    37
    ],
    [
     "unknown",
-    24
+    18
    ],
    [
     "CH",
-    9
-   ],
-   [
-    "GB",
-    5
+    7
    ],
    [
     "BR",
-    4
+    5
    ],
    [
     "ES",
-    4
+    3
    ],
    [
     "PH",
     3
    ],
    [
-    "SG",
-    2
+    "GB",
+    3
    ],
    [
-    "AU",
-    2
-   ],
-   [
-    "CA",
-    2
-   ],
-   [
-    "IT",
+    "BE",
     2
    ],
    [
@@ -125,15 +113,27 @@
     2
    ],
    [
-    "IN",
+    "PL",
+    2
+   ],
+   [
+    "CA",
+    2
+   ],
+   [
+    "SG",
     2
    ],
    [
     "FR",
+    2
+   ],
+   [
+    "NL",
     1
    ],
    [
-    "IL",
+    "VN",
     1
    ]
   ],
