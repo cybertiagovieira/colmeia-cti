@@ -1,139 +1,139 @@
 {
- "generated_at": "2026-12-21T13:20:19Z",
- "snapshot_date": "2026-12-21",
+ "generated_at": "2026-12-22T12:52:47Z",
+ "snapshot_date": "2026-12-22",
  "window": {
-  "since": "2026-12-07",
-  "until": "2026-12-21",
+  "since": "2026-12-08",
+  "until": "2026-12-22",
   "days": 14
  },
  "tlp": "CLEAR",
  "collector": "scripts/collect_feeds.py 0.1",
  "ransomware": {
-  "claims": 99,
+  "claims": 100,
   "sample_size": 100,
-  "first": "2026-12-17",
-  "last": "2026-12-21",
+  "first": "2026-12-20",
+  "last": "2026-12-22",
   "by_group": [
+   [
+    "2027 Dataleaks",
+    30
+   ],
    [
     "N0n",
     20
    ],
    [
-    "medusalocker",
-    12
-   ],
-   [
-    "rhysida",
-    8
-   ],
-   [
-    "ven0m",
+    "spacebears",
     6
    ],
    [
+    "rhysida",
+    6
+   ],
+   [
+    "Dark Project",
+    5
+   ],
+   [
+    "Global Secret Group",
+    3
+   ],
+   [
     "Barracuda",
-    4
+    3
    ],
    [
-    "emperador",
-    4
+    "Spirals",
+    2
    ],
    [
-    "play",
-    4
+    "Redwire",
+    2
+   ],
+   [
+    "Vortex",
+    2
+   ],
+   [
+    "Aoqin",
+    2
+   ],
+   [
+    "moneymessage",
+    2
    ],
    [
     "qilin",
-    3
+    2
    ],
    [
-    "Sub-Rosa",
-    3
-   ],
-   [
-    "2027 Dataleaks",
-    3
-   ],
-   [
-    "metaencryptor",
-    3
+    "Eclipse",
+    2
    ],
    [
     "Wallstreet",
-    2
-   ],
-   [
-    "Alduin",
-    2
-   ],
-   [
-    "Shiba",
-    2
-   ],
-   [
-    "Falcon",
     2
    ]
   ],
   "by_country": [
    [
     "US",
-    37
+    43
    ],
    [
     "unknown",
-    18
+    11
    ],
    [
-    "CH",
-    7
+    "DE",
+    8
    ],
    [
-    "BR",
+    "AU",
     5
    ],
    [
-    "ES",
-    3
-   ],
-   [
-    "PH",
-    3
+    "NZ",
+    5
    ],
    [
     "GB",
     3
    ],
    [
+    "CH",
+    2
+   ],
+   [
     "BE",
     2
    ],
    [
-    "DE",
+    "IN",
     2
    ],
    [
-    "PL",
+    "ES",
     2
    ],
    [
-    "CA",
-    2
-   ],
-   [
-    "SG",
-    2
-   ],
-   [
-    "FR",
-    2
-   ],
-   [
-    "NL",
+    "PH",
     1
    ],
    [
-    "VN",
+    "AE",
+    1
+   ],
+   [
+    "MY",
+    1
+   ],
+   [
+    "LK",
+    1
+   ],
+   [
+    "EC",
     1
    ]
   ],
