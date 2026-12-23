@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T12:52:47Z",
- "snapshot_date": "2026-12-22",
+ "generated_at": "2026-12-23T12:31:25Z",
+ "snapshot_date": "2026-12-23",
  "window": {
-  "since": "2026-12-08",
-  "until": "2026-12-22",
+  "since": "2026-12-09",
+  "until": "2026-12-23",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -11,35 +11,47 @@
  "ransomware": {
   "claims": 100,
   "sample_size": 100,
-  "first": "2026-12-20",
-  "last": "2026-12-22",
+  "first": "2026-12-21",
+  "last": "2026-12-23",
   "by_group": [
    [
     "2027 Dataleaks",
-    30
+    29
    ],
    [
-    "N0n",
-    20
+    "Redwire",
+    15
+   ],
+   [
+    "safepay",
+    9
+   ],
+   [
+    "Global Secret Group",
+    6
    ],
    [
     "spacebears",
-    6
-   ],
-   [
-    "rhysida",
-    6
+    5
    ],
    [
     "Dark Project",
     5
    ],
    [
-    "Global Secret Group",
+    "BrainCipher",
+    4
+   ],
+   [
+    "Aoqin",
+    4
+   ],
+   [
+    "play",
     3
    ],
    [
-    "Barracuda",
+    "incransom",
     3
    ],
    [
@@ -47,7 +59,11 @@
     2
    ],
    [
-    "Redwire",
+    "Whitearmor",
+    2
+   ],
+   [
+    "rhysida",
     2
    ],
    [
@@ -55,23 +71,7 @@
     2
    ],
    [
-    "Aoqin",
-    2
-   ],
-   [
     "moneymessage",
-    2
-   ],
-   [
-    "qilin",
-    2
-   ],
-   [
-    "Eclipse",
-    2
-   ],
-   [
-    "Wallstreet",
     2
    ]
   ],
@@ -82,7 +82,7 @@
    ],
    [
     "unknown",
-    11
+    9
    ],
    [
     "DE",
@@ -98,42 +98,42 @@
    ],
    [
     "GB",
+    4
+   ],
+   [
+    "IN",
     3
+   ],
+   [
+    "ES",
+    3
+   ],
+   [
+    "CO",
+    2
    ],
    [
     "CH",
     2
    ],
    [
-    "BE",
-    2
-   ],
-   [
-    "IN",
-    2
-   ],
-   [
-    "ES",
-    2
-   ],
-   [
-    "PH",
+    "CN",
     1
    ],
    [
-    "AE",
+    "FR",
     1
    ],
    [
-    "MY",
+    "SG",
     1
    ],
    [
-    "LK",
+    "CA",
     1
    ],
    [
-    "EC",
+    "GR",
     1
    ]
   ],

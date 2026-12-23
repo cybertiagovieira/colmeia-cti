@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T12:52:47Z",
- "snapshot_date": "2026-12-22",
+ "generated_at": "2026-12-23T12:31:25Z",
+ "snapshot_date": "2026-12-23",
  "window": {
-  "since": "2026-12-08",
-  "until": "2026-12-22",
+  "since": "2026-12-09",
+  "until": "2026-12-23",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -15,9 +15,9 @@
    "publisher": "CISA",
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
    "status": "ok",
-   "items": 48,
+   "items": 50,
    "error": "",
-   "sha256": "995789d1d2691cf7b98643f2a1bf927ad3aeb4bc507d8ffbdd6b7907c1268bd1"
+   "sha256": "2c17d8620652379dd0c5bbf42700ec7ab6176e190d50008ec1ad0a8393dc9e5c"
   },
   {
    "id": "nvd-critical",
@@ -25,9 +25,9 @@
    "publisher": "NIST NVD",
    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
    "status": "ok",
-   "items": 99,
+   "items": 74,
    "error": "",
-   "sha256": "8fd558e7ebe306984753e6d90d19d632096dd6afd33a7f71b0b27242821d9774,661156d80f825c2c84d56f5a551c7c46174a727adad7c68e94347efd88ff8640"
+   "sha256": "1fef727fdc33806669b14170b911264c66124418fe6c49e8cdaccea8ffc6c241,46798512f629e73246c27be3667a492b897e7731686e8a615a4cd68367237142"
   },
   {
    "id": "cisa-advisories",
@@ -37,7 +37,7 @@
    "status": "ok",
    "items": 30,
    "error": "",
-   "sha256": "e0bda815ab0687203d46611d42def7d6c257dcf149a1cc53410c2fbd3721be71"
+   "sha256": "a17d49f6cc4db1e43c7851d35b168d1bf6aa5bcb6a5e8d870bd1306597d7a271"
   },
   {
    "id": "cisa-news",
@@ -55,7 +55,7 @@
    "publisher": "NCSC (UK)",
    "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
    "status": "ok",
-   "items": 3,
+   "items": 2,
    "error": "",
    "sha256": "08458196148819fb01aa45bbc7806d701b3c4c000f2eb9e65e7e9f7dc9fe1682"
   },
@@ -67,7 +67,7 @@
    "status": "ok",
    "items": 37,
    "error": "",
-   "sha256": "4ea2ecc1aedbdd4d96c62ccc84f726a13662e0cfeada9426a4b9d94d3d08dd75"
+   "sha256": "c75e6ab1fa766d77841ec2e265371e536e536510bab686a9b8ffd2a1e856f0f9"
   },
   {
    "id": "ecb-press",
@@ -75,7 +75,7 @@
    "publisher": "European Central Bank",
    "url": "https://www.ecb.europa.eu/rss/press.html",
    "status": "ok",
-   "items": 12,
+   "items": 11,
    "error": "",
    "sha256": "feb59c7f5a9ed678c8334aacd5646eebd026b3f8925885a88faf7a2ea6582991"
   },
@@ -97,7 +97,7 @@
    "status": "ok",
    "items": 8,
    "error": "",
-   "sha256": "f581190aea49c3b01da1b10c9cea9883e3a97cd6c24daab78bed3d039472be57"
+   "sha256": "a8bbe4771f8a1717079c93e7aa23dbfe695f9925bd28b9239a074e3fe31cbc81"
   },
   {
    "id": "esma",
@@ -107,7 +107,7 @@
    "status": "ok",
    "items": 10,
    "error": "",
-   "sha256": "a090da0f6dfe9be069043e5a14ebaab46646a0a5edb3f973a98c2ec4bd62d837"
+   "sha256": "b0b60fd7c541df595b4f9ebd46e9475858c1e1d1350c950f5124aef524da7d35"
   },
   {
    "id": "fsb",
@@ -125,7 +125,7 @@
    "publisher": "BIS",
    "url": "https://www.bis.org/doclist/all_pressrels.rss",
    "status": "ok",
-   "items": 3,
+   "items": 2,
    "error": "",
    "sha256": "4dba361f319da4a75c6cf86583427ad1d88f3b23292e5021e53398ae79b379f0"
   },
@@ -135,9 +135,9 @@
    "publisher": "US Federal Register",
    "url": "https://www.federalregister.gov/api/v1/documents.json",
    "status": "ok",
-   "items": 24,
+   "items": 23,
    "error": "",
-   "sha256": "3d1f308913603e5d3a6561c0ffd6b7669580efd63e6fcba19a1fcc2725d39863"
+   "sha256": "37e72318b16fb4cc56c351289f27d86c15aa032dc96c2133ae2b3800b2b44d62"
   },
   {
    "id": "microsoft-security",
@@ -147,7 +147,7 @@
    "status": "ok",
    "items": 10,
    "error": "",
-   "sha256": "decc82606741645a3c196abdd4169e8cb0ac814d4780fd0976aff59173f2904b"
+   "sha256": "fd0504cc606ef61e0a08aca400f74479463eb56b41b8b0455ff6b48eba737af5"
   },
   {
    "id": "unit42",
@@ -155,9 +155,9 @@
    "publisher": "Palo Alto Networks Unit 42",
    "url": "https://unit42.paloaltonetworks.com/feed/",
    "status": "ok",
-   "items": 7,
+   "items": 8,
    "error": "",
-   "sha256": "6c2a0e1ebfa978eb874b3678d40df4450989484d3a92ccf1840ba7b82428a188"
+   "sha256": "930952d5e4a09a85a62b4484541c9b81b71871e73a2ace3d03b42351f6d70a3c"
   },
   {
    "id": "the-record",
@@ -167,7 +167,7 @@
    "status": "ok",
    "items": 5,
    "error": "",
-   "sha256": "3571dce62277d579788b8a50c1ba61d33531e315b5565a2b67dc9ef35e142106"
+   "sha256": "7e133adf3669b1d234d4db111b08ee7c153e3e71f796de5e1edcc7c11772e63b"
   },
   {
    "id": "bleepingcomputer",
@@ -177,7 +177,7 @@
    "status": "ok",
    "items": 15,
    "error": "",
-   "sha256": "931fc88be382b461126faf5002b84479dd882068e7968f4c5dc8002e3f69b349"
+   "sha256": "b9439b2dcc1bdc04bc37b07ffd066f8a9ffa18b81cdc196a3500a0ab04184809"
   },
   {
    "id": "securityweek",
@@ -187,17 +187,17 @@
    "status": "ok",
    "items": 10,
    "error": "",
-   "sha256": "6c764b7fa642e2c047ae9500639a5299d3b42e480d8542fa075bf4bdca984548"
+   "sha256": "47c38c7ff7afd82bd128851360d36249c09979111a7e0a80aa74ee435f792796"
   },
   {
    "id": "krebsonsecurity",
    "name": "Krebs on Security",
    "publisher": "Krebs on Security",
    "url": "https://krebsonsecurity.com/feed/",
-   "status": "error",
-   "items": 0,
-   "error": "FeedError: HTTP 403",
-   "sha256": ""
+   "status": "ok",
+   "items": 4,
+   "error": "",
+   "sha256": "5346de99d0fd5f52111909854dde8da9a8a9c2340af0edf066b73c82bf051f16"
   },
   {
    "id": "ransomware-live",
@@ -207,7 +207,7 @@
    "status": "ok",
    "items": 100,
    "error": "",
-   "sha256": "1353886f5dc5c43dd1e540fa3d17c7718cf2f289699fab2f934b27d7e475d2b0"
+   "sha256": "53e1c594de5cadeb948675c8314fccc2307a0eb634e3fd5293e311d4238b642c"
   },
   {
    "id": "first-epss",
@@ -215,14 +215,14 @@
    "publisher": "FIRST",
    "url": "https://api.first.org/data/v1/epss",
    "status": "ok",
-   "items": 110,
+   "items": 98,
    "error": "",
-   "sha256": "8ef6d35f36f18f6fcfb521a583bf7471ce86aab6b4f7196cc9c8a19f9e72fb5b,1fb1e15c3e53fbf5320c99e0a393278ad1b6d1d7f19fe011692ed3f9a8f1e34c"
+   "sha256": "8493e394d35630bc95aec4f1f309e6052538cc81e4feb40f4dd7a06f17eca52f,472c79767502cf0094d8e94a1e913d7d3462785ca295c18ba6d482c0fee14a76"
   }
  ],
  "kev": {
-  "catalog_version": "2026.12.18",
-  "date_released": "2026-12-18T19:46:51.5617Z",
-  "count": 1861
+  "catalog_version": "2026.12.22",
+  "date_released": "2026-12-22T17:44:22.387Z",
+  "count": 1863
  }
 }
