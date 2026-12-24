@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-23T12:31:25Z",
- "snapshot_date": "2026-12-23",
+ "generated_at": "2026-12-24T12:40:22Z",
+ "snapshot_date": "2026-12-24",
  "window": {
-  "since": "2026-12-09",
-  "until": "2026-12-23",
+  "since": "2026-12-10",
+  "until": "2026-12-24",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -12,11 +12,11 @@
   "claims": 100,
   "sample_size": 100,
   "first": "2026-12-21",
-  "last": "2026-12-23",
+  "last": "2026-12-24",
   "by_group": [
    [
-    "2027 Dataleaks",
-    29
+    "everest",
+    16
    ],
    [
     "Redwire",
@@ -24,30 +24,30 @@
    ],
    [
     "safepay",
-    9
-   ],
-   [
-    "Global Secret Group",
-    6
-   ],
-   [
-    "spacebears",
-    5
-   ],
-   [
-    "Dark Project",
-    5
-   ],
-   [
-    "BrainCipher",
-    4
-   ],
-   [
-    "Aoqin",
-    4
+    8
    ],
    [
     "play",
+    7
+   ],
+   [
+    "BrainCipher",
+    5
+   ],
+   [
+    "qilin",
+    5
+   ],
+   [
+    "Global Secret Group",
+    4
+   ],
+   [
+    "rhysida",
+    3
+   ],
+   [
+    "Vexy Ransomware",
     3
    ],
    [
@@ -55,45 +55,41 @@
     3
    ],
    [
+    "spacebears",
+    3
+   ],
+   [
+    "N0n",
+    2
+   ],
+   [
+    "Falcon",
+    2
+   ],
+   [
     "Spirals",
     2
    ],
    [
-    "Whitearmor",
-    2
-   ],
-   [
-    "rhysida",
-    2
-   ],
-   [
-    "Vortex",
-    2
-   ],
-   [
-    "moneymessage",
+    "aurora",
     2
    ]
   ],
   "by_country": [
    [
     "US",
-    43
+    38
    ],
    [
     "unknown",
-    9
+    21
    ],
    [
-    "DE",
-    8
-   ],
-   [
-    "AU",
+    "CA",
     5
    ],
    [
-    "NZ",
+    "DE",
     5
    ],
    [
@@ -101,39 +97,43 @@
     4
    ],
    [
-    "IN",
-    3
+    "ES",
+    4
    ],
    [
-    "ES",
-    3
+    "MY",
+    2
+   ],
+   [
+    "NL",
+    2
+   ],
+   [
+    "IN",
+    2
+   ],
+   [
+    "FR",
+    2
    ],
    [
     "CO",
     2
    ],
    [
+    "JO",
+    1
+   ],
+   [
     "CH",
-    2
+    1
+   ],
+   [
+    "AU",
+    1
    ],
    [
     "CN",
-    1
-   ],
-   [
-    "FR",
-    1
-   ],
-   [
-    "SG",
-    1
-   ],
-   [
-    "CA",
-    1
-   ],
-   [
-    "GR",
     1
    ]
   ],
