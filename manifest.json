@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-24T12:40:22Z",
- "snapshot_date": "2026-12-24",
+ "generated_at": "2026-12-25T12:26:52Z",
+ "snapshot_date": "2026-12-25",
  "window": {
-  "since": "2026-12-10",
-  "until": "2026-12-24",
+  "since": "2026-12-11",
+  "until": "2026-12-25",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -15,7 +15,7 @@
    "publisher": "CISA",
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
    "status": "ok",
-   "items": 48,
+   "items": 44,
    "error": "",
    "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b"
   },
@@ -25,9 +25,9 @@
    "publisher": "NIST NVD",
    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
    "status": "ok",
-   "items": 75,
+   "items": 67,
    "error": "",
-   "sha256": "259510f9d8ff1b0274c0c60d5e2e074c9f0a375d1fb2e6774e17dbf285f83a61,f1c28bbdad39f66f9386ef17fee816bc2add4f0506907f6b86639fe9764a5c3f"
+   "sha256": "e834be82bed7d629b8034b9b7d9f08d42485e788a0ed842d2518f9fcf3b2bbd7,b14ed07e0368f96178f843c74cf003c2082a21dbafdf1b4f4146ec75b5ef3fa3"
   },
   {
    "id": "cisa-advisories",
@@ -65,9 +65,9 @@
    "publisher": "CERT-FR (ANSSI)",
    "url": "https://www.cert.ssi.gouv.fr/feed/",
    "status": "ok",
-   "items": 35,
+   "items": 36,
    "error": "",
-   "sha256": "244d1e5be233f6242e0582dea0069788785284cc9469a1e43dd0cc36f38b3414"
+   "sha256": "59148ca30e6018f9addb1bd8e28f91a419919754e471c4cd4d0fbe02da1c3878"
   },
   {
    "id": "ecb-press",
@@ -75,7 +75,7 @@
    "publisher": "European Central Bank",
    "url": "https://www.ecb.europa.eu/rss/press.html",
    "status": "ok",
-   "items": 11,
+   "items": 10,
    "error": "",
    "sha256": "ed46733db7e847ba82b9b0025c2301147836de28423c3fa0c687628eea97c0c2"
   },
@@ -85,7 +85,7 @@
    "publisher": "ECB Banking Supervision",
    "url": "https://www.bankingsupervision.europa.eu/rss/press.html",
    "status": "ok",
-   "items": 5,
+   "items": 4,
    "error": "",
    "sha256": "12ec806c15446d433d1eb71626481070ebdc58c7b4a4014bfeeef36dda11140d"
   },
@@ -115,7 +115,7 @@
    "publisher": "FSB",
    "url": "https://www.fsb.org/feed/",
    "status": "ok",
-   "items": 7,
+   "items": 6,
    "error": "",
    "sha256": "3a29c906d12b63011efc5b6edebf4912bf9ed51aad8ed97fdf777a205e6e43b7"
   },
@@ -135,9 +135,9 @@
    "publisher": "US Federal Register",
    "url": "https://www.federalregister.gov/api/v1/documents.json",
    "status": "ok",
-   "items": 21,
+   "items": 20,
    "error": "",
-   "sha256": "f99247f43d666e8c689a0ac536d52d18a429f8fb6ae026f36f12d66b4d60b02e"
+   "sha256": "8e3bc4d5278832021c757ec2da73aaff323907306f5287cd681d7077901b4cd2"
   },
   {
    "id": "microsoft-security",
@@ -167,7 +167,7 @@
    "status": "ok",
    "items": 5,
    "error": "",
-   "sha256": "18186887084d40413889210b2d27547733b90b3577b75ff5766f16d06b5a98b0"
+   "sha256": "1f0b74fa9cbb11ae295cf11a3e94254bd3f4e5370a29dfd244d4e82a4e5bf5eb"
   },
   {
    "id": "bleepingcomputer",
@@ -177,7 +177,7 @@
    "status": "ok",
    "items": 15,
    "error": "",
-   "sha256": "263c4c6f8481262020e679242aacf8a7ed66786e8173aa3fab3d998506144044"
+   "sha256": "3c41ad44b63ab0673da66d71768ba339273601988fdbd0537acb6f41c1c59fa3"
   },
   {
    "id": "securityweek",
@@ -197,7 +197,7 @@
    "status": "ok",
    "items": 3,
    "error": "",
-   "sha256": "fd5027c7e71cab2cd9b5453e4a9e6e18ba0d881ce2b27406e0d2dbad86460a9b"
+   "sha256": "35afa7351c720d58c19859695d876df371e442275ba403329939603a4ad8bb06"
   },
   {
    "id": "ransomware-live",
@@ -207,7 +207,7 @@
    "status": "ok",
    "items": 100,
    "error": "",
-   "sha256": "9c79cd6d8e97de6bbc66de136aeb0a1448d29f4ee8711336f4dd15692a1f62de"
+   "sha256": "0092dd64d710a41c14d32de1a56dbae6e32c067a56d605f20abc76add7b1968a"
   },
   {
    "id": "first-epss",
@@ -215,9 +215,9 @@
    "publisher": "FIRST",
    "url": "https://api.first.org/data/v1/epss",
    "status": "ok",
-   "items": 97,
+   "items": 101,
    "error": "",
-   "sha256": "a935f8a230fcd6be33555683e6b8428a12a1c155f8d800b767c237717f9a65bf,bc76848063fe1b55f02e3fef5dbacb9ddc53a61882c2bec3184ab26f8777e90b"
+   "sha256": "4d6d73a3de5bd5ffc47218aac504feacfdfc60f5dca7cd619e0f22429ed54f13,38222a4d723607c3d860ed4c540901d80386590e794d6abbe9a84a5fe98f4396"
   }
  ],
  "kev": {

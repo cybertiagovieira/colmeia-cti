@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-24T12:40:22Z",
- "snapshot_date": "2026-12-24",
+ "generated_at": "2026-12-25T12:26:52Z",
+ "snapshot_date": "2026-12-25",
  "window": {
-  "since": "2026-12-10",
-  "until": "2026-12-24",
+  "since": "2026-12-11",
+  "until": "2026-12-25",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -11,101 +11,113 @@
  "ransomware": {
   "claims": 100,
   "sample_size": 100,
-  "first": "2026-12-21",
-  "last": "2026-12-24",
+  "first": "2026-12-22",
+  "last": "2026-12-25",
   "by_group": [
+   [
+    "Redwire",
+    16
+   ],
    [
     "everest",
     16
    ],
    [
-    "Redwire",
-    15
+    "qilin",
+    6
    ],
    [
-    "safepay",
-    8
+    "Vexy Ransomware",
+    5
    ],
    [
-    "play",
-    7
+    "Eclipse",
+    5
    ],
    [
     "BrainCipher",
     5
    ],
    [
-    "qilin",
-    5
+    "Falcon",
+    4
    ],
    [
-    "Global Secret Group",
+    "Booba Project",
     4
+   ],
+   [
+    "play",
+    4
+   ],
+   [
+    "safepay",
+    4
+   ],
+   [
+    "Whitearmor",
+    3
+   ],
+   [
+    "interlock",
+    3
    ],
    [
     "rhysida",
     3
    ],
    [
-    "Vexy Ransomware",
-    3
-   ],
-   [
     "incransom",
-    3
-   ],
-   [
-    "spacebears",
-    3
+    2
    ],
    [
     "N0n",
-    2
-   ],
-   [
-    "Falcon",
-    2
-   ],
-   [
-    "Spirals",
-    2
-   ],
-   [
-    "aurora",
     2
    ]
   ],
   "by_country": [
    [
     "US",
-    38
+    39
    ],
    [
     "unknown",
-    21
+    22
    ],
    [
     "CA",
-    5
+    6
    ],
    [
     "DE",
     5
    ],
    [
-    "GB",
+    "NL",
     4
+   ],
+   [
+    "FR",
+    3
    ],
    [
     "ES",
-    4
+    3
    ],
    [
-    "MY",
+    "AU",
     2
    ],
    [
-    "NL",
+    "ID",
+    2
+   ],
+   [
+    "GB",
+    2
+   ],
+   [
+    "CN",
     2
    ],
    [
@@ -113,27 +125,15 @@
     2
    ],
    [
-    "FR",
-    2
-   ],
-   [
-    "CO",
-    2
-   ],
-   [
-    "JO",
+    "NO",
     1
    ],
    [
-    "CH",
+    "LU",
     1
    ],
    [
-    "AU",
-    1
-   ],
-   [
-    "CN",
+    "KR",
     1
    ]
   ],
