@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25T12:26:52Z",
- "snapshot_date": "2026-12-25",
+ "generated_at": "2026-12-26T11:49:18Z",
+ "snapshot_date": "2026-12-26",
  "window": {
-  "since": "2026-12-11",
-  "until": "2026-12-25",
+  "since": "2026-12-12",
+  "until": "2026-12-26",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -15,7 +15,7 @@
    "publisher": "CISA",
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
    "status": "ok",
-   "items": 44,
+   "items": 43,
    "error": "",
    "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b"
   },
@@ -25,9 +25,9 @@
    "publisher": "NIST NVD",
    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
    "status": "ok",
-   "items": 67,
+   "items": 71,
    "error": "",
-   "sha256": "e834be82bed7d629b8034b9b7d9f08d42485e788a0ed842d2518f9fcf3b2bbd7,b14ed07e0368f96178f843c74cf003c2082a21dbafdf1b4f4146ec75b5ef3fa3"
+   "sha256": "68a15111d58cac52ffafef0a5938d1aedf1f9f70fbf04d5c66741ec3a7fdd23a,89cdfa93d6401ce0d55893d01a249b14f4d7599d1fda73b15856a1d3ee72f67a"
   },
   {
    "id": "cisa-advisories",
@@ -65,7 +65,7 @@
    "publisher": "CERT-FR (ANSSI)",
    "url": "https://www.cert.ssi.gouv.fr/feed/",
    "status": "ok",
-   "items": 36,
+   "items": 23,
    "error": "",
    "sha256": "59148ca30e6018f9addb1bd8e28f91a419919754e471c4cd4d0fbe02da1c3878"
   },
@@ -135,9 +135,9 @@
    "publisher": "US Federal Register",
    "url": "https://www.federalregister.gov/api/v1/documents.json",
    "status": "ok",
-   "items": 20,
+   "items": 19,
    "error": "",
-   "sha256": "8e3bc4d5278832021c757ec2da73aaff323907306f5287cd681d7077901b4cd2"
+   "sha256": "9d140ce9ffcfd2b6a45683b41fa3cf3f15f6e5f135ded19cc6bbd2ad370e216b"
   },
   {
    "id": "microsoft-security",
@@ -155,7 +155,7 @@
    "publisher": "Palo Alto Networks Unit 42",
    "url": "https://unit42.paloaltonetworks.com/feed/",
    "status": "ok",
-   "items": 8,
+   "items": 7,
    "error": "",
    "sha256": "aa33516635fe633c98eb4f334cc9ea58c7ed8cfdb21ac20c4f2208904e73378a"
   },
@@ -167,7 +167,7 @@
    "status": "ok",
    "items": 5,
    "error": "",
-   "sha256": "1f0b74fa9cbb11ae295cf11a3e94254bd3f4e5370a29dfd244d4e82a4e5bf5eb"
+   "sha256": "a09498cc55def0c521ecd1ba55b8ccf293bc5de8433238fbac0284ebb2ed9841"
   },
   {
    "id": "bleepingcomputer",
@@ -177,7 +177,7 @@
    "status": "ok",
    "items": 15,
    "error": "",
-   "sha256": "3c41ad44b63ab0673da66d71768ba339273601988fdbd0537acb6f41c1c59fa3"
+   "sha256": "846a85db876d824e900452fd735ea5ca91c8f51aa500ed50e527b0b92b904eac"
   },
   {
    "id": "securityweek",
@@ -187,7 +187,7 @@
    "status": "ok",
    "items": 10,
    "error": "",
-   "sha256": "12c77443620cc7622d454ce9ab7f88facaa08431701aef0dd6c5f672beba7033"
+   "sha256": "b88be076db0fdbee282cb0eaabd14ba62a802ddd92cfa3793d0ce614da45fe7e"
   },
   {
    "id": "krebsonsecurity",
@@ -195,9 +195,9 @@
    "publisher": "Krebs on Security",
    "url": "https://krebsonsecurity.com/feed/",
    "status": "ok",
-   "items": 3,
+   "items": 2,
    "error": "",
-   "sha256": "35afa7351c720d58c19859695d876df371e442275ba403329939603a4ad8bb06"
+   "sha256": "b1d63d49928babc992e7d98e6a88af68c52b093db993728a913d47ce710e81e6"
   },
   {
    "id": "ransomware-live",
@@ -205,9 +205,9 @@
    "publisher": "ransomware.live (relaying leak sites)",
    "url": "https://api.ransomware.live/v2/recentvictims",
    "status": "ok",
-   "items": 100,
+   "items": 99,
    "error": "",
-   "sha256": "0092dd64d710a41c14d32de1a56dbae6e32c067a56d605f20abc76add7b1968a"
+   "sha256": "b26cd99c1d2751ef756b8cf1a5d10770d23342b56b7bc68848d645337ca1e8da"
   },
   {
    "id": "first-epss",
@@ -215,9 +215,9 @@
    "publisher": "FIRST",
    "url": "https://api.first.org/data/v1/epss",
    "status": "ok",
-   "items": 101,
+   "items": 106,
    "error": "",
-   "sha256": "4d6d73a3de5bd5ffc47218aac504feacfdfc60f5dca7cd619e0f22429ed54f13,38222a4d723607c3d860ed4c540901d80386590e794d6abbe9a84a5fe98f4396"
+   "sha256": "df5c5bab43619b8758bce06ecfef21611d42446a961917fdfb77756c7671ab97,6d868845e548b4980a4b843094eed8038e4345c3bb28ebdcb3a79c133aef402b"
   }
  ],
  "kev": {

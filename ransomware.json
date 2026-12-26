@@ -1,42 +1,42 @@
 {
- "generated_at": "2026-12-25T12:26:52Z",
- "snapshot_date": "2026-12-25",
+ "generated_at": "2026-12-26T11:49:18Z",
+ "snapshot_date": "2026-12-26",
  "window": {
-  "since": "2026-12-11",
-  "until": "2026-12-25",
+  "since": "2026-12-12",
+  "until": "2026-12-26",
   "days": 14
  },
  "tlp": "CLEAR",
  "collector": "scripts/collect_feeds.py 0.1",
  "ransomware": {
-  "claims": 100,
+  "claims": 99,
   "sample_size": 100,
-  "first": "2026-12-22",
-  "last": "2026-12-25",
+  "first": "2026-12-17",
+  "last": "2026-12-26",
   "by_group": [
    [
-    "Redwire",
-    16
-   ],
-   [
     "everest",
-    16
+    17
    ],
    [
     "qilin",
-    6
+    12
    ],
    [
-    "Vexy Ransomware",
-    5
+    "thegentlemen",
+    10
+   ],
+   [
+    "rhysida",
+    6
    ],
    [
     "Eclipse",
     5
    ],
    [
-    "BrainCipher",
-    5
+    "incransom",
+    4
    ],
    [
     "Falcon",
@@ -51,23 +51,23 @@
     4
    ],
    [
-    "safepay",
-    4
-   ],
-   [
-    "Whitearmor",
-    3
-   ],
-   [
     "interlock",
     3
    ],
    [
-    "rhysida",
+    "Redwire",
     3
    ],
    [
-    "incransom",
+    "Vexy Ransomware",
+    3
+   ],
+   [
+    "Sanguis",
+    2
+   ],
+   [
+    "Whitearmor",
     2
    ],
    [
@@ -78,30 +78,26 @@
   "by_country": [
    [
     "US",
-    39
+    37
    ],
    [
     "unknown",
-    22
-   ],
-   [
-    "CA",
-    6
+    23
    ],
    [
     "DE",
+    8
+   ],
+   [
+    "CA",
     5
    ],
    [
-    "NL",
-    4
-   ],
-   [
-    "FR",
+    "TW",
     3
    ],
    [
-    "ES",
+    "NL",
     3
    ],
    [
@@ -117,12 +113,20 @@
     2
    ],
    [
-    "CN",
+    "MY",
     2
    ],
    [
-    "IN",
-    2
+    "IL",
+    1
+   ],
+   [
+    "PH",
+    1
+   ],
+   [
+    "PL",
+    1
    ],
    [
     "NO",
@@ -130,10 +134,6 @@
    ],
    [
     "LU",
-    1
-   ],
-   [
-    "KR",
     1
    ]
   ],
