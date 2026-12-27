@@ -1,45 +1,49 @@
 {
- "generated_at": "2026-12-26T11:49:18Z",
- "snapshot_date": "2026-12-26",
+ "generated_at": "2026-12-27T11:56:17Z",
+ "snapshot_date": "2026-12-27",
  "window": {
-  "since": "2026-12-12",
-  "until": "2026-12-26",
+  "since": "2026-12-13",
+  "until": "2026-12-27",
   "days": 14
  },
  "tlp": "CLEAR",
  "collector": "scripts/collect_feeds.py 0.1",
  "ransomware": {
-  "claims": 99,
+  "claims": 100,
   "sample_size": 100,
-  "first": "2026-12-17",
-  "last": "2026-12-26",
+  "first": "2026-12-24",
+  "last": "2026-12-27",
   "by_group": [
    [
     "everest",
-    17
-   ],
-   [
-    "qilin",
-    12
+    13
    ],
    [
     "thegentlemen",
+    13
+   ],
+   [
+    "qilin",
     10
    ],
    [
-    "rhysida",
+    "lockbit5",
+    8
+   ],
+   [
+    "Redwire",
     6
    ],
    [
-    "Eclipse",
-    5
-   ],
-   [
-    "incransom",
+    "Team13",
     4
    ],
    [
-    "Falcon",
+    "rhysida",
+    4
+   ],
+   [
+    "incransom",
     4
    ],
    [
@@ -47,15 +51,15 @@
     4
    ],
    [
-    "play",
+    "Eclipse",
     4
    ],
    [
-    "interlock",
+    "EXFS",
     3
    ],
    [
-    "Redwire",
+    "payload",
     3
    ],
    [
@@ -63,15 +67,11 @@
     3
    ],
    [
-    "Sanguis",
+    "takahashi",
     2
    ],
    [
     "Whitearmor",
-    2
-   ],
-   [
-    "N0n",
     2
    ]
   ],
@@ -82,23 +82,31 @@
    ],
    [
     "unknown",
-    23
+    17
    ],
    [
     "DE",
-    8
+    6
    ],
    [
-    "CA",
+    "CN",
     5
+   ],
+   [
+    "KR",
+    4
    ],
    [
     "TW",
     3
    ],
    [
-    "NL",
-    3
+    "CA",
+    2
+   ],
+   [
+    "GB",
+    2
    ],
    [
     "AU",
@@ -109,31 +117,23 @@
     2
    ],
    [
-    "GB",
-    2
-   ],
-   [
-    "MY",
-    2
-   ],
-   [
-    "IL",
+    "HK",
     1
    ],
    [
-    "PH",
+    "VN",
     1
    ],
    [
-    "PL",
+    "IN",
     1
    ],
    [
-    "NO",
+    "BR",
     1
    ],
    [
-    "LU",
+    "AE",
     1
    ]
   ],

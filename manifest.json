@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-26T11:49:18Z",
- "snapshot_date": "2026-12-26",
+ "generated_at": "2026-12-27T11:56:17Z",
+ "snapshot_date": "2026-12-27",
  "window": {
-  "since": "2026-12-12",
-  "until": "2026-12-26",
+  "since": "2026-12-13",
+  "until": "2026-12-27",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -25,9 +25,9 @@
    "publisher": "NIST NVD",
    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
    "status": "ok",
-   "items": 71,
+   "items": 78,
    "error": "",
-   "sha256": "68a15111d58cac52ffafef0a5938d1aedf1f9f70fbf04d5c66741ec3a7fdd23a,89cdfa93d6401ce0d55893d01a249b14f4d7599d1fda73b15856a1d3ee72f67a"
+   "sha256": "acd6c5766c3be6cb7b2a4c2071913c8b26e70a88be6fb1bceb65c0a79452bb4c,1bd21191a1d27cb06c5827bb131fbbcfdd2bd0a7863df9cfe7e783298c3bf120"
   },
   {
    "id": "cisa-advisories",
@@ -135,9 +135,9 @@
    "publisher": "US Federal Register",
    "url": "https://www.federalregister.gov/api/v1/documents.json",
    "status": "ok",
-   "items": 19,
+   "items": 23,
    "error": "",
-   "sha256": "9d140ce9ffcfd2b6a45683b41fa3cf3f15f6e5f135ded19cc6bbd2ad370e216b"
+   "sha256": "fda3393d4cf077e76dc2ec9669dfb5665a0710553fc05e1df8b1e6d11712a8fc"
   },
   {
    "id": "microsoft-security",
@@ -147,7 +147,7 @@
    "status": "ok",
    "items": 10,
    "error": "",
-   "sha256": "8c86b4966b448281005427bd7e220e5319686761d6380f6b2806ccaaa1707d1c"
+   "sha256": "4bccb11c9b8e1612863ec4739ece39946fca193a8c257d9d0198d9f76c176a03"
   },
   {
    "id": "unit42",
@@ -167,7 +167,7 @@
    "status": "ok",
    "items": 5,
    "error": "",
-   "sha256": "a09498cc55def0c521ecd1ba55b8ccf293bc5de8433238fbac0284ebb2ed9841"
+   "sha256": "ac95b8dcdd1c998a0b4af0525702a41c5e477eb0211f63263a054b4266dad781"
   },
   {
    "id": "bleepingcomputer",
@@ -177,7 +177,7 @@
    "status": "ok",
    "items": 15,
    "error": "",
-   "sha256": "846a85db876d824e900452fd735ea5ca91c8f51aa500ed50e527b0b92b904eac"
+   "sha256": "03dbb8a84c6cd2f6bab33fe0661c0b667ced9d0d324a25e6de20efcf5d3d64d0"
   },
   {
    "id": "securityweek",
@@ -197,7 +197,7 @@
    "status": "ok",
    "items": 2,
    "error": "",
-   "sha256": "b1d63d49928babc992e7d98e6a88af68c52b093db993728a913d47ce710e81e6"
+   "sha256": "695eae5a415acf02ea4b01e4b284fcf13855116a7ec3d6958629bc2c0ac1275d"
   },
   {
    "id": "ransomware-live",
@@ -205,9 +205,9 @@
    "publisher": "ransomware.live (relaying leak sites)",
    "url": "https://api.ransomware.live/v2/recentvictims",
    "status": "ok",
-   "items": 99,
+   "items": 100,
    "error": "",
-   "sha256": "b26cd99c1d2751ef756b8cf1a5d10770d23342b56b7bc68848d645337ca1e8da"
+   "sha256": "ef06f252b2f752db9f5964ce48673ed6a9417edd6349d44cf7dc9ff3e3789cea"
   },
   {
    "id": "first-epss",
@@ -215,9 +215,9 @@
    "publisher": "FIRST",
    "url": "https://api.first.org/data/v1/epss",
    "status": "ok",
-   "items": 106,
+   "items": 108,
    "error": "",
-   "sha256": "df5c5bab43619b8758bce06ecfef21611d42446a961917fdfb77756c7671ab97,6d868845e548b4980a4b843094eed8038e4345c3bb28ebdcb3a79c133aef402b"
+   "sha256": "d4bb0bc89b42946182aa2d637fac4e628106761bf070ccc403fbbea287a2c080,e58fb81ac8cea9401eaa91375d442a11d21a8b0c6ac4cbaa564eddf6d5d4d7c7"
   }
  ],
  "kev": {
