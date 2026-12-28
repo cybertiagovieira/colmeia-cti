@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T11:56:17Z",
- "snapshot_date": "2026-12-27",
+ "generated_at": "2026-12-28T14:38:20Z",
+ "snapshot_date": "2026-12-28",
  "window": {
-  "since": "2026-12-13",
-  "until": "2026-12-27",
+  "since": "2026-12-14",
+  "until": "2026-12-28",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -12,46 +12,38 @@
   "claims": 100,
   "sample_size": 100,
   "first": "2026-12-24",
-  "last": "2026-12-27",
+  "last": "2026-12-28",
   "by_group": [
    [
-    "everest",
-    13
+    "Wasp",
+    14
    ],
    [
     "thegentlemen",
-    13
+    12
    ],
    [
     "qilin",
     10
    ],
    [
-    "lockbit5",
+    "gunra",
     8
    ],
    [
-    "Redwire",
-    6
-   ],
-   [
-    "Team13",
-    4
+    "lockbit5",
+    7
    ],
    [
     "rhysida",
-    4
+    6
    ],
    [
     "incransom",
     4
    ],
    [
-    "Booba Project",
-    4
-   ],
-   [
-    "Eclipse",
+    "Team13",
     4
    ],
    [
@@ -59,53 +51,81 @@
     3
    ],
    [
+    "Redwire",
+    3
+   ],
+   [
     "payload",
     3
    ],
    [
-    "Vexy Ransomware",
+    "Whitearmor",
     3
    ],
    [
-    "takahashi",
+    "emperador",
     2
    ],
    [
-    "Whitearmor",
+    "anubis",
+    2
+   ],
+   [
+    "takahashi",
     2
    ]
   ],
   "by_country": [
    [
     "US",
-    37
+    40
    ],
    [
-    "unknown",
-    17
+    "KR",
+    7
    ],
    [
     "DE",
     6
    ],
    [
-    "CN",
+    "unknown",
     5
    ],
    [
-    "KR",
+    "TW",
     4
    ],
    [
-    "TW",
+    "CN",
+    4
+   ],
+   [
+    "GB",
+    3
+   ],
+   [
+    "IN",
     3
    ],
    [
     "CA",
+    3
+   ],
+   [
+    "NG",
     2
    ],
    [
-    "GB",
+    "HK",
+    2
+   ],
+   [
+    "NL",
+    2
+   ],
+   [
+    "FR",
     2
    ],
    [
@@ -113,27 +133,7 @@
     2
    ],
    [
-    "ID",
-    2
-   ],
-   [
-    "HK",
-    1
-   ],
-   [
-    "VN",
-    1
-   ],
-   [
-    "IN",
-    1
-   ],
-   [
-    "BR",
-    1
-   ],
-   [
-    "AE",
+    "IT",
     1
    ]
   ],
