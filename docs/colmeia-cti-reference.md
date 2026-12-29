@@ -48,5 +48,6 @@
 
 - 6 weeks, public information only (TLP:CLEAR); starts with the forager, the guard with the architect, and the monthly producer.
 - The bank's counterparty, supplier and intelligence-requirement lists stay out of the pilot.
-- Open decisions: account and data perimeter; licensed sources in the pilot (Silobreaker, Recorded Future, Bitsight); first 3 bees; scaling path.
+- Open decisions: account and data perimeter; first 3 bees; scaling path.
 - Decided 2026-12-19: the favo lives in a public GitHub repository, so only `TLP:CLEAR` content goes in.
+- Decided 2026-12-19: free sources only, with no licensed connectors or paid APIs (ADR-0002).

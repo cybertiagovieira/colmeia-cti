@@ -22,7 +22,7 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | `products/` | Weekly, monthly and ad hoc products |
 | `validation/` | Source reliability registry and periodic reports |
 | `schemas/` | JSON schemas for objects, tasks, messages and products |
-| `scripts/` | Structural validator, write-scope check, shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
+| `scripts/` | Structural validator, write-scope check, knowledge index builder (`build_index.py`), shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
 | `tests/` | Validator and collector tests, with synthetic data (no network) |
 | `SECURITY.md` | How to report a vulnerability, and the controls that protect the hive |
 | `.claude/agents/` | Profiles of the 13 bees |
@@ -35,9 +35,9 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 1. **Repository:** the `colmeia-cti` repository on GitHub is **public** (decision of 2026-12-19): everything committed is world-readable, so only `TLP:CLEAR` content goes in. Protect the `main` branch: require a pull request and the `validate` check, and don't let admins bypass them. While the project has one owner, require no approvals, because GitHub doesn't let a pull request's author approve it. Turn on code-owner review once a second reviewer joins.
 2. **Claude GitHub App:** install it on the repository so cloud sessions can clone it and open pull requests.
 3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
-4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). Licensed API keys as environment secrets, never in the repository.
-5. **Connectors:** connect in claude.ai only the licensed connectors the pilot uses (e.g. Recorded Future, Bitsight).
-6. **First cycle:** ask the queen: *"Propose the forager's weekly scheduled task and the guard and architect tasks for every pull request, as described in hive/schedule.md."* Approve them before they are created.
+4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). No API keys: the pilot uses free sources only. If a key is ever needed, keep it as an environment secret, never in the repository.
+5. **Connectors:** connect none; the pilot uses free sources only (ADR-0002). Turn off the account connectors the hive doesn't need, because cloud threads receive all of them.
+6. **First cycle:** follow step 8 of `docs/claude-project-handoff.md`, the full setup guide. A weekly forager task (`colmeia-forager`) already exists outside the project, so the queen proposes a replacement for it, not a second one, plus the guard and architect tasks for every pull request. Approve each one before it is created.
 7. **Check:** after the first run, confirm the forager's pull request, the guard and architect verdicts and the green automatic check; then the promotion pull request into `knowledge/`.
 
 ## Skills: what exists and what is missing
@@ -71,7 +71,8 @@ Bees read it without web access: `git fetch --depth=1 origin feeds && git show o
 pip install -r requirements.txt                           # hash-pinned
 python scripts/validate_structure.py --pilot              # validates the whole favo (TLP:CLEAR only)
 python scripts/check_write_scope.py forager intake/x.md   # confirms the bee writes where it may
-python -m unittest discover -s tests -v                   # validator and collector tests (offline)
+python scripts/build_index.py --check                     # knowledge/INDEX.md matches the objects (drop --check to rebuild)
+python -m unittest discover -s tests -v                   # validator, index and collector tests (offline)
 python scripts/collect_feeds.py --out /tmp/feeds          # a live snapshot, as CI makes it
 ```
 

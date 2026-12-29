@@ -1,6 +1,6 @@
 # ADR-0002 — Free OSINT collection in CI, published to a `feeds` branch
 
-- **Status:** accepted (pending the human merge of the pull request that introduces it)
+- **Status:** accepted (merged in pull request #5)
 - **Date:** 2026-12-19
 - **Decided by:** the repository owner
 
