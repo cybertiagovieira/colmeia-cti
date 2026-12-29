@@ -35,8 +35,8 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 1. **Repository:** the `colmeia-cti` repository on GitHub is **public** (decision of 2026-12-19): everything committed is world-readable, so only `TLP:CLEAR` content goes in. Protect the `main` branch: require a pull request and the `validate` check, and don't let admins bypass them. While the project has one owner, require no approvals, because GitHub doesn't let a pull request's author approve it. Turn on code-owner review once a second reviewer joins.
 2. **Claude GitHub App:** install it on the repository so cloud sessions can clone it and open pull requests.
 3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
-4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). Licensed API keys as environment secrets, never in the repository.
-5. **Connectors:** connect in claude.ai only the licensed connectors the pilot uses (e.g. Recorded Future, Bitsight).
+4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). No API keys: the pilot uses free sources only. If a key is ever needed, keep it as an environment secret, never in the repository.
+5. **Connectors:** connect none; the pilot uses free sources only (ADR-0002). Turn off the account connectors the hive doesn't need, because cloud threads receive all of them.
 6. **First cycle:** ask the queen: *"Propose the forager's weekly scheduled task and the guard and architect tasks for every pull request, as described in hive/schedule.md."* Approve them before they are created.
 7. **Check:** after the first run, confirm the forager's pull request, the guard and architect verdicts and the green automatic check; then the promotion pull request into `knowledge/`.
 
