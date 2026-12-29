@@ -10,4 +10,4 @@ refs: [products/weekly/2026-12-28-signals.md, intake/ivanti-itsm-integration-cre
 status: open
 ---
 
-Screen these provider incidents for concentration risk. Items other than the two Microsoft pages are unopened leads (network blocked); verify before use.
+Screen digest items 1, 3, 4, 8, 9 and 14 for concentration risk. Pages were opened on 2026-12-29; Ivanti's own advisory was not. Items 3, 8, 9 and 14 are single-publisher leads. Coinbase has confirmed neither an amount nor a link to the reported withdrawals.

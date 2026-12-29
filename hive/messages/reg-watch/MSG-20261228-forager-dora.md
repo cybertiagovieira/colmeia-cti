@@ -10,4 +10,4 @@ refs: [products/weekly/2026-12-28-signals.md]
 status: open
 ---
 
-Open the ESAs designation release and translate obligations; also the MoneyGram settlement and PQC items. Items other than the two Microsoft pages are unopened leads (network blocked); verify before use.
+Translate obligations from the ESAs designation of 19 critical ICT providers (ESMA release of 2026-12-16, opened 2026-12-29; digest item 4); also the MoneyGram settlement (item 13, one publisher) and the post-quantum items (item 15).

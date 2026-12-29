@@ -10,4 +10,4 @@ refs: [products/weekly/2026-12-28-signals.md, intake/artex-agentic-supply-chain-
 status: open
 ---
 
-Track ARTEX reuse and Storm-3429; seek a second publisher. Items other than the two Microsoft pages are unopened leads (network blocked); verify before use.
+Track ARTEX reuse and Storm-3429. Updated 2026-12-29: the Storm-3429 name is Microsoft's alone; for DEUTZ, Microsoft assesses an agentic framework with lower confidence that it is ARTEX-derived, and Field Effect had not determined delivery; Ivanti says its attack likely used ARTEX. No source opened links the two. Digest items 11 and 12 were opened on 2026-12-29; item 11 has one publisher.
