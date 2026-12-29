@@ -30,8 +30,7 @@
 | `validate` on bee pull requests | Works since PR #12 (2026-12-29). Before that, a hard-coded date in a test failed every bee pull request | Nothing |
 | **Forager schedule** | **Already exists:** the cloud scheduled task `colmeia-forager`, Mondays 06:37 Europe/Lisbon, created 2026-12-19 outside any project | Don't create a second one. Step 8 moves it into the project |
 | Forager pull requests | #8 (2026-12-21) and #10 (2026-12-28) are open with `validate` green, but no guard or architect verdict | Don't merge them before those reviews: they are the first cycle (step 8) |
-| Network access | The forager's environment still blocks almost every source: on 2026-12-28 it could open only `microsoft.com` | Add Blocks C and C2 (step 4) |
-| PR #7 `feat/build-index` | Adds `scripts/build_index.py` (rebuilds `knowledge/INDEX.md`) and updates the curator and architect | If it is still open, merge it before the first cycle: <https://github.com/cybertiagovieira/colmeia-cti/pull/7> |
+| Network access | The forager's environment still blocks almost every source: on 2026-12-28 it could open only `microsoft.com` | **Add Blocks C and C2 to that environment before its next Monday run** (step 4) |
 | `feeds` branch | Refreshed every day since 2026-12-20 (`SUMMARY.md`, `vulnerabilities.json`, `kev-catalog.json`, `signals.json`, `ransomware.json`) | Nothing. The cron says 05:23 UTC, but GitHub has run it between about 11:50 and 14:40 UTC |
 | Claude Code version | Local-folder threads need **2.1.302 or later** | Only if you want local threads: check with `claude --version` (step 10) |
 | Plan | Projects need Pro, Max, Ultra, Team or Enterprise. Memory must be on in claude.ai settings | Check that memory is on |
@@ -83,7 +82,7 @@ Already created it? Check that the repository is attached and **Project coordina
 **Project settings › General**
 
 - **Name and icon:** `Colmeia CTI`, icon **Binoculars** (or **Shapes**).
-- **Project instructions:** paste **Block B** (section 4). It is the text of `hive/project-instructions.md`; if the two ever differ, that file wins. It is about 3,300 characters; the limit is 16,000.
+- **Project instructions:** paste **Block B** (section 4). It is the text of `hive/project-instructions.md`; if the two ever differ, that file wins. It is about 3,200 characters; the limit is 16,000.
 
 ### Step 4: Environment settings
 
@@ -98,6 +97,8 @@ Already created it? Check that the repository is attached and **Project coordina
   - **Secrets:** none. The pilot uses free sources only.
   - **Setup script:** none. Threads install the hash-pinned dependencies themselves (Block B tells them to).
 - **Folders Claude can use without asking:** leave empty unless you set up local threads (step 10).
+
+**Do the same for the current forager.** `colmeia-forager` runs outside the project, with its own environment setting. Open the task at **claude.ai/code/routines** to see which environment it uses. If that isn't the one you just set up, add Blocks C and C2 there too, unless you replace the task (step 8) before its next Monday run.
 
 ### Step 5: Connectors
 
@@ -115,10 +116,10 @@ Send **Kickoff message 2**. The queen reads the favo and the `feeds` snapshot an
 
 ### Step 8: First cycle
 
-1. Check that PR #7 is merged. `main` accepts only branches that are up to date with it, so click **Update branch** on a pull request, and wait for a green check, before you merge it.
-2. Send **Kickoff message 3**. The queen proposes the guard and architect pull-request reviews, the architect's promotion task, and a forager task inside the project to replace `colmeia-forager`. **Approve each one** before it is created.
-3. When the new forager task exists, turn off the old `colmeia-forager` at **claude.ai/code/routines**, so the forager doesn't run twice every Monday.
-4. Send **Kickoff message 4**. The review tasks fire only when a pull request opens or gets a new commit, so ask for the reviews of #8 and #10 directly.
+1. Send **Kickoff message 3**. The queen proposes the guard and architect pull-request reviews, the architect's promotion task, and a forager task inside the project to replace `colmeia-forager`. **Approve each one** before it is created.
+2. When the new forager task exists, turn off the old `colmeia-forager` at **claude.ai/code/routines**, so the forager doesn't run twice every Monday.
+3. Send **Kickoff message 4**. The review tasks fire only when a pull request opens or gets a new commit, so ask for the reviews of #8 and #10 directly.
+4. When both verdicts approve, merge #8 first, then #10. `main` accepts only branches that are up to date with it, so click **Update branch** on each one and wait for a green check just before you merge it.
 
 Pilot order (from `docs/conversation-context.md`): forager → guard + architect → monthly-producer. Add the other bees' schedules only after one full cycle works.
 
@@ -184,7 +185,7 @@ You are the **Queen** of the Colmeia CTI hive. You coordinate; you do not hold k
 - Answer me in European Portuguese, in executive style: bold headers, short lists, firm conclusions, facts separated from inferences and uncertainties.
 
 **Standing decisions (pilot)**
-- Free sources only: the Claude subscription is the single paid item. Use no licensed connector or paid API; registry entries that name `recorded-future`, `silobreaker` or `bitsight` stay inactive until I decide otherwise. The daily `feeds` branch snapshot (ADR-0002) is the first source; open original pages only on the allowed domains.
+- Free sources only: the Claude subscription is the single paid item. Use no licensed connector or paid API unless I decide otherwise. The daily `feeds` branch snapshot (ADR-0002) is the first source; open original pages only on the allowed domains.
 - The repository is public: everything committed — tasks, lessons, products, the questions the hive asks — is world-readable. Nothing that reveals a bank's interests goes in.
 - This is a personal side project with one owner and no deadlines: prefer a solid foundation to speed, and do not raise timeline risks.
 - Bee pull requests are opened under my GitHub account, `cybertiagovieira`. GitHub-event tasks for the guard and the architect filter on that author; a pull request from anyone else gets no bee review, and I close it.
@@ -304,6 +305,7 @@ Pull requests #8 and #10 are forager runs that never got a review. For each one,
 | `validation/source-registry.yaml` | Admiralty grades per source | Guard, architect, curator |
 | `schemas/*.json` | Knowledge object, task, message, product | Humans |
 | `scripts/validate_structure.py`, `check_write_scope.py`, `hive_safety.py` | The gates CI runs | Humans |
+| `scripts/build_index.py` | Rebuilds `knowledge/INDEX.md` from the validated objects | Humans |
 | `scripts/collect_feeds.py`, `feeds.yaml` | Free OSINT collector and feed list | Humans |
 | `.github/workflows/validate.yml`, `collect-feeds.yml` | The `validate` check; the daily snapshot | Humans |
 | `feeds` branch (never merged) | `SUMMARY.md` + JSON snapshot, read with `git show origin/feeds:SUMMARY.md` | GitHub Actions |

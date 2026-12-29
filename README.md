@@ -37,7 +37,7 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
 4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). No API keys: the pilot uses free sources only. If a key is ever needed, keep it as an environment secret, never in the repository.
 5. **Connectors:** connect none; the pilot uses free sources only (ADR-0002). Turn off the account connectors the hive doesn't need, because cloud threads receive all of them.
-6. **First cycle:** ask the queen: *"Propose the forager's weekly scheduled task and the guard and architect tasks for every pull request, as described in hive/schedule.md."* Approve them before they are created.
+6. **First cycle:** follow step 8 of `docs/claude-project-handoff.md`, the full setup guide. A weekly forager task (`colmeia-forager`) already exists outside the project, so the queen proposes a replacement for it, not a second one, plus the guard and architect tasks for every pull request. Approve each one before it is created.
 7. **Check:** after the first run, confirm the forager's pull request, the guard and architect verdicts and the green automatic check; then the promotion pull request into `knowledge/`.
 
 ## Skills: what exists and what is missing
