@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T14:38:20Z",
- "snapshot_date": "2026-12-28",
+ "generated_at": "2026-12-29T13:46:30Z",
+ "snapshot_date": "2026-12-29",
  "window": {
-  "since": "2026-12-14",
-  "until": "2026-12-28",
+  "since": "2026-12-15",
+  "until": "2026-12-29",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -126,7 +126,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.78185,
-   "epss_percentile": 0.99592,
+   "epss_percentile": 0.99593,
    "tier": "P1"
   },
   {
@@ -141,7 +141,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.36562,
-   "epss_percentile": 0.98578,
+   "epss_percentile": 0.98579,
    "tier": "P2"
   },
   {
@@ -171,7 +171,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.28867,
-   "epss_percentile": 0.98249,
+   "epss_percentile": 0.9825,
    "tier": "P2"
   },
   {
@@ -186,7 +186,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.23955,
-   "epss_percentile": 0.97953,
+   "epss_percentile": 0.97954,
    "tier": "P2"
   },
   {
@@ -201,7 +201,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.17143,
-   "epss_percentile": 0.97257,
+   "epss_percentile": 0.97258,
    "tier": "P2"
   },
   {
@@ -216,7 +216,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.15465,
-   "epss_percentile": 0.9699,
+   "epss_percentile": 0.96991,
    "tier": "P2"
   },
   {
@@ -231,7 +231,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.10487,
-   "epss_percentile": 0.96005,
+   "epss_percentile": 0.96008,
    "tier": "P2"
   },
   {
@@ -246,7 +246,7 @@
    "cvss": 9.2,
    "published": "2026-12-16",
    "epss": 0.07256,
-   "epss_percentile": 0.94657,
+   "epss_percentile": 0.94662,
    "tier": "P2"
   },
   {
@@ -261,7 +261,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.0556,
-   "epss_percentile": 0.93276,
+   "epss_percentile": 0.93282,
    "tier": "P2"
   },
   {
@@ -276,7 +276,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.05016,
-   "epss_percentile": 0.92703,
+   "epss_percentile": 0.92709,
    "tier": "P2"
   },
   {
@@ -291,7 +291,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.03843,
-   "epss_percentile": 0.90724,
+   "epss_percentile": 0.90731,
    "tier": "P2"
   },
   {
@@ -306,7 +306,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.03507,
-   "epss_percentile": 0.8984,
+   "epss_percentile": 0.89847,
    "tier": "P2"
   },
   {
@@ -321,7 +321,7 @@
    "cvss": 9.3,
    "published": "2026-12-17",
    "epss": 0.03327,
-   "epss_percentile": 0.89307,
+   "epss_percentile": 0.89314,
    "tier": "P2"
   },
   {
@@ -336,7 +336,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.03171,
-   "epss_percentile": 0.88771,
+   "epss_percentile": 0.88779,
    "tier": "P2"
   },
   {
@@ -351,7 +351,22 @@
    "cvss": null,
    "published": null,
    "epss": 0.03128,
-   "epss_percentile": 0.88613,
+   "epss_percentile": 0.88621,
+   "tier": "P2"
+  },
+  {
+   "cve": "CVE-2026-156441",
+   "kev": true,
+   "kev_added": "2026-12-23",
+   "ransomware": "Unknown",
+   "vendor": "Quantum",
+   "product": "CatDV",
+   "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+   "description": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+   "cvss": null,
+   "published": null,
+   "epss": 0.03033,
+   "epss_percentile": 0.88275,
    "tier": "P2"
   },
   {
@@ -366,7 +381,7 @@
    "cvss": 9.5,
    "published": "2026-12-17",
    "epss": 0.02874,
-   "epss_percentile": 0.87625,
+   "epss_percentile": 0.87633,
    "tier": "P2"
   },
   {
@@ -381,7 +396,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.028,
-   "epss_percentile": 0.87283,
+   "epss_percentile": 0.8729,
    "tier": "P2"
   },
   {
@@ -396,7 +411,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.02451,
-   "epss_percentile": 0.8533,
+   "epss_percentile": 0.85341,
    "tier": "P2"
   },
   {
@@ -411,7 +426,37 @@
    "cvss": null,
    "published": null,
    "epss": 0.02247,
-   "epss_percentile": 0.83927,
+   "epss_percentile": 0.83937,
+   "tier": "P2"
+  },
+  {
+   "cve": "CVE-2026-139968",
+   "kev": true,
+   "kev_added": "2026-12-28",
+   "ransomware": "Unknown",
+   "vendor": "Six Apart",
+   "product": "Movable Type",
+   "title": "Six Apart Movable Type Code Injection Vulnerability",
+   "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+   "cvss": null,
+   "published": null,
+   "epss": 0.02231,
+   "epss_percentile": 0.83826,
+   "tier": "P2"
+  },
+  {
+   "cve": "CVE-2026-156442",
+   "kev": true,
+   "kev_added": "2026-12-23",
+   "ransomware": "Unknown",
+   "vendor": "Quantum",
+   "product": "CatDV",
+   "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+   "description": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+   "cvss": null,
+   "published": null,
+   "epss": 0.02174,
+   "epss_percentile": 0.83397,
    "tier": "P2"
   },
   {
@@ -426,7 +471,22 @@
    "cvss": null,
    "published": null,
    "epss": 0.02058,
-   "epss_percentile": 0.82432,
+   "epss_percentile": 0.82443,
+   "tier": "P2"
+  },
+  {
+   "cve": "CVE-2026-152654",
+   "kev": true,
+   "kev_added": "2026-12-28",
+   "ransomware": "Unknown",
+   "vendor": "SonicWall",
+   "product": "SMA1000 Appliances",
+   "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+   "cvss": null,
+   "published": null,
+   "epss": 0.01991,
+   "epss_percentile": 0.81857,
    "tier": "P2"
   },
   {
@@ -441,7 +501,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01891,
-   "epss_percentile": 0.8082,
+   "epss_percentile": 0.80833,
    "tier": "P2"
   },
   {
@@ -456,7 +516,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01835,
-   "epss_percentile": 0.80203,
+   "epss_percentile": 0.80218,
    "tier": "P2"
   },
   {
@@ -471,7 +531,7 @@
    "cvss": 8.1,
    "published": "2026-12-18",
    "epss": 0.01739,
-   "epss_percentile": 0.79076,
+   "epss_percentile": 0.79088,
    "tier": "P2"
   },
   {
@@ -486,7 +546,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01634,
-   "epss_percentile": 0.77744,
+   "epss_percentile": 0.77758,
    "tier": "P2"
   },
   {
@@ -501,22 +561,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.0163,
-   "epss_percentile": 0.77667,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-156441",
-   "kev": true,
-   "kev_added": "2026-12-23",
-   "ransomware": "Unknown",
-   "vendor": "Quantum",
-   "product": "CatDV",
-   "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
-   "description": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.01624,
-   "epss_percentile": 0.77582,
+   "epss_percentile": 0.77681,
    "tier": "P2"
   },
   {
@@ -531,7 +576,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01602,
-   "epss_percentile": 0.77269,
+   "epss_percentile": 0.77283,
    "tier": "P2"
   },
   {
@@ -546,7 +591,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01444,
-   "epss_percentile": 0.74824,
+   "epss_percentile": 0.74838,
    "tier": "P2"
   },
   {
@@ -561,7 +606,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01376,
-   "epss_percentile": 0.73672,
+   "epss_percentile": 0.73687,
    "tier": "P2"
   },
   {
@@ -576,7 +621,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01298,
-   "epss_percentile": 0.72087,
+   "epss_percentile": 0.72103,
    "tier": "P2"
   },
   {
@@ -591,22 +636,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01286,
-   "epss_percentile": 0.71836,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-156442",
-   "kev": true,
-   "kev_added": "2026-12-23",
-   "ransomware": "Unknown",
-   "vendor": "Quantum",
-   "product": "CatDV",
-   "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
-   "description": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.01143,
-   "epss_percentile": 0.68492,
+   "epss_percentile": 0.71852,
    "tier": "P2"
   },
   {
@@ -621,7 +651,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.00916,
-   "epss_percentile": 0.62037,
+   "epss_percentile": 0.62059,
    "tier": "P2"
   },
   {
@@ -636,7 +666,22 @@
    "cvss": null,
    "published": null,
    "epss": 0.0086,
-   "epss_percentile": 0.60338,
+   "epss_percentile": 0.6036,
+   "tier": "P2"
+  },
+  {
+   "cve": "CVE-2026-155261",
+   "kev": true,
+   "kev_added": "2026-12-28",
+   "ransomware": "Unknown",
+   "vendor": "Rocket Software",
+   "product": "Rocket Terminal Emulator",
+   "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+   "description": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+   "cvss": null,
+   "published": null,
+   "epss": 0.00584,
+   "epss_percentile": 0.49252,
    "tier": "P2"
   },
   {
@@ -651,7 +696,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.0057,
-   "epss_percentile": 0.48427,
+   "epss_percentile": 0.48445,
    "tier": "P2"
   },
   {
@@ -666,22 +711,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.04567,
-   "epss_percentile": 0.92099,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-155818",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Zbtlink WG3526 firmware 26.08.08 and Zbtlink Z8103AX firmware 26.08.06 contain an unauthenticated OS command injection in the set_wifi_client operation of the /cgi-bin/webapi CGI interface. The handler inserts the request's macaddr parameter into an awk program without sanitization while handling a request that fails access token validation, so a crafted macaddr value that injects an awk system()…",
-   "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.03489,
-   "epss_percentile": 0.89789,
+   "epss_percentile": 0.92104,
    "tier": "P3"
   },
   {
@@ -696,7 +726,7 @@
    "cvss": 9.3,
    "published": "2026-12-21",
    "epss": 0.03204,
-   "epss_percentile": 0.88885,
+   "epss_percentile": 0.88893,
    "tier": "P3"
   },
   {
@@ -711,7 +741,7 @@
    "cvss": 9.3,
    "published": "2026-12-22",
    "epss": 0.03138,
-   "epss_percentile": 0.88654,
+   "epss_percentile": 0.88661,
    "tier": "P3"
   },
   {
@@ -726,37 +756,7 @@
    "cvss": 9.3,
    "published": "2026-12-15",
    "epss": 0.03029,
-   "epss_percentile": 0.88249,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-151302",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability was identified in Tenda W18E 16.01.0.23(5258). This issue affects some unknown processing of the component httpd. The manipulation of the argument logoUrl leads to os command injection. The attack may be initiated remotely. The exploit is publicly available and might be used.",
-   "cvss": 9.3,
-   "published": "2026-12-14",
-   "epss": 0.02802,
-   "epss_percentile": 0.87289,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158251",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN administrators to execute root commands by abusing inconsistent subnet identifier parsing. Attackers holding the PVESDNAdmin role can create a subnet with shell metacharacters interpolated into ifupdown2 route or SNAT lines, executing commands as root on every cluster node.",
-   "cvss": 9.4,
-   "published": "2026-12-22",
-   "epss": 0.02657,
-   "epss_percentile": 0.86577,
+   "epss_percentile": 0.88255,
    "tier": "P3"
   },
   {
@@ -771,52 +771,7 @@
    "cvss": 9.3,
    "published": "2026-12-23",
    "epss": 0.02438,
-   "epss_percentile": 0.85251,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160131",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "@smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute commands via unquoted outputDir and weakly validated extOutput arguments. Attackers who influence the output directory or format can inject shell metacharacters such as semicolons into the soffice command run by execSync(), executing commands as the Nod…",
-   "cvss": 9.3,
-   "published": "2026-12-26",
-   "epss": 0.02311,
-   "epss_percentile": 0.84394,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158987",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "goshs 2.0.0 before 2.1.9 contains a missing authentication vulnerability in the Check() startup guard that allows unauthenticated attackers to reach command execution and catcher modes when basic auth credentials are empty. Attackers can target servers configured with a -b value of ':' or empty config credentials, sending command messages over the /?ws websocket to execute commands as the goshs u…",
-   "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.02198,
-   "epss_percentile": 0.8357,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2020-37295",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value passed to add() can inject shell metacharacters such as semicolons to execute operating system commands with Node.js process privileges.",
-   "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.02086,
-   "epss_percentile": 0.8269,
+   "epss_percentile": 0.85261,
    "tier": "P3"
   },
   {
@@ -831,7 +786,7 @@
    "cvss": 8.6,
    "published": "2026-12-21",
    "epss": 0.02071,
-   "epss_percentile": 0.82551,
+   "epss_percentile": 0.82562,
    "tier": "P3"
   },
   {
@@ -846,52 +801,7 @@
    "cvss": 8.6,
    "published": "2026-12-23",
    "epss": 0.01856,
-   "epss_percentile": 0.80444,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158535",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A weakness has been identified in TOTOLINK N350RT 9.3.5u.6466_B20250825/9.3.5u.6468_84ad6c0_B20250827. Impacted is an unknown function of the file cstecgi.cgi. Executing a manipulation of the argument topicurl can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.",
-   "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.01518,
-   "epss_percentile": 0.76071,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160235",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Ycode 1.8.0 before 1.43.0 contains an authentication bypass vulnerability in verifyApiAuth() in proxy.ts that fails open when getSupabaseEnvConfig() returns null. Unauthenticated attackers can call protected /ycode/api/* routes on direct-connection configured instances to mint API keys, publish content, upload files, and take over the site builder.",
-   "cvss": 9.3,
-   "published": "2026-12-26",
-   "epss": 0.01471,
-   "epss_percentile": 0.75313,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158813",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3 contains a missing authentication vulnerability in HandleAlterConfig() that allows unauthenticated attackers to write arbitrary etcd configuration keys via /management/config/alter. Attackers reaching management port 9091 can disable authorizationEnabled to read, modify or delete data, change superUsers, and redirect access logs to write files.",
-   "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.01399,
-   "epss_percentile": 0.74084,
+   "epss_percentile": 0.80458,
    "tier": "P3"
   },
   {
@@ -906,7 +816,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.01354,
-   "epss_percentile": 0.73243,
+   "epss_percentile": 0.73261,
    "tier": "P3"
   },
   {
@@ -921,22 +831,7 @@
    "cvss": 8.6,
    "published": "2026-12-22",
    "epss": 0.01317,
-   "epss_percentile": 0.72454,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160086",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass vulnerability in the proxy outpost's nginx forward-auth handler that lets requests skip session checks. Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read a…",
-   "cvss": 9.3,
-   "published": "2026-12-26",
-   "epss": 0.01243,
-   "epss_percentile": 0.70917,
+   "epss_percentile": 0.72471,
    "tier": "P3"
   },
   {
@@ -951,22 +846,22 @@
    "cvss": 9.3,
    "published": "2026-12-21",
    "epss": 0.01221,
-   "epss_percentile": 0.70414,
+   "epss_percentile": 0.70433,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-155832",
+   "cve": "CVE-2026-160180",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "NocoBase @nocobase/plugin-block-template from 1.7.0 prior to 2.2.59 contains a privilege escalation vulnerability in the blockTemplates:link action, which any signed-in user may call because the plugin grants every blockTemplates action to the loggedIn role and passes the request values unfiltered to repository.create() on the blockTemplateLinks collection. Attackers with an account holding the d…",
+   "description": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an unknown function of the component mod_session. Such manipulation leads to improper authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
    "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.01177,
-   "epss_percentile": 0.69357,
+   "published": "2026-12-27",
+   "epss": 0.01196,
+   "epss_percentile": 0.69836,
    "tier": "P3"
   },
   {
@@ -981,7 +876,7 @@
    "cvss": 9.9,
    "published": "2026-12-15",
    "epss": 0.01137,
-   "epss_percentile": 0.68355,
+   "epss_percentile": 0.68373,
    "tier": "P3"
   },
   {
@@ -996,37 +891,7 @@
    "cvss": 9.3,
    "published": "2026-12-23",
    "epss": 0.01124,
-   "epss_percentile": 0.68057,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158779",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Smart Gateways Smart Meter Gateway firmware through 2026120201 contains a default credentials vulnerability that allows unauthenticated remote attackers to gain administrative access through the web interface. Attackers can log in with the unchanged default admin:smartgateways credentials, which stay active after commissioning without enforced password changes, to take administrative control of t…",
-   "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.01104,
-   "epss_percentile": 0.6757,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158879",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "InsForge through 2.3.5 contains an authentication bypass vulnerability in findOrCreateThirdPartyUser() that links OAuth identities to existing accounts by unverified provider email. Unauthenticated attackers can register a victim's email on Discord or GitHub without verification, sign in, and obtain a persistent session for the victim's account.",
-   "cvss": 9.3,
-   "published": "2026-12-23",
-   "epss": 0.01083,
-   "epss_percentile": 0.67038,
+   "epss_percentile": 0.68074,
    "tier": "P3"
   },
   {
@@ -1041,7 +906,7 @@
    "cvss": 8.5,
    "published": "2026-12-21",
    "epss": 0.01078,
-   "epss_percentile": 0.66897,
+   "epss_percentile": 0.66915,
    "tier": "P3"
   },
   {
@@ -1056,7 +921,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.01078,
-   "epss_percentile": 0.66897,
+   "epss_percentile": 0.66915,
    "tier": "P3"
   },
   {
@@ -1071,7 +936,7 @@
    "cvss": 9.4,
    "published": "2026-12-22",
    "epss": 0.01067,
-   "epss_percentile": 0.66654,
+   "epss_percentile": 0.66672,
    "tier": "P3"
   },
   {
@@ -1086,7 +951,7 @@
    "cvss": 8.8,
    "published": "2026-12-18",
    "epss": 0.01057,
-   "epss_percentile": 0.66316,
+   "epss_percentile": 0.66334,
    "tier": "P3"
   },
   {
@@ -1101,7 +966,7 @@
    "cvss": 9.3,
    "published": "2026-12-15",
    "epss": 0.01052,
-   "epss_percentile": 0.66147,
+   "epss_percentile": 0.66164,
    "tier": "P3"
   },
   {
@@ -1116,7 +981,7 @@
    "cvss": 9.3,
    "published": "2026-12-18",
    "epss": 0.01047,
-   "epss_percentile": 0.6603,
+   "epss_percentile": 0.66048,
    "tier": "P3"
   },
   {
@@ -1131,37 +996,22 @@
    "cvss": 8.8,
    "published": "2026-12-15",
    "epss": 0.01038,
-   "epss_percentile": 0.65743,
+   "epss_percentile": 0.65763,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-159152",
+   "cve": "CVE-2026-122186",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "facileManager before 6.0.11 contains a missing authentication vulnerability in the client-installer branch of admin-servers.php that allows unauthenticated attackers to retrieve stored ssh_* options. Attackers can request ssh=key_priv using the fixed default account key to obtain the SSH private key and gain root on managed servers as fm_user.",
-   "cvss": 10.0,
-   "published": "2026-12-24",
-   "epss": 0.01035,
-   "epss_percentile": 0.65665,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159174",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Tanq16 local-content-share through 37 contains a path traversal vulnerability in the /raw/, /download/, /delete/, /edit/ and /rename/ handlers in main.go. Unauthenticated remote attackers can send encoded ../ sequences that filepath.Join resolves outside data/ to read, overwrite, delete or rename server-accessible files.",
+   "description": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.",
    "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.00993,
-   "epss_percentile": 0.64463,
+   "published": "2026-12-17",
+   "epss": 0.01029,
+   "epss_percentile": 0.65503,
    "tier": "P3"
   },
   {
@@ -1176,7 +1026,7 @@
    "cvss": 9.3,
    "published": "2026-12-22",
    "epss": 0.0097,
-   "epss_percentile": 0.63752,
+   "epss_percentile": 0.63773,
    "tier": "P3"
   },
   {
@@ -1191,7 +1041,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.00968,
-   "epss_percentile": 0.6368,
+   "epss_percentile": 0.63701,
    "tier": "P3"
   },
   {
@@ -1206,37 +1056,7 @@
    "cvss": 9.1,
    "published": "2026-12-15",
    "epss": 0.00878,
-   "epss_percentile": 0.60894,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-151898",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "BaaRai ARTEX before 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to run shell commands in the panel container by steering worker models to call the unsandboxed Norma Monitor tool. Attackers can plant prompt instructions in scanned target content to read other tasks' transcripts and credentials and modify other tasks' workspaces as uid 10001.",
-   "cvss": 9.3,
-   "published": "2026-12-14",
-   "epss": 0.00867,
-   "epss_percentile": 0.60548,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159153",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Platypush before 1.4.2 contains a path traversal vulnerability in the unauthenticated GET /resources/ route that allows attackers to read files by bypassing an unnormalized startswith() check. Attackers can send ..%2f sequences to read config.yaml and main.db, then replay plaintext session tokens on /execute with shell.exec to run commands.",
-   "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.00864,
-   "epss_percentile": 0.6046,
+   "epss_percentile": 0.60916,
    "tier": "P3"
   },
   {
@@ -1251,52 +1071,22 @@
    "cvss": 8.6,
    "published": "2026-12-23",
    "epss": 0.00859,
-   "epss_percentile": 0.60305,
+   "epss_percentile": 0.60326,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-160205",
+   "cve": "CVE-2026-160556",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user.",
-   "cvss": 9.3,
-   "published": "2026-12-26",
-   "epss": 0.00848,
-   "epss_percentile": 0.59958,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159443",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "facileManager before 6.0.11 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through POST parameter names in admin-servers.php client registration. Attackers can use the default account key with addserial and update_from_client to read password hashes and SSH private keys via buildconf.php and activate unapproved servers.",
-   "cvss": 10.0,
-   "published": "2026-12-24",
-   "epss": 0.00838,
-   "epss_percentile": 0.59626,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160222",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user.",
-   "cvss": 9.3,
-   "published": "2026-12-26",
-   "epss": 0.0081,
-   "epss_percentile": 0.5872,
+   "description": "omxremote through 0.2.0 contains a path traversal vulnerability in httpRemoveFile() that allows unauthenticated attackers to delete files outside the media directory by injecting ../ sequences. Attackers can send a POST request to /remove with a crafted file parameter passed to os.RemoveAll() to recursively delete files and directories writable by the process.",
+   "cvss": 8.8,
+   "published": "2026-12-27",
+   "epss": 0.00797,
+   "epss_percentile": 0.58318,
    "tier": "P3"
   },
   {
@@ -1311,7 +1101,7 @@
    "cvss": 9.1,
    "published": "2026-12-23",
    "epss": 0.00792,
-   "epss_percentile": 0.58122,
+   "epss_percentile": 0.5814,
    "tier": "P3"
   },
   {
@@ -1326,37 +1116,22 @@
    "cvss": 9.1,
    "published": "2026-12-15",
    "epss": 0.00777,
-   "epss_percentile": 0.57603,
+   "epss_percentile": 0.5762,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-159159",
+   "cve": "CVE-2026-160191",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability in ValidateHttpRequest path matching because the radix tree lookupRecursive() compares escaped path segments without percent-decoding. Unauthenticated attackers can send percent-encoded paths that validate against public parameterized operations while Go routers dispatch them to handlers requiring authentication.",
-   "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.00768,
-   "epss_percentile": 0.57316,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160227",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "PGYER CodeFever before commit 21078db contains an improper restriction of excessive authentication attempts vulnerability in the resetPassword() action of application/controllers/user.php. Unauthenticated attackers knowing an account email can brute-force weak TOTP reset codes, which are multiples of 4 across 21 time steps, to reset passwords and take over accounts.",
-   "cvss": 9.3,
+   "description": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+   "cvss": 9.8,
    "published": "2026-12-26",
-   "epss": 0.00742,
-   "epss_percentile": 0.56397,
+   "epss": 0.00739,
+   "epss_percentile": 0.56311,
    "tier": "P3"
   },
   {
@@ -1371,22 +1146,7 @@
    "cvss": 9.3,
    "published": "2026-12-18",
    "epss": 0.00718,
-   "epss_percentile": 0.555,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-157089",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability was identified in Four-Faith F-NR100 2.0. This issue affects some unknown processing. Such manipulation leads to hard-coded credentials. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "cvss": 9.3,
-   "published": "2026-12-22",
-   "epss": 0.00711,
-   "epss_percentile": 0.55209,
+   "epss_percentile": 0.55517,
    "tier": "P3"
   },
   {
@@ -1401,82 +1161,22 @@
    "cvss": 9.4,
    "published": "2026-12-21",
    "epss": 0.00703,
-   "epss_percentile": 0.54927,
+   "epss_percentile": 0.54946,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-160090",
+   "cve": "CVE-2026-160190",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "OCO-Server before 1.3.0 contains an incorrect authorization vulnerability in CoreLogic::createDeploymentRule() and editDeploymentRule() that checks only group write permission, not per-computer deploy permission. Authenticated users with group write rights can create deployment rules installing packages on unauthorized computers, running commands as root or SYSTEM on managed systems.",
+   "description": "Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
    "cvss": 9.4,
-   "published": "2026-12-26",
-   "epss": 0.00701,
-   "epss_percentile": 0.54862,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160414",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "OpenSign through 3.3.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to log in as contacts by using the contact's email address as both username and password. Attackers can authenticate through /app/login or the loginuser function to read, download, and modify signer documents and change the password to take over the account.",
-   "cvss": 9.3,
-   "published": "2026-12-26",
-   "epss": 0.00694,
-   "epss_percentile": 0.54592,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160191",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
-   "cvss": 9.8,
    "published": "2026-12-26",
    "epss": 0.00685,
-   "epss_percentile": 0.54224,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159160",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Pb33f libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to evade security requirements by exploiting segment-unaware server base path prefix stripping. Attackers can send requests like /apistatus that compatibilityCandidates() and stripBaseFromPath() validate as a public operation, while the root router dispatches them to auth…",
-   "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.00673,
-   "epss_percentile": 0.53677,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159562",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their clone's .git directory because the symlink check does not reject links into .git. An attacker who can push to a tracked repository can symlink kustomization.yaml, the Helm dependency marker, or hydrated…",
-   "cvss": 9.4,
-   "published": "2026-12-24",
-   "epss": 0.00656,
-   "epss_percentile": 0.52898,
+   "epss_percentile": 0.54211,
    "tier": "P3"
   },
   {
@@ -1491,67 +1191,7 @@
    "cvss": 9.9,
    "published": "2026-12-15",
    "epss": 0.00639,
-   "epss_percentile": 0.5206,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160190",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
-   "cvss": 9.4,
-   "published": "2026-12-26",
-   "epss": 0.00635,
-   "epss_percentile": 0.51888,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-144413",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check or ownership verification — when the target user has no sto…",
-   "cvss": 9.1,
-   "published": "2026-12-23",
-   "epss": 0.00633,
-   "epss_percentile": 0.51772,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159417",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Convex Auth before 0.0.99 contains an improper authentication vulnerability in createVerificationCodeImpl() that lets unauthenticated attackers take over accounts by supplying an email parameter to phone providers. Attackers can submit a victim's email alongside their own phone number to sign in as the victim, or mark arbitrary phone numbers as verified on their own account.",
-   "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.00611,
-   "epss_percentile": 0.50624,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-158278",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Outstatic 1.5.0-canary.0 before 2.2.6 contains a cross-site scripting vulnerability in the /api/outstatic/media/* route that serves fetched GitHub files without Content-Type or CSP headers. Attackers can send signed-in editors a media link to attacker-hosted HTML or SVG files, executing script that steals the editor's session and repo-scoped GitHub token.",
-   "cvss": 9.3,
-   "published": "2026-12-22",
-   "epss": 0.00574,
-   "epss_percentile": 0.48705,
+   "epss_percentile": 0.52077,
    "tier": "P3"
   },
   {
@@ -1566,7 +1206,7 @@
    "cvss": 9.9,
    "published": "2026-12-15",
    "epss": 0.0057,
-   "epss_percentile": 0.48443,
+   "epss_percentile": 0.48461,
    "tier": "P3"
   },
   {
@@ -1581,22 +1221,7 @@
    "cvss": 9.1,
    "published": "2026-12-16",
    "epss": 0.00541,
-   "epss_percentile": 0.46807,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159138",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Kirschbaum-development eloquent-power-joins before 4.4.0 contains an sql injection vulnerability that allows attackers to inject SQL by supplying a crafted aggregation argument to orderByPowerJoins(). Attackers controlling a forwarded sort aggregation value can inject SQL into the selectRaw() SELECT clause to read data from any table the database connection can access.",
-   "cvss": 9.3,
-   "published": "2026-12-24",
-   "epss": 0.00529,
-   "epss_percentile": 0.4603,
+   "epss_percentile": 0.4682,
    "tier": "P3"
   },
   {
@@ -1611,7 +1236,7 @@
    "cvss": 9.9,
    "published": "2026-12-15",
    "epss": 0.00503,
-   "epss_percentile": 0.44351,
+   "epss_percentile": 0.44361,
    "tier": "P3"
   },
   {
@@ -1626,7 +1251,7 @@
    "cvss": 9.0,
    "published": "2026-12-15",
    "epss": 0.00467,
-   "epss_percentile": 0.41719,
+   "epss_percentile": 0.41734,
    "tier": "P3"
   },
   {
@@ -1641,7 +1266,7 @@
    "cvss": 9.3,
    "published": "2026-12-18",
    "epss": 0.00464,
-   "epss_percentile": 0.41503,
+   "epss_percentile": 0.41518,
    "tier": "P3"
   },
   {
@@ -1656,7 +1281,7 @@
    "cvss": 9.3,
    "published": "2026-12-22",
    "epss": 0.00439,
-   "epss_percentile": 0.39487,
+   "epss_percentile": 0.39499,
    "tier": "P3"
   },
   {
@@ -1671,22 +1296,7 @@
    "cvss": 9.6,
    "published": "2026-12-15",
    "epss": 0.00436,
-   "epss_percentile": 0.39222,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-159629",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "The ccsds CFDP module 0.4.0 through 1.0.8 contains a path traversal vulnerability in FilesystemBasedFilestore.constructTarget() that allows unauthenticated remote CFDP entities to escape the filestore root. Attackers can send Metadata PDUs or filestore requests with '../' or '..\\' file names to create, overwrite, rename, or delete files outside the configured root directory.",
-   "cvss": 8.8,
-   "published": "2026-12-25",
-   "epss": 0.00425,
-   "epss_percentile": 0.38265,
+   "epss_percentile": 0.39235,
    "tier": "P3"
   },
   {
@@ -1700,8 +1310,8 @@
    "description": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
    "cvss": 9.1,
    "published": "2026-12-26",
-   "epss": 0.00356,
-   "epss_percentile": 0.30701,
+   "epss": 0.00384,
+   "epss_percentile": 0.34,
    "tier": "P3"
   },
   {
@@ -1720,74 +1330,29 @@
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-160651",
+   "cve": "CVE-2026-161556",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access.",
-   "cvss": 10.0,
-   "published": "2026-12-28",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160639",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Radar 1.4.4 before 1.21.5 contains a remote code execution vulnerability that allows users who can edit Secrets to run commands via untrusted kubeconfig exec plugins in handleCAPIClusterConnect(). Attackers can plant a malicious -kubeconfig Cluster API Secret whose exec plugin runs on the operator's workstation upon Connect, exposing kubeconfig and cloud credentials.",
+   "description": "Multica Desktop through 0.19.0 contains an origin validation vulnerability in createRendererWebPreferences() that disables webSecurity for file:// renderer windows, allowing authenticated workspace guests to read local files. Attackers can post a comment with an HTML code block whose script runs in the CodeBlockIframe preview when a victim opens the issue, stealing the plaintext personal access t…",
    "cvss": 9.4,
-   "published": "2026-12-28",
+   "published": "2026-12-29",
    "epss": null,
    "epss_percentile": null,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-160180",
+   "cve": "CVE-2026-160777",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an unknown function of the component mod_session. Such manipulation leads to improper authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
-   "cvss": 9.3,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160551",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "SadFile through 2.0 contains an execution after redirect vulnerability in islogin() in function/function.php that allows unauthenticated attackers to bypass authentication because execution continues after redirecting. Attackers can send requests to function/api.php and function/postshare.php to read storage access and secret keys via getPolicyInfo, change the administrator password, rename files…",
-   "cvss": 9.3,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160657",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Papercut SMTP 8.0.0 before 8.1.1 contains a missing authentication vulnerability in the PUT /api/rules handler that allows unauthenticated attackers to store Invoke Process rules. Attackers can set ProcessToRun and ProcessCommandLine values, then send one SMTP message to execute an arbitrary program as the service user.",
+   "description": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose s…",
    "cvss": 9.3,
    "published": "2026-12-28",
    "epss": null,
@@ -1795,14 +1360,14 @@
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-160675",
+   "cve": "CVE-2026-160954",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "Magic before 24.5.19 contains an unverified password change vulnerability in the magic.auth.change-password slot that allows attackers to reset passwords without the old password or role verification. Attackers can register as root through a self-registration flow issuing server-signed tokens, then call PUT /magic/system/auth/change-password to take over the real root account.",
+   "description": "SOGo 2.0.0 before 5.12.13 contains an sql injection vulnerability in recordForEntryWithID: in GCSSessionsFolder.m that allows unauthenticated attackers to inject SQL through an unescaped session key. Attackers can send a crafted authentication cookie processed by SOGoSession valueForSessionKey: to read or modify the SOGo database and authenticate as existing users.",
    "cvss": 9.3,
    "published": "2026-12-28",
    "epss": null,
@@ -1810,135 +1375,75 @@
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-160556",
+   "cve": "CVE-2026-161347",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "omxremote through 0.2.0 contains a path traversal vulnerability in httpRemoveFile() that allows unauthenticated attackers to delete files outside the media directory by injecting ../ sequences. Attackers can send a POST request to /remove with a crafted file parameter passed to os.RemoveAll() to recursively delete files and directories writable by the process.",
+   "description": "Unmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo() that allows unauthenticated attackers to inject SQL through the user_token parameter. Attackers can read any database data, including private bookmarks and password reset tokens, and use reset tokens to take over accounts.",
+   "cvss": 9.3,
+   "published": "2026-12-29",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-161356",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication.",
+   "cvss": 9.3,
+   "published": "2026-12-29",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-161469",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "The MeetingHub developed by HAMASTAR Technology has a Use of Hard-coded Cryptographic Key vulnerability. Unauthenticated remote attackers can use this hard-coded key to encrypt the username they intend to query and send requests to the system API to retrieve user sensitive data, such as usernames and plain text passwords.",
+   "cvss": 9.3,
+   "published": "2026-12-29",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-161571",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "Manage My Damn Life 0.10.5 before 0.11.1 contains a weak password recovery vulnerability in otpIsValid() that validates reset codes against stored submission attempts instead of emailed codes. Unauthenticated attackers knowing a username can submit a chosen code's hash to /api/users/modifypassword, then the code itself, to reset any account password including administrators.",
+   "cvss": 9.3,
+   "published": "2026-12-29",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-160960",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "TranslateBooksWithLLMs before 1.8.2 contains a path traversal vulnerability in CheckpointManager.delete_checkpoint() that allows remote attackers to delete directories via the translation_id URL segment. Attackers using the API token embedded in the unauthenticated index page can send '..' to delete the job and glossary databases, or Windows paths to delete writable directories.",
    "cvss": 8.8,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160185",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability was determined in HestiaCP up to 1.10.5. Affected by this issue is some unknown functionality of the file /bin/v-change-web-domain-ftp-path. This manipulation of the argument ftp_path causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 1.10.6 can resolve this issue. Patch nam…",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160196",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability was found in OrchestratorInc agent-orchestrator up to 0.14.5. This impacts the function terminalMuxHandler of the file backend/internal/httpd/terminal_mux.go of the component Terminal Mux WebSocket. Performing a manipulation results in missing authorization. The attack is possible to be carried out remotely. The exploit has been made public and could be used. Upgrading to version…",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160242",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A security vulnerability has been detected in GoYourLife GOLiFE CARE X 2.02.05. Affected is an unknown function of the component BLE Firmware Command Handler. Such manipulation leads to out-of-bounds write. The attack needs to be initiated within the local network. The exploit has been disclosed publicly and may be used. This vulnerability only affects products that are no longer supported by the…",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160307",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A flaw has been found in Easypanel up to 2.30.0. This affects an unknown part of the file /ws/containerShell of the component Container Shell. This manipulation causes missing authorization. The attack is possible to be carried out remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160308",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability has been found in Easypanel up to 2.32.0. This vulnerability affects the function projects.getDockerContainers of the component tRPC Endpoint. Such manipulation leads to missing authorization. The attack may be performed from remote. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160310",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability was determined in Easypanel up to 2.32.0. Impacted is an unknown function of the file /api/upload-code of the component Source Code Upload API Endpoint. Executing a manipulation of the argument serviceName can lead to path traversal. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this…",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160325",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A vulnerability was identified in Easypanel up to 2.32.0. This issue affects the function services.wordpress.activatePlugin/services.wordpress.createUser/services.wordpress.optionAdd/services.wordpress.installPlugin of the component tRPC Procedures. Such manipulation of the argument name/roles/display_name/value leads to os command injection. It is possible to launch the attack remotely. The expl…",
-   "cvss": 8.6,
-   "published": "2026-12-27",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-160464",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A security flaw has been discovered in GL.iNet AR150, SF1200, S1300 and USB150 3.216/3.218. Impacted is an unknown function of the file /api/internet/ping of the component Ping/Traceroute. Performing a manipulation of the argument ping_addr/trace_addr results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for at…",
-   "cvss": 8.6,
    "published": "2026-12-28",
    "epss": null,
    "epss_percentile": null,
