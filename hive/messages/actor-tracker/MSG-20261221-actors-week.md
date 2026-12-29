@@ -6,10 +6,10 @@ to: actor-tracker
 task: TASK-20261221-forager-weekly
 subject: Review actor activity items 11-13 of the weekly digest
 created: 2026-12-21
-due: 2026-12-28
+due: 2027-01-05
 refs:
   - products/weekly/2026-12-21-signals.md
 status: open
 ---
 
-Covers The Com extortion, ARTEX and Secret Blizzard tooling, and the DPRK CITA Lab front. Items are unverified leads from the 2026-12-20 feeds snapshot; the digest lists them. Source pages could not be opened for several hosts (see digest limits).
+Covers The Com extortion, ARTEX and Secret Blizzard tooling, and the DPRK CITA Lab front. These are leads from the 2026-12-20 feeds snapshot; the digest links each. Forager opened only the Microsoft ARTEX material. Updated 2026-12-29; due date moved from 2026-12-28.

@@ -26,4 +26,4 @@ Scheduled weekly collection. No earlier `products/weekly/*-signals.md` exists, s
 
 ## Notes for the next bee
 
-Partial: hosts unit42.paloaltonetworks.com, www.bleepingcomputer.com and www.esma.europa.eu did not resolve, so most digest items are unverified leads and no drafts exist for them. Allow these hosts, then re-run or hand the leads to the specialist bees.
+First run was partial: several hosts did not resolve, so most digest items were left as unverified leads and no drafts exist for them. Correction run 2026-12-29-forager-001 (guard and architect verdicts on pull request 8) fixed the two drafts, the digest and the handoffs without new collection. The digest's limits paragraph lists what was opened. The SecurityWeek Azure page returned a bot challenge. ESET's post on the worm was not opened (taken from The Record). CVE-2026-145705 has no draft; it is flagged to vuln-sentinel.
