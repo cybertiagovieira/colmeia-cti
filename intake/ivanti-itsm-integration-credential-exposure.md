@@ -2,18 +2,32 @@
 id: incident--ivanti-itsm-integration-credential-exposure
 type: incident
 title: Ivanti ITSM integration-credential exposure and Storm-3429 Entra ID abuse
-aliases: [Storm-3429]
+aliases: []
 status: draft
 proposal: new
 tlp: CLEAR
-confidence: low
-materiality: non-material
+confidence: moderate
+materiality: material
 sources:
   - url: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
     title: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access
     publisher: Microsoft
     published: 2026-12-22
-    accessed: 2026-12-28
+    accessed: 2026-12-29
+    reliability: B
+    credibility: 2
+  - url: https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/
+    title: Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack
+    publisher: SecurityWeek
+    published: 2026-12-22
+    accessed: 2026-12-29
+    reliability: B
+    credibility: 3
+  - url: https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+    title: Ivanti shuts down ITSM cloud services after AI-driven cyberattack
+    publisher: BleepingComputer
+    published: 2026-12-22
+    accessed: 2026-12-29
     reliability: B
     credibility: 3
 produced_by:
@@ -22,39 +36,72 @@ produced_by:
   task: TASK-20261228-forager-weekly
 validated_by: []
 created: 2026-12-28
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 review_by: 2027-03-28
-attack_ids: [T1199, T1078.004, T1098.001, T1552.008, T1555.006, T1087.004, T1069.003, T1580, T1114.002, T1119]
+attack_ids: [T1199, T1078.004, T1098.001, T1555.006, T1087.004, T1069.003, T1580, T1114.002, T1119]
 cve_ids: []
 sectors: [financial-services]
 geographies: []
-related: [campaign--artex-agentic-supply-chain-deutz-serdia]
+related: []
 raf_link: []
 ---
 
 ## Summary
 
-A database holding customer-shared integration credentials of Ivanti IT Service Management was accessed. Microsoft reports Storm-3429, assessed to use an agentic offensive framework, then used those secrets against customers' Entra ID app registrations to read directory, Intune and mailbox data. A SaaS-provider credential store becomes a path into customer tenants.
+A database holding credentials that customers shared with Ivanti IT Service Management (ITSM) was accessed, and Ivanti suspended its ITSM cloud environments. Microsoft reports that an actor it tracks as Storm-3429 used such secrets against customers' Entra ID app registrations to read directory, Intune and mailbox data. A SaaS-provider credential store becomes a path into customer tenants.
 
 ## Facts
 
-- Ivanti reported the database access and suspended its ITSM cloud environments; its advisory is dated 2026-12-21 (per Microsoft; Ivanti page not opened). [1]
-- Earliest observed sign-in 2026-12-18 08:13 UTC. [1]
-- Access used stolen client secrets of single-tenant app registrations; the actor added credentials to other apps and, in some tenants, reached Azure resources (storage keys, AKS admin credentials, Key Vault). [1]
-- No CVE is named; this is a credential exposure. [1]
+**The exposure (Ivanti's statements, as reported)**
+
+- A database containing credentials that customers shared with Ivanti ITSM was accessed, and the ITSM cloud environments were suspended. Ivanti's advisory is dated 2026-12-21. Ivanti's page was not opened (host refused by the network policy). [1][2][3]
+- The attack started on 2026-12-17, initially in one data-center region; Ivanti saw activity in other environments from 2026-12-20. [2][3]
+- Ivanti is "only aware of a handful of customers whose data may have been impacted". [2][3]
+- Ivanti reports that customers have seen the leaked credentials used to access their environments; at least one customer environment was compromised. [2]
+- Ivanti says the attack was automated, likely using ARTEX and other AI tools, abused legitimate functionality, and that it believes no zero-day was exploited. [2][3] No CVE is named for this incident.
+
+**Activity in customer tenants**
+
+- Nomios says it observed failed and successful authentication with application credentials, followed by Microsoft Graph requests for directory information and resources reachable through the integrations. [2]
+- Microsoft's earliest observed successful service-principal sign-in was on 2026-12-18 at 08:13 UTC, using client secrets of single-tenant app registrations. [1]
+- Microsoft tracks the actor as Storm-3429 and assesses that it used an agentic offensive framework. [1] SecurityWeek and BleepingComputer report this attribution from Microsoft. [2][3]
+
+**Microsoft only [1]**
+
+- Through Microsoft Graph the actor listed tenant details, users, groups, directory roles, applications and, where permitted, Intune-managed devices.
+- It searched mailboxes for terms such as "password", "secret" and "api key" and retrieved selected messages.
+- It tried to add client secrets and certificates to other applications; most requests failed, but additions succeeded in multiple tenants and were later used to sign in. Verified new secrets expire in December 2028 and certificates in January 2027.
+- In a subset of tenants where the applications had Azure access, it retrieved storage account keys and Azure Kubernetes Service cluster-admin credentials, and tried to list Key Vault secrets, keys and certificates. Azure accepted a run-command request on a virtual machine; execution is not confirmed.
+
+**Behaviour behind the ATT&CK ids** (mapping and descriptions from Microsoft [1])
+
+- T1199: credentials shared with Ivanti turn a trusted vendor integration into a way into the tenant.
+- T1078.004: sign-in as the integrations' service principals with valid client secrets.
+- T1098.001: client secrets and certificates added to other applications.
+- T1555.006: attempted listing of Azure Key Vault secrets, keys and certificates.
+- T1087.004: users and their properties listed through Microsoft Graph.
+- T1069.003: groups, group members, directory roles and role assignments listed.
+- T1580: Azure Resource Manager used to discover infrastructure and inspect configuration.
+- T1114.002: mailboxes searched and messages retrieved through the applications' mail permissions.
+- T1119: the same keyword searches and message retrieval run across many tenants.
+- Microsoft also maps the mailbox search to T1552.008 (Chat Messages). No chat messages are reported, so that id is not carried here.
 
 ## Inferences
 
-- It is likely (55-80%) that any bank using Ivanti ITSM integrations with Entra ID is a candidate for review, regardless of confirmed compromise.
+- Confidence is moderate that shared credentials were exposed and used against customer tenants: Ivanti's statements, Microsoft's telemetry and Nomios' observation agree. It does not extend to the actor name or the framework assessment.
 
 ## Uncertainties
 
-- Single publisher; Ivanti's advisory and the scope of affected customers are unverified.
+- The Storm-3429 attribution is Microsoft's alone; other publications repeat it.
+- Ivanti's statements reach this draft through Microsoft, SecurityWeek and BleepingComputer; its advisory has not been opened.
+- How many customers had data or environments affected is not established beyond Ivanti's "handful" and at least one compromised environment.
+- A shared tool does not link this incident to other ARTEX-related activity; no source opened makes such a link.
 - No financial institution is reported as affected.
 
 ## 2LoD implications
 
-- **Operational vulnerability:** long-lived client secrets on workload identities; broad mailbox permissions.
+- **Recommendation:** any bank that stored Entra ID or other secrets in Ivanti ITSM should review them whether or not compromise is confirmed: rotate them, and check for added credentials on other applications, which survive rotation of the original secret. Challenge a first-line assumption that Ivanti's suspension closes the exposure: the app registrations sit in the customer's tenant and only the customer can rotate or disable them. [1]
+- **Operational vulnerability:** client secrets on workload identities; broad mailbox permissions; no multifactor prompt for app-only access.
 - **Systemic or concentration risk:** one SaaS credential store exposes many customer tenants.
 - **Geopolitical or macro-financial threat:** none attributed.
 - **Material financial and regulatory impact:** third-party incident-notification duties may apply if a bank is a customer; not assessed.
@@ -62,3 +109,4 @@ A database holding customer-shared integration credentials of Ivanti IT Service 
 ## Change log
 
 - 2026-12-28 — created by forager (run 2026-12-28-forager-001)
+- 2026-12-29 — corrected after guard and architect verdicts (run 2026-12-29-forager-002): added SecurityWeek and BleepingComputer, fixed Key Vault wording and dates, removed the Storm-3429 alias, the campaign link and T1552.008, described ATT&CK behaviour, set material, confidence moderate
