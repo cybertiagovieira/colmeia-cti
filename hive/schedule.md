@@ -45,4 +45,6 @@ Routine runs read the `feeds` branch snapshot through git, which the environment
 | `www.enisa.europa.eu` | ENISA |
 | `www.bis.org`, `www.fsb.org` | BIS and FSB |
 | `www.federalregister.gov`, `www.sec.gov`, `www.dfs.ny.gov` | US rules and supervisors |
-| `api.silobreaker.com` | Silobreaker API, only if licensed; key as environment secret |
+| `www.ncsc.gov.uk`, `www.cert.ssi.gouv.fr`, `www.cert.cyber.gouv.fr` | UK NCSC and CERT-FR (its feed items link to `www.cert.cyber.gouv.fr`) |
+| `www.microsoft.com`, `unit42.paloaltonetworks.com` | Vendor research |
+| `therecord.media`, `www.bleepingcomputer.com`, `www.securityweek.com`, `krebsonsecurity.com` | Security press |

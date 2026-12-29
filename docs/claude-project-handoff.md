@@ -101,7 +101,7 @@ Already created it? Check that the repository is attached and **Project coordina
 
 ### Step 5: Connectors
 
-- Connect **no** licensed connectors (Recorded Future, Silobreaker, Bitsight): the pilot uses free sources only. README step 5 and the registry still name them; see section 7.
+- Connect **no** licensed connectors (Recorded Future, Silobreaker, Bitsight): the pilot uses free sources only.
 - GitHub access comes from the Claude GitHub App, not from a connector.
 - Cloud threads receive **every connector on your claude.ai account**. Bees read hostile web content, so turn off connectors the hive doesn't need (mail, drive, calendar…): use **+ › Connectors** beside the message box in the project. This also becomes your account default, so turn them back on in other projects when you need them.
 
@@ -218,9 +218,7 @@ www.sec.gov
 www.dfs.ny.gov
 ```
 
-`api.silobreaker.com` is left out on purpose (licensed source).
-
-### Block C2: pages behind the feed items (from `scripts/feeds.yaml`)
+### Block C2: pages behind the feed items (from `hive/schedule.md`)
 
 ```text
 www.ncsc.gov.uk
@@ -234,7 +232,7 @@ www.securityweek.com
 krebsonsecurity.com
 ```
 
-`api.ransomware.live` is left out on purpose: bees read ransomware aggregates only from the snapshot, without victim names. `www.cert.cyber.gouv.fr` is where CERT-FR's feed items now link. C2 isn't in the Network table of `hive/schedule.md` yet (section 7).
+`api.ransomware.live` is left out on purpose: bees read ransomware aggregates only from the snapshot, without victim names. `www.cert.cyber.gouv.fr` is where CERT-FR's feed items now link.
 
 ### Kickoff message 1: seed project memory
 
@@ -316,11 +314,7 @@ Pull requests #8 and #10 are forager runs that never got a review. For each one,
 ## 7. Known gaps to fix by pull request (human-only paths)
 
 1. **Feed timing:** GitHub runs the 05:23 UTC snapshot hours late, so the Monday 06:37 forager reads Sunday's. Either accept a snapshot that is a day old or move the forager to Monday evening in `hive/schedule.md`.
-2. **Network table:** add the Block C2 domains to `hive/schedule.md`.
-3. **Licensed sources are still named:** README step 5, `connectors:` in `hive/registry.yaml` (`recorded-future`, `silobreaker`, `bitsight`) and `api.silobreaker.com` in `hive/schedule.md`. They contradict the free-sources-only decision. Block B neutralises them for now.
-4. **`docs/conversation-context.md` open decision 3** (licensed sources) is decided: free only.
-5. **ADR status lines:** ADR-0001 still says *proposed*; ADR-0002 says *pending the human merge*, but PR #5 merged it on 2026-12-19.
-6. **7 domain skills** named in the registry don't exist yet (step 1). Build them during the pilot.
+2. **7 domain skills** named in the registry don't exist yet (step 1). Build them during the pilot.
 
 ---
 

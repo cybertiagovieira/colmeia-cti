@@ -4,7 +4,7 @@
 # Changing this file is a human decision (pull request merged by a person).
 
 version: "0.1"
-updated: "2026-12-19"
+updated: "2026-12-29"
 
 bees:
   - id: queen
@@ -22,13 +22,13 @@ bees:
   - id: forager
     name: Forager
     caste: worker
-    description: Collects and normalises public threat signals and licensed-source items into the intake quarantine.
+    description: Collects and normalises public threat signals into the intake quarantine.
     value: Coverage and de-duplication before analysis.
     audience: [other bees]
     cadence: weekly
     triggers: [schedule]
     skills: [hive-protocol, forager-intake]
-    connectors: [web, recorded-future, silobreaker]
+    connectors: [web]
     writes: ["intake/*", "products/weekly/*", "hive/taskboard/*", "hive/messages/*"]
 
   - id: vuln-sentinel
@@ -40,7 +40,7 @@ bees:
     cadence: weekly
     triggers: [schedule]
     skills: [hive-protocol, vuln-sentinel]
-    connectors: [web, recorded-future]
+    connectors: [web]
     writes: ["intake/*", "products/weekly/*", "hive/taskboard/*", "hive/messages/*"]
 
   - id: actor-tracker
@@ -52,7 +52,7 @@ bees:
     cadence: weekly and on event
     triggers: [schedule, api]
     skills: [hive-protocol, actor-campaign-tracker]
-    connectors: [web, recorded-future, silobreaker]
+    connectors: [web]
     writes: ["intake/*", "products/weekly/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
 
   - id: third-party-watch
@@ -64,7 +64,7 @@ bees:
     cadence: weekly and on request
     triggers: [schedule, api]
     skills: [hive-protocol, third-party-watch]
-    connectors: [web, bitsight, recorded-future]
+    connectors: [web]
     writes: ["intake/*", "products/weekly/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
 
   - id: monthly-producer
@@ -88,7 +88,7 @@ bees:
     cadence: monthly or on request
     triggers: [schedule, api]
     skills: [hive-protocol, "cyber-sectorial-intelligence:cyber-sectorial-analysis", "cyber-sectorial-intelligence:silobreaker-sectorial-analysis", q01-q15-coverage-check]
-    connectors: [web, silobreaker]
+    connectors: [web]
     writes: ["intake/*", "products/monthly/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
 
   - id: reg-watch
@@ -112,7 +112,7 @@ bees:
     cadence: on request
     triggers: [project-conversation, api]
     skills: [hive-protocol, deep-research]
-    connectors: [web, recorded-future, silobreaker]
+    connectors: [web]
     writes: ["intake/*", "products/adhoc/*", "hive/taskboard/*", "hive/messages/*"]
 
   - id: guard

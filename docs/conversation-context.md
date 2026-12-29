@@ -50,7 +50,7 @@
 
 1. Account and data perimeter: a personal account with public information only, or a corporate Team or Enterprise account.
 2. Where the favo lives: private GitHub was recommended. **Decided 2026-12-19: public GitHub repository, `TLP:CLEAR` only.**
-3. Licensed sources in the pilot: Silobreaker, Recorded Future, Bitsight — only those with API or MCP use.
+3. Licensed sources in the pilot: Silobreaker, Recorded Future, Bitsight — only those with API or MCP use. **Decided 2026-12-19: none; free sources only (ADR-0002).**
 4. First 3 bees: recommended forager; guard with architect; monthly producer (Cloud or AI).
 5. Scaling path: self-hosted Managed Agents recommended, subject to the DORA ICT third-party assessment.
 
