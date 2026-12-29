@@ -50,5 +50,5 @@ Fix every error. List remaining warnings in the pull request.
 ## 6. Submit
 
 - Commit and push the branch; open one pull request with `.github/pull_request_template.md`.
-- Never merge. The guard, the architect and CI review; a human merges.
+- Never merge. The guard, the architect and CI review, the arbiter decides; a human merges. On `ARBITER VERDICT: RETURN` or a validator's rejection, fix the numbered changes on the same branch.
 - End with a short report: what changed, what was reused, open questions, blockers. If you were blocked, say exactly what is missing and stop.

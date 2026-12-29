@@ -33,6 +33,9 @@ validated_by:
   - bee: architect
     date: 2026-12-19
     report: https://github.com/example/colmeia-cti/pull/1#architect
+  - bee: arbiter
+    date: 2026-12-19
+    report: https://github.com/example/colmeia-cti/pull/1#arbiter
 created: 2026-12-19
 last_updated: 2026-12-19
 review_by: 2027-03-19
