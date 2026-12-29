@@ -46,7 +46,7 @@ class ValidateStructureTests(unittest.TestCase):
             "self-validation: 'forager' both produced and validated",
             "material claim needs at least 2 independent publishers",
             "pilot perimeter: TLP:AMBER is not allowed",
-            "canonical knowledge must be validated by: architect, guard",
+            "canonical knowledge must be validated by: arbiter, architect, guard",
             "type 'threat-actor' belongs in knowledge/actors/",
             "intake/ holds drafts only",
             "intake drafts need 'proposal",

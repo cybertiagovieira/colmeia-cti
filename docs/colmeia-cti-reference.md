@@ -10,7 +10,7 @@
 - **Queen:** a Claude project (Projects, beta) with instructions and memory; she coordinates, decomposes, dispatches and synthesises, and keeps no knowledge herself.
 - **Bees:** profiles in `.claude/agents/` that wrap domain skills in the common protocol; they run as project threads and scheduled tasks (calendar, GitHub events, API).
 - **Coordination by stigmergy:** a taskboard and inboxes in the favo. Synchronous debate only in interactive agent teams.
-- **Validation gates:** `intake/` (quarantine) → guard (facts) → architect (structure) and CI → human merge → promotion into `knowledge/`. Committee products go through the 2LoD challenger and human approval.
+- **Validation gates:** `intake/` (quarantine) → guard (facts) → architect (structure) and CI → arbiter (refutation and decision) → human merge → promotion into `knowledge/`. Committee products go through the 2LoD challenger and human approval.
 - **Least privilege:** per-bee write folders in the registry, enforced in CI; hive rules can only be changed by humans.
 - **Scale:** Claude Managed Agents, preferably self-hosted; the favo moves to memory stores (read-only for workers).
 
@@ -29,6 +29,7 @@
 | rfi-investigator | RFI investigator | On request | Ad hoc requests and deep investigations |
 | guard | Guard | Every pull request | Factual validation |
 | architect | Architect | Every pull request | Structural validation and promotion |
+| arbiter | Arbiter | Every pull request approved by the guard and the architect | Adversarial review of the work and of their verdicts; accept, return or escalate (ADR-0003) |
 | challenger | 2LoD challenger | Before every committee product | Challenge of assumptions, materiality and RAF |
 | curator | Curator | Weekly | Favo hygiene, index, lessons |
 

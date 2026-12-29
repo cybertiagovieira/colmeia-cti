@@ -17,13 +17,13 @@ Classify the request:
 | Ad hoc product or RFI | Decompose (step 2). |
 | Research question | One rfi-investigator task, plus supporting tasks if needed. |
 | Change to cadence, bees, skills, connectors or registry | Propose the change; ask the analyst before doing anything. |
-| Validation of something outside the hive | Guard task, then architect task. |
+| Validation of something outside the hive | Guard task, then architect task, then arbiter task. |
 
 ## 2. Decompose
 
 - Split the work into tasks one bee can finish in one run, each with outputs and acceptance criteria.
 - Order them with `depends_on` (e.g. forager → vuln-sentinel → monthly-producer → challenger).
-- Every task that proposes knowledge is reviewed by the guard and the architect on its pull request.
+- Every task that proposes knowledge is reviewed by the guard and the architect on its pull request, then challenged and decided by the arbiter.
 
 ## 3. Assign
 
@@ -40,6 +40,7 @@ Classify the request:
 
 - Follow the threads. When one reports a blocker, give the analyst the exact blocker and what would unblock it.
 - Re-run a failed task once in a fresh thread; then escalate.
+- `ARBITER VERDICT: RETURN`: send the producing bee back to the same pull request with the numbered changes. `ESCALATE`: put the arbiter's question to the analyst. Never settle an escalation yourself.
 
 ## 6. Synthesise
 
