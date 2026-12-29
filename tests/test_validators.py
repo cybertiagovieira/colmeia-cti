@@ -76,7 +76,8 @@ class ValidateStructureTests(unittest.TestCase):
         self.assertEqual([m for m in messages(report, "warning") if "instruct" in m or "does not exist" in m], [])
 
     def test_repository_favo_is_valid(self):
-        report = validate_structure.validate(HERE.parent, pilot=True, today=TODAY)
+        # Real content, so the real date: TODAY is only for the synthetic fixtures.
+        report = validate_structure.validate(HERE.parent, pilot=True)
         self.assertEqual(messages(report), [])
 
     def test_pilot_flag_controls_tlp(self):
