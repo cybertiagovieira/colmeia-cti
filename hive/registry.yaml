@@ -139,6 +139,18 @@ bees:
     connectors: [github]
     writes: ["knowledge/*", "intake/*", "validation/reports/*", "hive/taskboard/*", "hive/messages/*"]
 
+  - id: arbiter
+    name: Arbiter
+    caste: control
+    description: Adversarial review of every bee pull request the guard and the architect approved — blind re-verification, attempted refutation of the work and of their verdicts — and the validation decision (accept, return, escalate).
+    value: The hive catches its own mistakes; a person decides only what evidence cannot settle.
+    audience: [internal, 2LoD analyst]
+    cadence: every pull request approved by the guard and the architect
+    triggers: [github-pull-request]
+    skills: [hive-protocol, arbiter-adversarial-review]
+    connectors: [web, github]
+    writes: ["hive/taskboard/*", "hive/messages/*"]
+
   - id: challenger
     name: 2LoD challenger
     caste: control
