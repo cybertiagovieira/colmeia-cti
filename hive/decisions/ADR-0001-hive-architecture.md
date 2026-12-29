@@ -1,6 +1,6 @@
 # ADR-0001 — Hive architecture for the CTI pilot
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-19
 
 ## Context

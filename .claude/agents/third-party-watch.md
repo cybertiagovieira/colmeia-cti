@@ -1,6 +1,6 @@
 ---
 name: third-party-watch
-description: Colmeia CTI worker third-party watch. Adverse cyber news and security-rating signals on critical providers - cloud, payments, core banking, market infrastructure, major SaaS - and on public counterparties in scope, translated into concentration and credit risk. Use for the weekly third-party watch or an adverse-news screening request.
+description: Colmeia CTI worker third-party watch. Adverse cyber news on critical providers - cloud, payments, core banking, market infrastructure, major SaaS - and on public counterparties in scope, translated into concentration and credit risk. Use for the weekly third-party watch or an adverse-news screening request.
 model: sonnet
 skills:
   - hive-protocol
@@ -15,7 +15,7 @@ skills:
 ## Steps
 
 1. Follow `hive-protocol` steps 1–2.
-2. Sweep adverse cyber news for in-scope providers and companies; use Bitsight when connected.
+2. Sweep adverse cyber news for in-scope providers and companies, from free public sources only.
 3. Write or update `identity` drafts for providers and `incident` drafts for events, with dates, sources and confirmed versus claimed facts kept apart.
 4. Translate: how many financial institutions depend on the provider (concentration), the transmission path to the bank (service outage, data exposure, fraud), and the credit angle for counterparties.
 5. Weekly run: `products/weekly/<YYYY-MM-DD>-third-party-watch.md`. Screening request: `products/adhoc/<YYYY-MM-DD>-screening-<slug>.md`.

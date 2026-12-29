@@ -1,17 +1,18 @@
-# Graph Report - Hive  (2026-12-19)
+# Graph Report - unruffled-hermann-d9704e  (2026-12-20)
 
 ## Corpus Check
-- 18 files · ~28,142 words
+- 20 files · ~29,975 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 19 file(s) not represented in the graph (top: (none) 19)
+- Unclassified: 20 file(s) not represented in the graph (top: (none) 20)
+- WARNING: 20 of 95 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 503 nodes · 745 edges · 29 communities (23 shown, 6 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.88)
-- Token cost: 449,698 input · 0 output
+- 546 nodes · 845 edges · 30 communities (23 shown, 7 thin omitted)
+- Extraction: 91% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.88)
+- Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dc679c51`
+- Built from commit: `f2711e5e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,24 +40,25 @@
 - updates
 - Colmeia CTI pilot starter kit
 - Colmeia CTI Reference architecture and pilot
-- ValidateStructureTests
+- BuildIndexTests
 - Coordination by stigmergy
 - Validation gates in series
 - Connectors needed
 - settings.json
 - payload.sh
+- ParserTests
 
 ## God Nodes (most connected - your core abstractions)
 1. `collect()` - 21 edges
 2. `hive-protocol skill (six-step operating cycle)` - 20 edges
-3. `Bee catalogue (queen, 8 workers, 4 control bees)` - 15 edges
-4. `Colmeia CTI Reference architecture and pilot` - 15 edges
-5. `validate()` - 13 edges
-6. `Workers (8)` - 13 edges
-7. `bees` - 12 edges
-8. `feeds` - 11 edges
-9. `WriteScopeTests` - 11 edges
-10. `Colmeia CTI pilot starter kit` - 11 edges
+3. `BuildIndexTests` - 18 edges
+4. `Bee catalogue (queen, 8 workers, 4 control bees)` - 15 edges
+5. `Colmeia CTI Reference architecture and pilot` - 15 edges
+6. `validate()` - 13 edges
+7. `Workers (8)` - 13 edges
+8. `run()` - 12 edges
+9. `bees` - 12 edges
+10. `feeds` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Serial validation gates` --semantically_similar_to--> `Validation gates in series`  [INFERRED] [semantically similar]
@@ -86,7 +88,7 @@
 - **Knowledge promotion pipeline: intake quarantine, guard, architect, human merge, canonical index** — intake_readme_intake_quarantine, docs_colmeia_cti_architecture_guard, docs_colmeia_cti_architecture_architect, knowledge_index_knowledge_index, docs_colmeia_cti_architecture_validation_gates [INFERRED 0.85]
 - **Stigmergic coordination via favo artifacts (taskboard, inboxes, lessons)** — hive_taskboard_readme_taskboard, hive_messages_readme_messages_between_bees, hive_decisions_lessons_lessons_learned, docs_colmeia_cti_architecture_stigmergy [INFERRED 0.85]
 
-## Communities (29 total, 6 thin omitted)
+## Communities (30 total, 7 thin omitted)
 
 ### Community 0 - "Bee Profiles and Products"
 Cohesion: 0.05
@@ -98,11 +100,11 @@ Nodes (14): Actor tracker bee, Architect bee (structural validation), Bee catalo
 
 ### Community 2 - "check_write_scope.py"
 Cohesion: 0.05
-Nodes (8): check(), load_scopes(), main(), unsafe(), CollectTests, fake_fetch(), ParserTests, WriteScopeTests
+Nodes (9): check(), load_scopes(), main(), unsafe(), CollectTests, fake_fetch(), messages(), ValidateStructureTests (+1 more)
 
 ### Community 3 - "Structure Validator"
-Cohesion: 0.09
-Nodes (18): scan_secrets(), check_dates(), check_files(), check_knowledge(), check_product(), check_tlp(), collect(), Finding (+10 more)
+Cohesion: 0.07
+Nodes (26): build(), cell(), Entry, load_entries(), main(), render(), render_table(), UnreadableObjects (+18 more)
 
 ### Community 4 - "CI Validation Workflow"
 Cohesion: 0.06
@@ -186,24 +188,24 @@ Nodes (3): permissions, deny, $schema
 
 ## Knowledge Gaps
 - **49 isolated node(s):** `Weekly Actor Watch product`, `Risk Appetite Framework (RAF)`, `Monthly validation summary report`, `Weekly Signals Digest`, `What changed since the last edition section` (+44 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 214 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 222 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Favo (shared knowledge base)` connect `Bee Profiles and Products` to `Platform Mapping and ADR`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `validate()` (e.g. with `.error()` and `.warn()`) actually correct?**
-  _`validate()` has 2 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **What connects `Weekly Actor Watch product`, `Risk Appetite Framework (RAF)`, `Monthly validation summary report` to the rest of the system?**
   _49 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Bee Profiles and Products` be split into smaller, more focused modules?**
   _Cohesion score 0.0506558118498417 - nodes in this community are weakly interconnected._
 - **Why does `Colmeia CTI Reference architecture and pilot` connect `Colmeia CTI Reference architecture and pilot` to `Bee catalogue (queen, 8 workers, 4 control bees)`, `Platform Mapping and ADR`, `Knowledge Object Template`, `Colmeia CTI pilot starter kit`, `Validation gates in series`, `Connectors needed`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `check_write_scope.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05053191489361702 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05254901960784314 - nodes in this community are weakly interconnected._
+- **Should `Structure Validator` be split into smaller, more focused modules?**
+  _Cohesion score 0.06545879602571596 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
