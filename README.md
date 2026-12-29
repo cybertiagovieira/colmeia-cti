@@ -1,6 +1,6 @@
 # Colmeia CTI — pilot starter kit
 
-A kit for setting up the test version of the Cyber Threat Intelligence hive: a **favo** (shared knowledge in structured, versioned folders), a **queen** (coordination) and **12 specialised bees** that read before they produce and only write to canonical knowledge after validation.
+A kit for setting up the test version of the Cyber Threat Intelligence hive: a **favo** (shared knowledge in structured, versioned folders), a **queen** (coordination) and **13 specialised bees** that read before they produce and only write to canonical knowledge after validation.
 
 Architecture document: [Colmeia CTI — Reference architecture and pilot](https://claude.ai/artifact/88hNV4tcnMfLHsHgERX7z5) (copy in `docs/colmeia-cti-architecture.md`). Context of the conversation that started this project: `docs/conversation-context.md`.
 
@@ -12,7 +12,7 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | --- | --- |
 | `.claude/rules/hive-constitution.md` | Hive constitution: the laws every bee follows; Claude Code loads it automatically in every session |
 | `hive/project-instructions.md` | The queen's instructions, to paste into the project (Projects, beta) |
-| `hive/registry.yaml` | Registry of the 13 bees: role, cadence, skills, connectors and the folders they may write to |
+| `hive/registry.yaml` | Registry of the 14 bees: role, cadence, skills, connectors and the folders they may write to |
 | `hive/schedule.md` | Cadences, triggers (calendar, GitHub, API) and network domains |
 | `hive/taskboard/` | Taskboard: `open/`, `doing/`, `done/` |
 | `hive/messages/` | Each bee's inbox |
@@ -22,11 +22,11 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | `products/` | Weekly, monthly and ad hoc products |
 | `validation/` | Source reliability registry and periodic reports |
 | `schemas/` | JSON schemas for objects, tasks, messages and products |
-| `scripts/` | Structural validator, write-scope check, knowledge index builder (`build_index.py`), shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
+| `scripts/` | Structural validator, write-scope check, verdict gate (`verdict_gate.py`), knowledge index builder (`build_index.py`), shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
 | `tests/` | Validator and collector tests, with synthetic data (no network) |
 | `SECURITY.md` | How to report a vulnerability, and the controls that protect the hive |
-| `.claude/agents/` | Profiles of the 13 bees |
-| `.claude/skills/` | 4 base skills: common protocol, queen dispatch, factual validation, structural validation |
+| `.claude/agents/` | Profiles of the 14 bees |
+| `.claude/skills/` | 5 base skills: common protocol, queen dispatch, factual validation, structural validation, adversarial review |
 | `.github/` | Pull request template, the `validate` check on every PR, the daily `collect-feeds` workflow, Dependabot, and CODEOWNERS for human-only paths |
 | `docs/` | Architecture document, diagram, project reference and conversation context |
 
@@ -37,12 +37,12 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 3. **Queen:** in claude.ai/code → Projects, create the "Colmeia CTI" project with this repository and paste the contents of `hive/project-instructions.md` into *Project instructions*.
 4. **Cloud environment:** *Limited* network access with the domains in `hive/schedule.md` (Network section). No API keys: the pilot uses free sources only. If a key is ever needed, keep it as an environment secret, never in the repository.
 5. **Connectors:** connect none; the pilot uses free sources only (ADR-0002). Turn off the account connectors the hive doesn't need, because cloud threads receive all of them.
-6. **First cycle:** follow step 8 of `docs/claude-project-handoff.md`, the full setup guide. A weekly forager task (`colmeia-forager`) already exists outside the project, so the queen proposes a replacement for it, not a second one, plus the guard and architect tasks for every pull request. Approve each one before it is created.
-7. **Check:** after the first run, confirm the forager's pull request, the guard and architect verdicts and the green automatic check; then the promotion pull request into `knowledge/`.
+6. **First cycle:** follow step 8 of `docs/claude-project-handoff.md`, the full setup guide. A weekly forager task (`colmeia-forager`) already exists outside the project, so the queen proposes a replacement for it, not a second one, plus the guard, architect and arbiter tasks for every pull request. Approve each one before it is created.
+7. **Check:** after the first run, confirm the forager's pull request, the guard, architect and arbiter verdicts and the green automatic check; then the promotion pull request into `knowledge/`.
 
 ## Skills: what exists and what is missing
 
-- **In the kit:** `hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`.
+- **In the kit:** `hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`, `arbiter-adversarial-review`.
 - **Already on the claude.ai account:** monthly AI, Cloud and Digital Assets briefings, `cyber-sectorial-analysis`, the `cyber-sectorial-intelligence` plugin, `q01-q15-coverage-check`, `deep-research`. Cloud threads load the skills enabled on the account.
 - **To build during the pilot:** `forager-intake`, `vuln-sentinel`, `actor-campaign-tracker`, `third-party-watch`, `reg-watch`, `challenger-2lod`, `curator`. Until they exist, the instructions in each bee's profile in `.claude/agents/` are enough for the pilot.
 
@@ -50,9 +50,10 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 
 1. A bee proposes a draft in `intake/` in a pull request from the branch `bee/<bee>/<task>`.
 2. The guard (facts) and the architect (structure) give their verdicts on the pull request; the automatic check runs the validator.
-3. A human merges.
-4. The architect opens a promotion pull request that moves the object to `knowledge/<type>/` with `status: validated`.
-5. A human merges. Later runs read the object as canonical knowledge.
+3. When both approve, the arbiter tries to refute the work and their verdicts, and decides: accept, return or escalate.
+4. A human merges.
+5. The architect opens a promotion pull request that moves the object to `knowledge/<type>/` with `status: validated`.
+6. A human merges. Later runs read the object as canonical knowledge.
 
 ## Free OSINT feeds (no paid sources)
 

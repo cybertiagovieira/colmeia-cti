@@ -7,7 +7,7 @@ against its JSON Schema, then applies hive rules a schema cannot express:
   * ids are unique within each area; intake proposals agree with knowledge/;
   * bee ids exist in hive/registry.yaml;
   * no self-validation: validated_by never names produced_by;
-  * canonical knowledge is validated by both the guard and the architect;
+  * canonical knowledge is validated by the guard, the architect and the arbiter;
   * intake/ holds drafts only, each with a proposal (new, update, deprecate);
   * ids, types, file names and folders agree;
   * material claims cite at least two independent publishers (distinct domains);
@@ -81,7 +81,7 @@ TASK_FOLDER_STATUS = {
     "doing": {"doing", "blocked"},
     "done": {"done", "cancelled"},
 }
-REQUIRED_VALIDATORS = {"guard", "architect"}
+REQUIRED_VALIDATORS = {"guard", "architect", "arbiter"}
 
 
 @dataclass

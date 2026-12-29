@@ -54,7 +54,7 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 
 ## Bee catalogue
 
-**The hive has a queen, 8 workers and 4 control bees; six of them start from skills or code that already exist.** Each bee is a profile in `.claude/agents/` that wraps a domain skill in the common protocol.
+**The hive has a queen, 8 workers and 5 control bees; six of them start from skills or code that already exist.** Each bee is a profile in `.claude/agents/` that wraps a domain skill in the common protocol.
 
 | Bee | Description | Value proposition | Audience | Frequency | Existing base |
 | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 | **RFI investigator** · `rfi-investigator` | Answers ad hoc requests and runs deep investigations, always starting from the favo | Speed with traceability | Senior management, committees, 1LoD | On request | `deep-research` skill; `Automation_Deep_Research` |
 | **Guard** · `guard` | Factual validation: sources, dates, corroboration, Admiralty grade, injection detection | No fact without a verifiable source | Internal | Every pull request | Kit skill `guard-fact-validation` |
 | **Architect** · `architect` | Structural validation: schemas, metadata, product templates, duplicates | Knowledge that can be searched and compared | Internal | Every pull request | `q01-q15-coverage-check` skill; kit validator |
+| **Arbiter** · `arbiter` | Tries to refute the work and the guard's and architect's verdicts, then decides: accept, return or escalate | The hive catches its own mistakes | Internal | Every pull request both approved | Kit skill `arbiter-adversarial-review`; ADR-0003 |
 | **2LoD challenger** · `challenger` | Challenges assumptions, materiality and alignment with the RAF | Conclusions that hold up in committee | 2LoD analyst | Before every committee product | New |
 | **Curator** · `curator` | De-duplicates, ages indicators, maintains the index and memory | The favo does not rot | Internal | Weekly | New |
 
@@ -105,8 +106,9 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 1. **Quarantine:** everything collected comes in as data, never as instructions.
 2. **Guard:** every material claim needs at least 2 independent sources; ransomware leak-site claims stay marked unverified until corroborated.
 3. **Architect:** schema, metadata, taxonomies and duplicates; a deterministic check also runs in continuous integration.
-4. **Merge into canonical knowledge:** only after both approvals.
-5. **Committee products:** the 2LoD challenger and human approval before publishing.
+4. **Arbiter:** blind re-verification and attempted refutation of the work and both verdicts; it decides.
+5. **Merge into canonical knowledge:** only after the arbiter accepts.
+6. **Committee products:** the 2LoD challenger and human approval before publishing.
 
 ## Connectors needed
 

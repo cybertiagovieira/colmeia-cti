@@ -31,5 +31,6 @@
 
 - Guard: `GUARD VERDICT` comment
 - Architect: `ARCHITECT VERDICT` comment
+- Arbiter (after both approve): `ARBITER VERDICT` comment
 - Challenger (committee products only): `CHALLENGER VERDICT` comment
 - A person merges
