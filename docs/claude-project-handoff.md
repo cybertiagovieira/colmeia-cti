@@ -27,11 +27,11 @@
 | Repository | `cybertiagovieira/colmeia-cti`, **public**, default branch `main` | Nothing |
 | `main` protection | `validate` check required, 0 approvals, admins enforced | Nothing |
 | Claude GitHub App | Works: cloud runs open pull requests under your account | Check that the app's repository selection still includes `colmeia-cti` |
-| **`validate` on bee pull requests** | **Fails on every bee pull request dated after 2026-12-19.** `tests/test_validators.py` fixes `TODAY` at 2026-12-19 and checks the whole repository against it, so newer dates count as "in the future" | **Fix this first** (human-only path). Until then no bee pull request can merge |
+| `validate` on bee pull requests | Works since PR #12 (2026-12-29). Before that, a hard-coded date in a test failed every bee pull request | Nothing |
 | **Forager schedule** | **Already exists:** the cloud scheduled task `colmeia-forager`, Mondays 06:37 Europe/Lisbon, created 2026-12-19 outside any project | Don't create a second one. Step 8 moves it into the project |
-| Forager pull requests | #8 (2026-12-21) and #10 (2026-12-28) are open, with no guard or architect verdict. Their only failing check is the date problem above | Review and merge them as the first cycle (step 8) |
+| Forager pull requests | #8 (2026-12-21) and #10 (2026-12-28) are open with `validate` green, but no guard or architect verdict | Don't merge them before those reviews: they are the first cycle (step 8) |
 | Network access | The forager's environment still blocks almost every source: on 2026-12-28 it could open only `microsoft.com` | Add Blocks C and C2 (step 4) |
-| PR #7 `feat/build-index` | Open, `validate` green, mergeable. Adds `scripts/build_index.py` (rebuilds `knowledge/INDEX.md`) and updates the curator and architect | **Merge it before the first cycle**: <https://github.com/cybertiagovieira/colmeia-cti/pull/7> |
+| PR #7 `feat/build-index` | Adds `scripts/build_index.py` (rebuilds `knowledge/INDEX.md`) and updates the curator and architect | If it is still open, merge it before the first cycle: <https://github.com/cybertiagovieira/colmeia-cti/pull/7> |
 | `feeds` branch | Refreshed every day since 2026-12-20 (`SUMMARY.md`, `vulnerabilities.json`, `kev-catalog.json`, `signals.json`, `ransomware.json`) | Nothing. The cron says 05:23 UTC, but GitHub has run it between about 11:50 and 14:40 UTC |
 | Claude Code version | Local-folder threads need **2.1.302 or later** | Only if you want local threads: check with `claude --version` (step 10) |
 | Plan | Projects need Pro, Max, Ultra, Team or Enterprise. Memory must be on in claude.ai settings | Check that memory is on |
@@ -115,7 +115,7 @@ Send **Kickoff message 2**. The queen reads the favo and the `feeds` snapshot an
 
 ### Step 8: First cycle
 
-1. Fix the fixed test date (section 2) and merge PR #7. Then update the branches of #8 and #10 from `main`, so `validate` runs again with the fix.
+1. Check that PR #7 is merged. `main` accepts only branches that are up to date with it, so click **Update branch** on a pull request, and wait for a green check, before you merge it.
 2. Send **Kickoff message 3**. The queen proposes the guard and architect pull-request reviews, the architect's promotion task, and a forager task inside the project to replace `colmeia-forager`. **Approve each one** before it is created.
 3. When the new forager task exists, turn off the old `colmeia-forager` at **claude.ai/code/routines**, so the forager doesn't run twice every Monday.
 4. Send **Kickoff message 4**. The review tasks fire only when a pull request opens or gets a new commit, so ask for the reviews of #8 and #10 directly.
@@ -315,13 +315,12 @@ Pull requests #8 and #10 are forager runs that never got a review. For each one,
 
 ## 7. Known gaps to fix by pull request (human-only paths)
 
-1. **Fixed test date (blocks every bee pull request):** `test_repository_favo_is_valid` in `tests/test_validators.py` checks the real repository against `TODAY = 2026-12-19`. It should use the current date; the fixture tests can keep the fixed one.
-2. **Feed timing:** GitHub runs the 05:23 UTC snapshot hours late, so the Monday 06:37 forager reads Sunday's. Either accept a snapshot that is a day old or move the forager to Monday evening in `hive/schedule.md`.
-3. **Network table:** add the Block C2 domains to `hive/schedule.md`.
-4. **Licensed sources are still named:** README step 5, `connectors:` in `hive/registry.yaml` (`recorded-future`, `silobreaker`, `bitsight`) and `api.silobreaker.com` in `hive/schedule.md`. They contradict the free-sources-only decision. Block B neutralises them for now.
-5. **`docs/conversation-context.md` open decision 3** (licensed sources) is decided: free only.
-6. **ADR status lines:** ADR-0001 still says *proposed*; ADR-0002 says *pending the human merge*, but PR #5 merged it on 2026-12-19.
-7. **7 domain skills** named in the registry don't exist yet (step 1). Build them during the pilot.
+1. **Feed timing:** GitHub runs the 05:23 UTC snapshot hours late, so the Monday 06:37 forager reads Sunday's. Either accept a snapshot that is a day old or move the forager to Monday evening in `hive/schedule.md`.
+2. **Network table:** add the Block C2 domains to `hive/schedule.md`.
+3. **Licensed sources are still named:** README step 5, `connectors:` in `hive/registry.yaml` (`recorded-future`, `silobreaker`, `bitsight`) and `api.silobreaker.com` in `hive/schedule.md`. They contradict the free-sources-only decision. Block B neutralises them for now.
+4. **`docs/conversation-context.md` open decision 3** (licensed sources) is decided: free only.
+5. **ADR status lines:** ADR-0001 still says *proposed*; ADR-0002 says *pending the human merge*, but PR #5 merged it on 2026-12-19.
+6. **7 domain skills** named in the registry don't exist yet (step 1). Build them during the pilot.
 
 ---
 
