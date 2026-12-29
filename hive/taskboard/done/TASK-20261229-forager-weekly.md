@@ -3,7 +3,7 @@ id: TASK-20261229-forager-weekly
 title: Forager weekly collection 2026-12-29
 kind: scheduled-weekly
 bee: forager
-status: open
+status: done
 requested_by: schedule
 created: 2026-12-29
 due: 2026-12-29
