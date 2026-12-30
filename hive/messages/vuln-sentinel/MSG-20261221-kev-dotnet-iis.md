@@ -9,6 +9,8 @@ created: 2026-12-21
 due: 2027-01-05
 refs:
   - products/weekly/2026-12-21-signals.md
+  - intake/dotnet-aspnet-cve-2026-142748.md
+  - intake/iis-path-equivalence-cve-2026-105519.md
 status: open
 ---
 
