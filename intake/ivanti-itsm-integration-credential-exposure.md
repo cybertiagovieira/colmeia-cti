@@ -1,7 +1,7 @@
 ---
 id: incident--ivanti-itsm-integration-credential-exposure
 type: incident
-title: Ivanti ITSM integration-credential exposure and Storm-3429 Entra ID abuse
+title: Ivanti ITSM integration-credential exposure and Entra ID tenant abuse
 aliases: []
 status: draft
 proposal: new
@@ -13,7 +13,7 @@ sources:
     title: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access
     publisher: Microsoft
     published: 2026-12-22
-    accessed: 2026-12-29
+    accessed: 2026-12-30
     reliability: B
     credibility: 2
   - url: https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/
@@ -27,7 +27,21 @@ sources:
     title: Ivanti shuts down ITSM cloud services after AI-driven cyberattack
     publisher: BleepingComputer
     published: 2026-12-22
-    accessed: 2026-12-29
+    accessed: 2026-12-30
+    reliability: B
+    credibility: 3
+  - url: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+    title: Ivanti IT Service Management Security Incident
+    publisher: Ivanti
+    published: 2026-12-21
+    accessed: 2026-12-30
+    reliability: A
+    credibility: 2
+  - url: https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/
+    title: Ivanti warns of max-severity ITSM remote code execution flaw
+    publisher: BleepingComputer
+    published: 2026-12-09
+    accessed: 2026-12-30
     reliability: B
     credibility: 3
 produced_by:
@@ -36,7 +50,7 @@ produced_by:
   task: TASK-20261228-forager-weekly
 validated_by: []
 created: 2026-12-28
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 review_by: 2027-03-28
 attack_ids: [T1199, T1078.004, T1098.001, T1555.006, T1087.004, T1069.003, T1580, T1114.002, T1119]
 cve_ids: []
@@ -48,28 +62,32 @@ raf_link: []
 
 ## Summary
 
-A database holding credentials that customers shared with Ivanti IT Service Management (ITSM) was accessed, and Ivanti suspended its ITSM cloud environments. Microsoft reports that an actor it tracks as Storm-3429 used such secrets against customers' Entra ID app registrations to read directory, Intune and mailbox data. A SaaS-provider credential store becomes a path into customer tenants.
+A database holding credentials that customers shared with Ivanti IT Service Management (ITSM) was accessed, and Ivanti suspended its commercial ITSM cloud environments. Ivanti tells all commercial ITSM customers to consider shared credentials compromised and reports that hundreds of customers have seen attempted exploitation. Microsoft reports that an actor it tracks as Storm-3429 used such secrets against customers' Entra ID app registrations to read directory, Intune and, in some tenants, mailbox data.
 
 ## Facts
 
-**The exposure (Ivanti's statements, as reported)**
+**The exposure (Ivanti's advisory [4], created 2026-12-21, last modified 2026-12-29, read 2026-12-30)**
 
-- A database containing credentials that customers shared with Ivanti ITSM was accessed, and the ITSM cloud environments were suspended. Ivanti's advisory is dated 2026-12-21. Ivanti's page was not opened (host refused by the network policy). [1][2][3]
-- The attack started on 2026-12-17, initially in one data-center region; Ivanti saw activity in other environments from 2026-12-20. [2][3]
-- Ivanti is "only aware of a handful of customers whose data may have been impacted". [2][3]
-- Ivanti reports that customers have seen the leaked credentials used to access their environments; at least one customer environment was compromised. [2]
-- Ivanti says the attack was automated, likely using ARTEX and other AI tools, abused legitimate functionality, and that it believes no zero-day was exploited. [2][3] No CVE is named for this incident.
+- The commercial ITSM cloud environments are suspended (the page says "all", and separately that the FedRAMP environment was not taken offline). Ivanti identified an accessed database storing credentials that customers shared with ITSM, which "may have been impacted". [4][1][3]
+- First activity was recorded on 2026-12-17, initially contained to the WAZ environment; from 2026-12-20 Ivanti observed activity in other environments, with suspicious logins initially from Hong Kong, China and Singapore. [4]
+- Update of 2026-12-22: the shared credentials "should be considered compromised and should be rotated", for all ITSM commercial customers; Ivanti has "received reports from hundreds of customers who have seen attempted exploitation". [4]
+- Elsewhere the same page says harvested credentials have been used on "a limited number of customers' environments". [4] SecurityWeek, relaying Ivanti on 2026-12-22, said at least one customer environment was compromised. [2]
+- Customer data: as reported on 2026-12-22, Ivanti was "only aware of a handful of customers whose data may have been impacted" [2][3]; the advisory as read on 2026-12-30 says one customer whose tenant data may have been impacted [4].
+- The advisory calls it an automated attack originating from AI tooling, "including at least ARTEX", that abused legitimate functionality. Ivanti does not believe at this time that a zero-day was used, and says its investigation is ongoing. [4] No CVE is named for this incident.
+- ITAM, on the same platform, is also suspended, and credentials shared with it should be treated as compromised. The FedRAMP environment was not taken offline; Ivanti had "currently" seen no impact on it and was still monitoring. [4]
+- The advisory's rotation list goes well beyond Entra ID, including mail, directory, SAML, business-application and file-transfer credentials. [4]
 
 **Activity in customer tenants**
 
 - Nomios says it observed failed and successful authentication with application credentials, followed by Microsoft Graph requests for directory information and resources reachable through the integrations. [2]
 - Microsoft's earliest observed successful service-principal sign-in was on 2026-12-18 at 08:13 UTC, using client secrets of single-tenant app registrations. [1]
+- Microsoft observed a sign-in wave from 2026-12-19 22:16 UTC from 23 IP addresses, each used against 13 to 24 tenants; this counts sign-in activity, not confirmed compromises. [1]
 - Microsoft tracks the actor as Storm-3429 and assesses that it used an agentic offensive framework. [1] SecurityWeek and BleepingComputer report this attribution from Microsoft. [2][3]
 
 **Microsoft only [1]**
 
-- Through Microsoft Graph the actor listed tenant details, users, groups, directory roles, applications and, where permitted, Intune-managed devices.
-- It searched mailboxes for terms such as "password", "secret" and "api key" and retrieved selected messages.
+- After signing in, in many cases the actor mapped tenant details, users, groups, directory roles and applications through Microsoft Graph and, where permitted, Intune-managed devices.
+- In some tenants it searched mailboxes for terms such as "password", "secret" and "api key" and retrieved selected messages.
 - It tried to add client secrets and certificates to other applications; most requests failed, but additions succeeded in multiple tenants and were later used to sign in. Verified new secrets expire in December 2028 and certificates in January 2027.
 - In a subset of tenants where the applications had Azure access, it retrieved storage account keys and Azure Kubernetes Service cluster-admin credentials, and tried to list Key Vault secrets, keys and certificates. Azure accepted a run-command request on a virtual machine; execution is not confirmed.
 
@@ -88,20 +106,22 @@ A database holding credentials that customers shared with Ivanti IT Service Mana
 
 ## Inferences
 
-- Confidence is moderate that shared credentials were exposed and used against customer tenants: Ivanti's statements, Microsoft's telemetry and Nomios' observation agree. It does not extend to the actor name or the framework assessment.
+- Confidence is moderate that shared credentials were exposed and used against customer tenants: Ivanti's advisory, Microsoft's telemetry and Nomios' observation agree. It does not extend to the actor name or the framework assessment.
 
 ## Uncertainties
 
 - The Storm-3429 attribution is Microsoft's alone; other publications repeat it.
-- Ivanti's statements reach this draft through Microsoft, SecurityWeek and BleepingComputer; its advisory has not been opened.
-- How many customers had data or environments affected is not established beyond Ivanti's "handful" and at least one compromised environment.
+- The number of customers whose environments were actually compromised is not established. Ivanti's "hundreds" counts attempted exploitation; its "limited number" counts use of credentials; Microsoft reports successful additions of credentials in multiple tenants [1].
+- Why the customer-data figure moved from "a handful" to one is not explained in the advisory.
+- The SecurityWeek page, source of the Nomios observation, was read on 2026-12-29 and refused on 2026-12-30.
+- BleepingComputer reported on 2026-12-09 a maximum-severity ITSM flaw, CVE-2026-126124, patched in Ivanti's cloud as of 2026-11-08, and exploitation attempts against ITSM of unclear target [5]. No source opened links it to this incident.
 - A shared tool does not link this incident to other ARTEX-related activity; no source opened makes such a link.
 - No financial institution is reported as affected.
 
 ## 2LoD implications
 
-- **Recommendation:** any bank that stored Entra ID or other secrets in Ivanti ITSM should review them whether or not compromise is confirmed: rotate them, and check for added credentials on other applications, which survive rotation of the original secret. Challenge a first-line assumption that Ivanti's suspension closes the exposure: the app registrations sit in the customer's tenant and only the customer can rotate or disable them. [1]
-- **Operational vulnerability:** client secrets on workload identities; broad mailbox permissions; no multifactor prompt for app-only access.
+- **Recommendation:** any bank that shared credentials with Ivanti ITSM or ITAM should treat them as compromised, rotate all of them (not only Entra ID secrets) without waiting for service restoration, and treat inbound traffic appearing to come from ITSM as malicious, as Ivanti advises [4]. It should also check for added credentials on other applications, which survive rotation of the original secret. Challenge a first-line assumption that Ivanti's suspension closes the exposure: the app registrations sit in the customer's tenant and Ivanti cannot rotate or disable them [1].
+- **Operational vulnerability:** credentials held by a SaaS provider; client secrets on workload identities; broad mailbox permissions; no multifactor prompt for app-only access.
 - **Systemic or concentration risk:** one SaaS credential store exposes many customer tenants.
 - **Geopolitical or macro-financial threat:** none attributed.
 - **Material financial and regulatory impact:** third-party incident-notification duties may apply if a bank is a customer; not assessed.
@@ -110,3 +130,4 @@ A database holding credentials that customers shared with Ivanti IT Service Mana
 
 - 2026-12-28 — created by forager (run 2026-12-28-forager-001)
 - 2026-12-29 — corrected after guard and architect verdicts (run 2026-12-29-forager-002): added SecurityWeek and BleepingComputer, fixed Key Vault wording and dates, removed the Storm-3429 alias, the campaign link and T1552.008, described ATT&CK behaviour, set material, confidence moderate
+- 2026-12-30 — corrected after second verdicts (run 2026-12-30-forager-002): added Ivanti's advisory (hundreds of customers with attempted exploitation, all commercial customers to rotate), dated the customer-data figure, added Microsoft's wider reach and an unlinked ITSM flaw, neutral title
