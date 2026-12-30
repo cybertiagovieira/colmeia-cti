@@ -9,7 +9,7 @@ created: 2026-12-28
 due: 2026-12-28
 depends_on: []
 inputs: [origin/feeds SUMMARY.md snapshot 2026-12-27]
-outputs: [products/weekly/2026-12-28-signals.md, intake/deutz-serdia-updater-credential-theft.md, intake/ivanti-itsm-integration-credential-exposure.md]
+outputs: [products/weekly/2026-12-28-signals.md, intake/deutz-serdia-updater-credential-theft.md, intake/ivanti-itsm-integration-credential-exposure.md, hive/messages/actor-tracker/MSG-20261228-forager-agentic.md, hive/messages/reg-watch/MSG-20261228-forager-dora.md, hive/messages/third-party-watch/MSG-20261228-forager-providers.md, hive/messages/vuln-sentinel/MSG-20261228-forager-kev.md]
 acceptance:
   - Drafts in intake/ pass scripts/validate_structure.py --pilot
   - Product lists what it reused from the favo
