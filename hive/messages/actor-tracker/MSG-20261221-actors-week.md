@@ -12,4 +12,4 @@ refs:
 status: open
 ---
 
-Covers The Com extortion, ARTEX and Secret Blizzard tooling, and the DPRK CITA Lab front. These are leads from the 2026-12-20 feeds snapshot; the digest links each. Forager opened the linked pages on 2026-12-30; each rests on one publisher. Updated 2026-12-30; due date moved from 2026-12-28.
+Covers The Com extortion, ARTEX and Secret Blizzard tooling, and the CITA Lab front that the FBI, as reported by The Record, attributes to a North Korean group. These are leads from the 2026-12-20 feeds snapshot; the digest links each. Forager opened the linked pages on 2026-12-30; each rests on one publisher and is uncorroborated. Updated 2026-12-30; due date moved from 2026-12-28.
