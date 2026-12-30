@@ -10,4 +10,11 @@ refs: [products/weekly/2026-12-28-signals.md, intake/deutz-serdia-updater-creden
 status: open
 ---
 
-Track ARTEX reuse and Storm-3429. Updated 2026-12-30: the Storm-3429 name is Microsoft's alone; for DEUTZ, Microsoft assesses an agentic framework with lower confidence that it is ARTEX-derived, and Field Effect had not determined delivery; Ivanti's advisory says the attack on it used AI tooling including at least ARTEX. Blackpoint reports the DEUTZ updater delivery and names the toolkit ZZStealer, without mentioning ARTEX or AI. No source opened links the two. Digest items 11 and 12 were opened on 2026-12-29; item 11 has one publisher.
+Track ARTEX reuse and Storm-3429. Updated 2026-12-30. Pages named here were opened unless said otherwise.
+
+- Storm-3429: Microsoft only, uncorroborated (digest item 1).
+- DEUTZ agentic framework, potentially ARTEX-derived with lower confidence: Microsoft only, uncorroborated (item 2).
+- DEUTZ delivery: Microsoft and Blackpoint trace it to the updater; Field Effect had not determined it. The toolkit name ZZStealer is Blackpoint's only, uncorroborated.
+- ARTEX in the Ivanti attack: Ivanti's advisory says "including at least ARTEX"; uncorroborated (SecurityWeek and BleepingComputer relay Ivanti).
+- No page opened links the DEUTZ and Ivanti activity.
+- Item 11: Unit 42 only, uncorroborated. Item 12: France's C4 via CERT-FR only, uncorroborated.

@@ -10,4 +10,4 @@ refs: [products/weekly/2026-12-28-signals.md]
 status: open
 ---
 
-Translate obligations from the ESAs designation of 19 critical ICT providers (ESMA release of 2026-12-16, opened 2026-12-29; digest item 4); also the MoneyGram settlement (item 13, one publisher) and the post-quantum items (item 15).
+Translate obligations from the DORA designation of 19 critical ICT providers (digest item 4: ESMA release of 2026-12-16, opened; one origin, the designating authorities, uncorroborated). Also the MoneyGram settlement (item 13: The Record, opened; uncorroborated; consent order not opened) and the post-quantum announcements (item 15: NCSC UK and Microsoft, both opened; each body's announcement is its own and uncorroborated).
