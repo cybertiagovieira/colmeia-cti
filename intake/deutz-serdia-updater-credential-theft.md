@@ -45,7 +45,7 @@ validated_by: []
 created: 2026-12-28
 last_updated: 2026-12-30
 review_by: 2027-03-28
-attack_ids: [T1195.002, T1059.001, T1059.003, T1059.005, T1547.001, T1218.011, T1555.003, T1555.004, T1552.001, T1552.004, T1082, T1016, T1005, T1048.002]
+attack_ids: [T1195.002, T1059.001, T1059.003, T1059.005, T1547.001, T1218.011, T1555.003, T1555.004, T1552.001, T1552.004, T1033, T1518, T1016, T1005, T1048.002]
 cve_ids: []
 sectors: [financial-services]
 geographies: []
@@ -89,7 +89,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it [1].
 - As reported by Blackpoint (DEUTZ's own statements were not opened; its hosts are refused by the network policy): on 2026-12-03 DEUTZ said the SerDia Update Tool is operated by an external service provider, that the source of the malware was disabled, the receiving server taken offline and further distribution through the channel prevented, with updates then unavailable; on 2026-12-07 it confirmed that the incident occurred at one of its service providers.
 
-**Behaviour behind the ATT&CK ids** (mapping and descriptions from Microsoft [1])
+**Behaviour behind the ATT&CK ids** (descriptions from Microsoft [1]; mapping from Microsoft except where marked as the hive's)
 
 - T1195.002: payloads delivered through the diagnostic software updater (Field Effect maps the same id to re-delivery by the updater [2]).
 - T1059.005: Windows Script Host runs the campaign VBScript files.
@@ -101,7 +101,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - T1555.004: stored Windows credentials enumerated and credential-store files targeted (also [2]).
 - T1552.001: AWS, Git, netrc and remote-access configuration files targeted.
 - T1552.004: SSH private keys and selected key files targeted (also [2]).
-- T1082 and T1016: `whoami`, `ipconfig` and installed-program enumeration.
+- T1033, T1518 and T1016: `whoami`, installed-program enumeration and `ipconfig` respectively. T1033 and T1518 are the hive's mapping; Microsoft's table lists these commands under T1082 and T1016.
 - T1005: files copied and staged locally.
 - T1048.002: HTTPS POST of text and base64-encoded files to a collector. Field Effect maps this exfiltration to T1041 instead. [2]
 
@@ -139,3 +139,4 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - 2026-12-29 — corrected after guard and architect verdicts (run 2026-12-29-forager-002): added Field Effect and CERT-FR, separated single-source claims, fixed the framework assessment, removed cloud pivot and the ARTEX alias, described ATT&CK behaviour, set material
 - 2026-12-30 — corrected after second verdicts (run 2026-12-30-forager-002): renamed from campaign--artex-agentic-supply-chain-deutz-serdia, added Blackpoint Cyber, restated which claims have two publishers, confidence moderate
 - 2026-12-30 — corrected after third verdicts (run 2026-12-30-forager-004): neutral title, labelled single-publisher statements, set Microsoft's remote-download report beside Blackpoint's finding, named C4
+- 2026-12-30 — corrected after architect verdict (run 2026-12-30-forager-005): replaced T1082 with T1033 and T1518 (hive mapping)
