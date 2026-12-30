@@ -30,7 +30,7 @@ Create each scheduled task inside the hive project, so it runs as a thread with 
 
 **Feed timing.** GitHub started the 05:23 UTC collection 6 to 9 hours late every day from 21 to 29 December 2026, so the Monday forager read Sunday midday data. The 17:47 UTC run, late by as much, still finishes before 06:37 Lisbon.
 
-**Environment.** A scheduled task keeps the cloud environment it was created with. Changing the project's environment does not change it: check that each task uses `colmeia-cti`.
+**Environment.** A task created inside the project runs with the project's own cloud environment (`colmeia-cti`). A task created outside it, like the first `colmeia-forager`, has its own environment, which a change to the project does not reach.
 
 **Limits.** 100 scheduled runs per hour per account; 30 manual or API fires per hour per task; GitHub webhook events also have hourly caps. Runs draw on the plan's usage.
 
