@@ -1,7 +1,7 @@
 ---
 id: campaign--deutz-serdia-updater-credential-theft
 type: campaign
-title: Credential theft via DEUTZ SerDia updater (agentic framework, potentially ARTEX-derived)
+title: Credential theft via the DEUTZ SerDia updater
 aliases: []
 status: draft
 proposal: new
@@ -86,7 +86,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 **Blackpoint only [4]** (published 2026-12-07)
 
-- Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it.
+- Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft, by contrast, reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it [1], so the absence of a command function in Blackpoint's samples does not show that no remote code was fetched.
 - As reported by Blackpoint (DEUTZ's own statements were not opened; its hosts are refused by the network policy): on 2026-12-03 DEUTZ said the SerDia Update Tool is operated by an external service provider, that the source of the malware was disabled, the receiving server taken offline and further distribution through the channel prevented, with updates then unavailable; on 2026-12-07 it confirmed that the incident occurred at one of its service providers.
 
 **Behaviour behind the ATT&CK ids** (mapping and descriptions from Microsoft [1])
@@ -107,13 +107,13 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 **Context**
 
-- CERT-FR's report of 2026-12-21 names Artex among agentic offensive environments and reports more mass compromises facilitated by them in 2026. It does not mention DEUTZ or SerDia. [3]
+- A report of 2026-12-21 by France's C4 (ANSSI, COMCYBER, DGA, DGSE and DGSI), published by CERT-FR, names Artex among agentic offensive environments and reports more mass compromises facilitated by them in 2026. It does not mention DEUTZ or SerDia. [3]
 
 ## Inferences
 
 - Confidence is moderate that the DEUTZ updater delivered a credential stealer after a compromise of its update channel: three publishers report the malware and two trace delivery to the updater. It does not extend to the agentic-framework judgement, which stays low.
-- Rapid script iteration is consistent with agentic tooling, but Microsoft says iterative scripts and naming patterns alone do not prove that a framework directed the operation.
-- It is likely (55-80%) that other actors reuse agentic frameworks of this family, because ARTEX persists through forks and archived copies and is used by unrelated actors [1].
+- The rapid script iteration that Microsoft alone reports is consistent with agentic tooling, but Microsoft says iterative scripts and naming patterns alone do not prove that a framework directed the operation.
+- It is likely (55-80%) that other actors reuse agentic frameworks of this family, because ARTEX persists through forks and archived copies and is used by unrelated actors, on Microsoft's account alone [1].
 - Blackpoint assesses that threat actors will likely continue to abuse trusted software-update channels over the next 12 months. [4]
 
 ## Uncertainties
@@ -127,9 +127,9 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 ## 2LoD implications
 
-- **Operational vulnerability:** trusted software-update channels and credentials stored in browsers and Windows on specialised workstations; removing the malware leaves uploaded credentials valid until rotated [2].
-- **Systemic or concentration risk:** per Microsoft, one update channel reached hundreds of enterprises. DEUTZ's statement, as reported by Blackpoint, that an external provider operates the updater points to a fourth-party path.
-- **Geopolitical or macro-financial threat:** no attribution; agentic frameworks lower the skill barrier (CERT-FR [3]).
+- **Operational vulnerability:** trusted software-update channels and credentials stored in browsers and Windows on specialised workstations; removing the malware leaves uploaded credentials valid until rotated [1][2].
+- **Systemic or concentration risk:** per Microsoft, one update channel reached hundreds of enterprises. DEUTZ's statement, as reported by Blackpoint alone (original not opened), that an external provider operates the updater points to a fourth-party path.
+- **Geopolitical or macro-financial threat:** no attribution. France's C4 says agentic frameworks lower the skill barrier [3]; that bears on this campaign only if Microsoft's framework assessment holds.
 - **Material financial and regulatory impact:** not assessed; no bank impact reported.
 
 ## Change log
@@ -137,3 +137,4 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - 2026-12-28 — created by forager (run 2026-12-28-forager-001)
 - 2026-12-29 — corrected after guard and architect verdicts (run 2026-12-29-forager-002): added Field Effect and CERT-FR, separated single-source claims, fixed the framework assessment, removed cloud pivot and the ARTEX alias, described ATT&CK behaviour, set material
 - 2026-12-30 — corrected after second verdicts (run 2026-12-30-forager-002): renamed from campaign--artex-agentic-supply-chain-deutz-serdia, added Blackpoint Cyber, restated which claims have two publishers, confidence moderate
+- 2026-12-30 — corrected after third verdicts (run 2026-12-30-forager-004): neutral title, labelled single-publisher statements, set Microsoft's remote-download report beside Blackpoint's finding, named C4
