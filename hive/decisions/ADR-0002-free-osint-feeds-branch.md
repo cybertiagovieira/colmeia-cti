@@ -21,5 +21,6 @@ GitHub-hosted runners reach these public feeds, and they are free for a public r
 
 - Routine weekly runs no longer depend on the cloud environment's network allowlist; opening an original page for detail still does.
 - Snapshot items are leads. A bee cites the original publisher, with `accessed:` set to the snapshot date, only for what the item states.
-- The `feeds` branch grows by one small commit a day; its history doubles as a dated archive.
+- The `feeds` branch grows by one small commit a day (two since 2026-12-30); its history doubles as a dated archive.
+- **Amended 2026-12-30:** each snapshot carries the previous one's signals forward for the 14-day window. Press feeds list only two or three days, so the weekly forager had been missing most press items: 52 of the 114 dated items published from 21 to 27 December were gone from the snapshot it read on the 28th.
 - The deterministic vulnerability tiers (P1–P3) are a triage aid; the vuln-sentinel's judgement prevails.

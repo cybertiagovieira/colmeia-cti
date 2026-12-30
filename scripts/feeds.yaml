@@ -7,11 +7,12 @@
 # ransomware-claims -> third-party-watch.
 
 version: "0.1"
-updated: "2026-12-19"
+updated: "2026-12-30"
 
 defaults:
   window_days: 14
-  max_items_per_feed: 40
+  max_items_per_feed: 40 # from one fetch
+  max_items_per_feed_window: 200 # including items carried forward from earlier snapshots
   timeout_seconds: 30
   max_bytes: 25000000
 

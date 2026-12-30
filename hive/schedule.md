@@ -8,7 +8,7 @@ Create each scheduled task inside the hive project, so it runs as a thread with 
 
 | Bee | Cadence | Trigger | Cron or filter | Saved prompt (summary) |
 | --- | --- | --- | --- | --- |
-| collect-feeds (GitHub Actions, not a bee) | Daily 05:23 UTC | Actions schedule; manual *Run workflow* | `23 5 * * *` (UTC) | Free OSINT snapshot to the `feeds` branch (ADR-0002) |
+| collect-feeds (GitHub Actions, not a bee) | Twice a day, 05:23 and 17:47 UTC | Actions schedule; manual *Run workflow* | `23 5 * * *` and `47 17 * * *` (UTC) | Free OSINT snapshot to the `feeds` branch (ADR-0002) |
 | forager | Weekly, Monday 06:37 | Schedule | `CRON_TZ=Europe/Lisbon 37 6 * * 1` | Weekly collection since the last run, starting from the `feeds` snapshot |
 | vuln-sentinel | Weekly, Monday 08:13 | Schedule | `CRON_TZ=Europe/Lisbon 13 8 * * 1` | Vulnerability watch; read forager handoffs |
 | reg-watch | Weekly, Tuesday 07:19 | Schedule | `CRON_TZ=Europe/Lisbon 19 7 * * 2` | Regulatory and supervisory watch |
@@ -28,11 +28,15 @@ Create each scheduled task inside the hive project, so it runs as a thread with 
 
 **Public repository.** Anyone can open a pull request from a fork, and a branch named `bee/…` proves nothing about who wrote it. The guard, architect and arbiter triggers therefore also filter on `pr.author`: the repository owner (`cybertiagovieira`), or the bot account that opens bee pull requests if one is used. Check the author on the first bee pull request before creating the triggers. A pull request from anyone else gets no bee review; a human closes it. Anyone can also comment, so a verdict counts only when `scripts/verdict_gate.py` accepts it: written by the owner's account and on the current content.
 
+**Feed timing.** GitHub started the 05:23 UTC collection 6 to 9 hours late every day from 21 to 29 December 2026, so the Monday forager read Sunday midday data. The 17:47 UTC run, late by as much, still finishes before 06:37 Lisbon.
+
+**Environment.** A scheduled task keeps the cloud environment it was created with. Changing the project's environment does not change it: check that each task uses `colmeia-cti`.
+
 **Limits.** 100 scheduled runs per hour per account; 30 manual or API fires per hour per task; GitHub webhook events also have hourly caps. Runs draw on the plan's usage.
 
 ## Network (cloud environment, Limited access)
 
-Routine runs read the `feeds` branch snapshot through git, which the environment already reaches, so they no longer depend on this list (ADR-0002). Add these domains so bees can also open original pages for detail; the first forager run found `www.cisa.gov` refused by the proxy until it is listed. Keep *Allow package managers* checked so `pip install -r requirements.txt` works, and add `raw.githubusercontent.com` as the fallback route to the snapshot.
+Routine runs read the `feeds` branch snapshot through git, which the environment already reaches, so they no longer depend on this list (ADR-0002). Add these domains so bees can also open original pages for detail; the forager run of 29 December 2026 could open only `www.microsoft.com`, because its task used the *Default* environment. Keep *Allow package managers* checked so `pip install -r requirements.txt` works, and add `raw.githubusercontent.com` as the fallback route to the snapshot.
 
 | Domain | Use |
 | --- | --- |

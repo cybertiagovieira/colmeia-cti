@@ -42,9 +42,9 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 
 ## Skills: what exists and what is missing
 
-- **In the kit:** `hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`, `arbiter-adversarial-review`.
+- **In the kit:** `hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`, `arbiter-adversarial-review`, `forager-intake`.
 - **Already on the claude.ai account:** monthly AI, Cloud and Digital Assets briefings, `cyber-sectorial-analysis`, the `cyber-sectorial-intelligence` plugin, `q01-q15-coverage-check`, `deep-research`. Cloud threads load the skills enabled on the account.
-- **To build during the pilot:** `forager-intake`, `vuln-sentinel`, `actor-campaign-tracker`, `third-party-watch`, `reg-watch`, `challenger-2lod`, `curator`. Until they exist, the instructions in each bee's profile in `.claude/agents/` are enough for the pilot.
+- **To build during the pilot:** `vuln-sentinel`, `actor-campaign-tracker`, `third-party-watch`, `reg-watch`, `challenger-2lod`, `curator`. Until they exist, the instructions in each bee's profile in `.claude/agents/` are enough for the pilot.
 
 ## Life cycle of a knowledge object
 
@@ -57,10 +57,10 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 
 ## Free OSINT feeds (no paid sources)
 
-The cloud environment can block news and agency sites (the first forager run was blocked this way: see `hive/decisions/ADR-0002-free-osint-feeds-branch.md`). GitHub Actions can reach them, so `.github/workflows/collect-feeds.yml` runs `scripts/collect_feeds.py` every day at 05:23 UTC and publishes a snapshot to the **`feeds` branch**, which is never merged into `main`:
+The cloud environment can block news and agency sites (the first forager run was blocked this way: see `hive/decisions/ADR-0002-free-osint-feeds-branch.md`). GitHub Actions can reach them, so `.github/workflows/collect-feeds.yml` runs `scripts/collect_feeds.py` twice a day (05:23 and 17:47 UTC) and publishes a snapshot to the **`feeds` branch**, which is never merged into `main`:
 
 - **Vulnerabilities:** CISA KEV additions and NVD critical CVEs, with FIRST EPSS and a P1–P3 triage tier; the full KEV catalogue for lookups.
-- **Signals:** CISA, UK NCSC and CERT-FR; ECB, ECB Banking Supervision, EBA, ESMA, FSB, BIS and the US Federal Register; Microsoft and Unit 42 research; The Record, BleepingComputer, SecurityWeek and Krebs on Security. Each item carries its Admiralty grade, a finance and cyber relevance tag and the bee it goes to.
+- **Signals:** CISA, UK NCSC and CERT-FR; ECB, ECB Banking Supervision, EBA, ESMA, FSB, BIS and the US Federal Register; Microsoft and Unit 42 research; The Record, BleepingComputer, SecurityWeek and Krebs on Security. Items stay for 14 days, even after the publisher's own feed drops them. Each one carries its Admiralty grade, a finance and cyber relevance tag and the bee it goes to.
 - **Ransomware claims:** counts by group and country from ransomware.live (F6, unverified), without victim names.
 - **Safety:** every string is cleaned and screened for prompt injection, and flagged items are listed under *Suspicious items*.
 
@@ -74,6 +74,7 @@ python scripts/validate_structure.py --pilot              # validates the whole 
 python scripts/check_write_scope.py forager intake/x.md   # confirms the bee writes where it may
 python scripts/build_index.py --check                     # knowledge/INDEX.md matches the objects (drop --check to rebuild)
 python -m unittest discover -s tests -v                   # validator, index and collector tests (offline)
+echo bee/forager/<task-id> | python scripts/forager_window.py  # where the last forager run stopped, and what is new
 python scripts/collect_feeds.py --out /tmp/feeds          # a live snapshot, as CI makes it
 ```
 

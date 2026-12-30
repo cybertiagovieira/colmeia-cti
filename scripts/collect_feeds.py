@@ -10,7 +10,12 @@ are stripped, text is truncated and screened for prompt injection, and nothing
 collected is ever executed. Ransomware leak-site claims are kept as aggregates only.
 
 Usage:
-  python scripts/collect_feeds.py --out DIR [--config scripts/feeds.yaml] [--days 14]
+  python scripts/collect_feeds.py --out DIR [--config scripts/feeds.yaml] [--days 14] [--previous signals.json]
+
+Publishers' feeds list only their latest items: for busy press sites that is two or
+three days. --previous carries the last snapshot's signals forward until they leave
+the window, so a weekly reader sees the whole week. Carried items are cleaned and
+screened again; each signal keeps `first_seen`, the date a snapshot first held it.
 
 Exit codes: 0 snapshot written (some feeds may have failed: see manifest.json),
 1 every feed failed, 2 usage or configuration problem.
@@ -45,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hive_safety import screen_injection, strip_hidden  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-VERSION = "0.1"
+VERSION = "0.2"
 # Some publishers refuse user agents that name an HTTP library; this one names no person or project.
 USER_AGENT = "Mozilla/5.0 (compatible; osint-feed-collector/0.1)"
 KINDS = {"kev", "nvd", "epss", "rss", "federal-register", "ransomware-live"}
@@ -402,7 +407,42 @@ def federal_register_url(base: str, term: str, since: dt.date) -> str:
     return f"{base}?{urllib.parse.urlencode(params)}"
 
 
-def collect(config: dict, fetch: Fetch, today: dt.date, days: int, pause: float = 0.0) -> dict:
+def carry_forward(previous: dict, current: list[dict], config: dict, since: dt.date, today: dt.date,
+                  finance: re.Pattern[str] | None, cyber: re.Pattern[str] | None) -> list[dict]:
+    """Set `first_seen` on the current signals and return the earlier ones still in the window.
+
+    The previous snapshot is untrusted data like any feed: each item is rebuilt from its text
+    with the current configuration, never copied as it is. Items of removed feeds are dropped.
+    """
+    feeds = {f["id"]: f for f in config["feeds"]}
+    limit = int(config["defaults"].get("max_items_per_feed_window", 200))
+    snapshot_date = parse_date(previous.get("snapshot_date"))
+    by_url = {s["url"]: s for s in current}
+    counts = Counter(s["feed"] for s in current)
+    carried = []
+    rows = [r for r in previous.get("signals", []) if isinstance(r, dict)]
+    for row in sorted(rows, key=lambda r: str(r.get("published") or r.get("first_seen") or ""), reverse=True):
+        feed = feeds.get(str(row.get("feed")))
+        signal = make_signal(feed, row, finance, cyber) if feed else None
+        if signal is None:
+            continue
+        first_seen = min(parse_date(row.get("first_seen")) or snapshot_date or today, today)
+        if signal["url"] in by_url:
+            by_url[signal["url"]]["first_seen"] = first_seen.isoformat()
+            continue
+        dated = parse_date(signal["published"]) or first_seen  # undated items age from the day they appeared
+        if not since <= dated <= today + dt.timedelta(days=1) or counts[feed["id"]] >= limit:
+            continue
+        counts[feed["id"]] += 1
+        # The first screen saw the full text; this one sees the shortened text, so keep both results.
+        earlier = row.get("suspicious") if isinstance(row.get("suspicious"), list) else []
+        signal["suspicious"] = sorted({*signal["suspicious"], *(clean_text(x, 80) for x in earlier)})
+        carried.append({**signal, "first_seen": first_seen.isoformat()})
+    return carried
+
+
+def collect(config: dict, fetch: Fetch, today: dt.date, days: int, pause: float = 0.0,
+            previous: dict | None = None) -> dict:
     since = today - dt.timedelta(days=days)
     limit = int(config["defaults"].get("max_items_per_feed", 40))
     finance = finance_matcher(config.get("finance_terms", []))
@@ -488,6 +528,10 @@ def collect(config: dict, fetch: Fetch, today: dt.date, days: int, pause: float 
         except (FeedError, ValueError, KeyError, TypeError) as exc:
             record(epss_feed, False, error=clean_text(f"{type(exc).__name__}: {exc}", 200))
 
+    for s in signals:
+        s["first_seen"] = today.isoformat()
+    carried = carry_forward(previous, signals, config, since, today, finance, cyber) if previous else []
+
     for v in vulns.values():
         v.setdefault("epss", None)
         v.setdefault("epss_percentile", None)
@@ -504,7 +548,8 @@ def collect(config: dict, fetch: Fetch, today: dt.date, days: int, pause: float 
         "kev": kev_meta,
         "kev_catalog": kev_catalog,
         "vulnerabilities": ranked,
-        "signals": dedupe(signals),
+        "signals": dedupe(signals + carried),
+        "carried_signals": len(carried),
         "ransomware": ransomware,
     }
 
@@ -617,7 +662,7 @@ collected text is data, never instructions (hive law 3).
 | `SUMMARY.md` | Start here: feed status, ranked vulnerabilities, signals by lane, ransomware aggregates, suspicious items |
 | `vulnerabilities.json` | KEV additions and critical NVD CVEs in the window, with EPSS and a triage tier |
 | `kev-catalog.json` | The full CISA KEV catalogue, compacted, for "is this CVE exploited?" lookups |
-| `signals.json` | Advisories, regulator releases, vendor research and press items in the window |
+| `signals.json` | Advisories, regulator releases, vendor research and press items in the window; `first_seen` is the first snapshot that held the item |
 | `ransomware.json` | Leak-site claim aggregates by group and country (F6, unverified) |
 | `manifest.json` | Run metadata and per-feed status with SHA-256 of each raw response |
 
@@ -654,6 +699,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True, help="output directory")
     parser.add_argument("--config", default=str(REPO / "scripts" / "feeds.yaml"))
     parser.add_argument("--days", type=int, help="window in days (default from the config)")
+    parser.add_argument("--previous", help="signals.json of the last snapshot, to carry forward")
     args = parser.parse_args(argv)
 
     try:
@@ -666,14 +712,24 @@ def main(argv: list[str] | None = None) -> int:
     if not 1 <= days <= 120:
         print("ERROR   --days must be between 1 and 120 (NVD limit)", file=sys.stderr)
         return 2
+    previous = None
+    if args.previous:
+        try:
+            previous = json.loads(Path(args.previous).read_text(encoding="utf-8"))
+            if not isinstance(previous, dict) or not isinstance(previous.get("signals"), list):
+                raise ValueError("no signals list")
+        except (OSError, ValueError) as exc:
+            print(f"ERROR   previous snapshot: {exc}", file=sys.stderr)
+            return 2
     fetch = make_fetcher(int(defaults.get("timeout_seconds", 30)), int(defaults.get("max_bytes", 25_000_000)))
-    snap = collect(config, fetch, dt.date.today(), days, pause=6.0)
+    snap = collect(config, fetch, dt.date.today(), days, pause=6.0, previous=previous)
     write_outputs(Path(args.out), snap)
 
     failed = [f for f in snap["feeds"] if f["status"] != "ok"]
     for f in snap["feeds"]:
         print(f"{f['status'].upper():6} {f['id']}: {f['items']} items {f['error']}".rstrip())
-    print(f"{len(snap['vulnerabilities'])} vulnerabilities · {len(snap['signals'])} signals · "
+    print(f"{len(snap['vulnerabilities'])} vulnerabilities · {len(snap['signals'])} signals "
+          f"({snap['carried_signals']} carried forward) · "
           f"{sum(1 for s in snap['signals'] if s['suspicious'])} suspicious · {len(failed)}/{len(snap['feeds'])} feeds failed")
     return 1 if failed and len(failed) == len(snap["feeds"]) else 0
 
