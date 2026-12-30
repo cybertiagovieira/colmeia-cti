@@ -86,7 +86,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 **Blackpoint only [4]** (published 2026-12-07)
 
-- Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft, by contrast, reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it [1], so the absence of a command function in Blackpoint's samples does not show that no remote code was fetched.
+- Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it [1].
 - As reported by Blackpoint (DEUTZ's own statements were not opened; its hosts are refused by the network policy): on 2026-12-03 DEUTZ said the SerDia Update Tool is operated by an external service provider, that the source of the malware was disabled, the receiving server taken offline and further distribution through the channel prevented, with updates then unavailable; on 2026-12-07 it confirmed that the incident occurred at one of its service providers.
 
 **Behaviour behind the ATT&CK ids** (mapping and descriptions from Microsoft [1])
@@ -121,6 +121,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - The start time, scale, seven revisions and framework assessment rest on Microsoft alone.
 - **How the channel was compromised:** only Microsoft describes a breach of the hosting service. Field Effect had not determined the delivery route on 2026-12-04.
 - **Disagreement or gap on `deutz-diagnose[.]de`:** Microsoft and Blackpoint treat it as a domain used by legitimate DEUTZ software. Field Effect had not determined who operates it and reported from public records that it appears to use DNS infrastructure separate from DEUTZ and Sontheim, with a first TLS certificate on 2026-10-29.
+- The absence of a remote-command function in the components Blackpoint recovered does not show that no remote code was fetched, given the download-and-execute variants Microsoft reports.
 - How much data was actually taken is not established.
 - Whether any financial entity was affected is unknown.
 - **Grading:** Field Effect and Blackpoint are not in the source registry; C3 is provisional for both. CERT-FR is not in the registry either; A2 matches `scripts/feeds.yaml`.

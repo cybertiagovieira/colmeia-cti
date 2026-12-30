@@ -68,14 +68,14 @@ Ivanti reports that a database holding credentials that customers shared with Iv
 
 **The exposure (Ivanti's advisory [4], created 2026-12-21, last modified 2026-12-29, read 2026-12-30)**
 
-- The commercial ITSM cloud environments are suspended (the page says "all", and separately that the FedRAMP environment was not taken offline). Ivanti identified an accessed database storing credentials that customers shared with ITSM, which "may have been impacted". [4][1] BleepingComputer also reports the suspension. [3]
+- The page says "all" Ivanti ITSM cloud environments are suspended, and separately that the FedRAMP environment was not taken offline. Ivanti identified an accessed database storing credentials that customers shared with ITSM, which "may have been impacted". [4][1] BleepingComputer also reports the suspension. [3]
 - First activity was recorded on 2026-12-17, initially contained to the WAZ environment; from 2026-12-20 Ivanti observed activity in other environments, with suspicious logins initially from Hong Kong, China and Singapore. [4]
 - Update of 2026-12-22: the shared credentials "should be considered compromised and should be rotated", for all ITSM commercial customers; Ivanti has "received reports from hundreds of customers who have seen attempted exploitation". [4]
 - Elsewhere the same page says harvested credentials have been used on "a limited number of customers' environments". [4] SecurityWeek, relaying Ivanti on 2026-12-22, said at least one customer environment was compromised [2] (relayed by SecurityWeek; not re-verified, page refused on 2026-12-30).
 - Customer data: as reported on 2026-12-22, Ivanti was "only aware of a handful of customers whose data may have been impacted" [2][3]; the advisory as read on 2026-12-30 says one customer whose tenant data may have been impacted [4].
 - The advisory calls it an automated attack originating from AI tooling, "including at least ARTEX", that abused legitimate functionality. Ivanti does not believe at this time that a zero-day was used, and says its investigation is ongoing. [4] No CVE is named for this incident.
 - ITAM, on the same platform, is also suspended, and credentials shared with it should be treated as compromised. The FedRAMP environment was not taken offline; Ivanti had "currently" seen no impact on it and was still monitoring. [4]
-- The advisory's rotation list goes well beyond Entra ID, including mail, directory, SAML, business-application and file-transfer credentials. [4]
+- The advisory's rotation list includes Entra ID, mail, directory, SAML, business-application and file-transfer credentials. [4]
 
 **Activity in customer tenants**
 
@@ -102,7 +102,7 @@ Ivanti reports that a database holding credentials that customers shared with Iv
 - T1580: Azure Resource Manager used to discover infrastructure and inspect configuration.
 - T1114.002: mailboxes searched and messages retrieved through the applications' mail permissions.
 - T1119: the same keyword searches and message retrieval run across many tenants.
-- Microsoft also maps the mailbox search to T1552.008 (Chat Messages). No chat messages are reported, so that id is not carried here.
+- Microsoft also maps the mailbox search to T1552.008 (Chat Messages).
 
 ## Inferences
 
@@ -117,6 +117,8 @@ Ivanti reports that a database holding credentials that customers shared with Iv
 - Microsoft's sign-in figures give no total of tenants affected, and a successful sign-in does not by itself show what data was accessed (forager's caution).
 - BleepingComputer reported on 2026-12-09 a maximum-severity ITSM flaw, CVE-2026-126124, patched in Ivanti's cloud as of 2026-11-08, and exploitation attempts against ITSM of unclear target [5]. No source opened links it to this incident.
 - A shared tool does not link this incident to other ARTEX-related activity; no source opened makes such a link.
+- The suspension is read here as covering the commercial environments, since the advisory says both "all" and that FedRAMP was not taken offline.
+- T1552.008 is not carried: no chat messages are reported (forager's mapping decision).
 - No financial institution is reported as affected.
 
 ## 2LoD implications
