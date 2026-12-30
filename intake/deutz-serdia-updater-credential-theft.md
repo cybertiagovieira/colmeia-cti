@@ -55,7 +55,7 @@ raf_link: []
 
 ## Summary
 
-Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing malware on Windows endpoints linked to DEUTZ's SerDia diagnostic software. Microsoft and Blackpoint trace its delivery to the legitimate updater, `DeutzUpdateTool.exe`. Microsoft alone reports the scale and assesses that an agentic offensive framework was used, with lower confidence that it was ARTEX-derived. Trusted-updater abuse and theft of browser, Windows, SSH and cloud credentials are relevant to software used by banks and their providers.
+Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing malware on Windows endpoints linked to DEUTZ's SerDia diagnostic software. Microsoft and Blackpoint trace its delivery to the legitimate updater, `DeutzUpdateTool.exe`. Microsoft alone reports the scale and assesses that an agentic offensive framework was used, with lower confidence that it was ARTEX-derived (both uncorroborated). Trusted-updater abuse and theft of browser, Windows, SSH and cloud credentials are relevant to software used by banks and their providers.
 
 ## Facts
 
@@ -68,7 +68,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - The update channel was compromised: Microsoft reports that threat actors breached the hosting service of the company's update channel [1]; Blackpoint presents the incident as a compromised update mechanism and reports DEUTZ statements placing it at an external service provider [4].
 - `deutz-diagnose[.]de` is a domain that legitimate DEUTZ software uses. [1][4]
 
-**Microsoft only [1]**
+**Microsoft only [1]** (uncorroborated)
 
 - First beacons installed from 2026-12-02 19:00 UTC; wide distribution from 2026-12-03 01:00 UTC.
 - Over a thousand devices across hundreds of enterprises were affected.
@@ -79,13 +79,14 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - ARTEX is a formerly open-source framework used by multiple unrelated actors, so its use does not by itself link the operation to a campaign or actor. Since its removal from GitHub in October 2026 it has persisted through community forks, localized versions, archived copies and closed sources.
 - The post names no threat actor.
 
-**Field Effect only [2]** (published 2026-12-04)
+**Field Effect only [2]** (published 2026-12-04; uncorroborated)
 
 - `DeutzUpdateTool.exe` was uploading more data than it downloaded on affected endpoints; Field Effect had not determined what was sent, where, or whether it relates to the malware.
 - The updater re-delivers the files after antivirus quarantine. Field Effect also states that delivery and execution were still under investigation and that it had not determined whether DEUTZ or Sontheim software was involved in delivery.
 
-**Blackpoint only [4]** (published 2026-12-07)
+**Blackpoint only [4]** (published 2026-12-07; uncorroborated)
 
+- Blackpoint assesses that threat actors will likely continue to abuse trusted software-update channels over the next 12 months.
 - Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it [1].
 - As reported by Blackpoint (DEUTZ's own statements were not opened; its hosts are refused by the network policy): on 2026-12-03 DEUTZ said the SerDia Update Tool is operated by an external service provider, that the source of the malware was disabled, the receiving server taken offline and further distribution through the channel prevented, with updates then unavailable; on 2026-12-07 it confirmed that the incident occurred at one of its service providers.
 
@@ -107,18 +108,17 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 **Context**
 
-- A report of 2026-12-21 by France's C4 (ANSSI, COMCYBER, DGA, DGSE and DGSI), published by CERT-FR, names Artex among agentic offensive environments and reports more mass compromises facilitated by them in 2026. It does not mention DEUTZ or SerDia. [3]
+- A report of 2026-12-21 by France's C4 (ANSSI, COMCYBER, DGA, DGSE and DGSI), published by CERT-FR, names Artex among agentic offensive environments and reports more mass compromises facilitated by them in 2026. It says these platforms lower the technical level needed for large attacks and have been misused by various malicious actors. It does not mention DEUTZ or SerDia. [3]
 
 ## Inferences
 
 - Confidence is moderate that the DEUTZ updater delivered a credential stealer after a compromise of its update channel: three publishers report the malware and two trace delivery to the updater. It does not extend to the agentic-framework judgement, which stays low.
-- The rapid script iteration that Microsoft alone reports is consistent with agentic tooling, but Microsoft says iterative scripts and naming patterns alone do not prove that a framework directed the operation.
-- It is likely (55-80%) that other actors reuse agentic frameworks of this family, because ARTEX persists through forks and archived copies and is used by unrelated actors, on Microsoft's account alone [1].
-- Blackpoint assesses that threat actors will likely continue to abuse trusted software-update channels over the next 12 months. [4]
+- It is likely (55-80%) that malicious actors will use agentic offensive frameworks such as ARTEX again, because Microsoft reports ARTEX in use by multiple unrelated actors [1] and France's C4 reports that such frameworks, naming Artex among them, have been misused by various malicious actors [3]. This judgement is about the frameworks, not about how this campaign was run.
 
 ## Uncertainties
 
 - The start time, scale, seven revisions and framework assessment rest on Microsoft alone.
+- **Agentic tooling (Microsoft only, uncorroborated):** Microsoft reads the rapid script iteration as consistent with agentic tooling, and says iterative scripts and naming patterns alone do not prove that a framework directed the operation.
 - **How the channel was compromised:** only Microsoft describes a breach of the hosting service. Field Effect had not determined the delivery route on 2026-12-04.
 - **Disagreement or gap on `deutz-diagnose[.]de`:** Microsoft and Blackpoint treat it as a domain used by legitimate DEUTZ software. Field Effect had not determined who operates it and reported from public records that it appears to use DNS infrastructure separate from DEUTZ and Sontheim, with a first TLS certificate on 2026-10-29.
 - The absence of a remote-command function in the components Blackpoint recovered does not show that no remote code was fetched, given the download-and-execute variants Microsoft reports.
@@ -129,8 +129,8 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 ## 2LoD implications
 
 - **Operational vulnerability:** trusted software-update channels and credentials stored in browsers and Windows on specialised workstations; removing the malware leaves uploaded credentials valid until rotated [1][2].
-- **Systemic or concentration risk:** per Microsoft, one update channel reached hundreds of enterprises. DEUTZ's statement, as reported by Blackpoint alone (original not opened), that an external provider operates the updater points to a fourth-party path.
-- **Geopolitical or macro-financial threat:** no attribution. France's C4 says agentic frameworks lower the skill barrier [3]; that bears on this campaign only if Microsoft's framework assessment holds.
+- **Systemic or concentration risk:** one product's updater delivered the stealer to multiple organisations [1][4], so a single compromised update channel is a shared point of exposure.
+- **Geopolitical or macro-financial threat:** no attribution.
 - **Material financial and regulatory impact:** not assessed; no bank impact reported.
 
 ## Change log
@@ -140,3 +140,4 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - 2026-12-30 — corrected after second verdicts (run 2026-12-30-forager-002): renamed from campaign--artex-agentic-supply-chain-deutz-serdia, added Blackpoint Cyber, restated which claims have two publishers, confidence moderate
 - 2026-12-30 — corrected after third verdicts (run 2026-12-30-forager-004): neutral title, labelled single-publisher statements, set Microsoft's remote-download report beside Blackpoint's finding, named C4
 - 2026-12-30 — corrected after architect verdict (run 2026-12-30-forager-005): replaced T1082 with T1033 and T1518 (hive mapping)
+- 2026-12-30 — aligned with the single-publisher rule (run 2026-12-30-forager-007): rebuilt the reuse judgement on Microsoft and C4, moved single-publisher points from Inferences and 2LoD to Facts or Uncertainties, marked them uncorroborated
