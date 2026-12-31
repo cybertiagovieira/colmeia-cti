@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-30T12:59:29Z",
- "snapshot_date": "2026-12-30",
+ "generated_at": "2026-12-31T13:18:53Z",
+ "snapshot_date": "2026-12-31",
  "window": {
-  "since": "2026-12-16",
-  "until": "2026-12-30",
+  "since": "2026-12-17",
+  "until": "2026-12-31",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -15,9 +15,9 @@
    "publisher": "CISA",
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
    "status": "ok",
-   "items": 48,
+   "items": 34,
    "error": "",
-   "sha256": "170adaf75666c6544ed07d34c2332c1d440c660fd5c02048f319a155f35821bc"
+   "sha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe"
   },
   {
    "id": "nvd-critical",
@@ -25,9 +25,9 @@
    "publisher": "NIST NVD",
    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
    "status": "ok",
-   "items": 55,
+   "items": 60,
    "error": "",
-   "sha256": "421aa23d46c8d876117ad2b11e7f75f0e4c03c770ffe51a19c6b2846cd5bdb4d,58ab0c09c1c031729738c6c702113f9163fe570ecec1fa5c52ba1c1a6b7a18f6"
+   "sha256": "f696c063e0ea34360368a8dc056b28d20e9733c0df100443be45ea373dcbe678,0e2303cd167cf2a41031e924752144a6c6e1b499dd5fee674545bb336ad550fd"
   },
   {
    "id": "cisa-advisories",
@@ -37,7 +37,7 @@
    "status": "ok",
    "items": 18,
    "error": "",
-   "sha256": "c5c375f67db54809dbe2736c41a95cd4c4e260487ccaaf7646e314dcaf109ce9"
+   "sha256": "68a7e44136f07f3120efdf301b2e8b18ed8c92c6e5aeb35400bdb35ffd3badc6"
   },
   {
    "id": "cisa-news",
@@ -45,9 +45,9 @@
    "publisher": "CISA",
    "url": "https://www.cisa.gov/news.xml",
    "status": "ok",
-   "items": 0,
+   "items": 1,
    "error": "",
-   "sha256": "a9d6a5983818304a8c42a7da4c6d94091d12fc6a2889281fd8f91561ed629acf"
+   "sha256": "b1448759b6d2cea57041603d8160812e52c418d05ce973267a4741ce3437ab39"
   },
   {
    "id": "ncsc-uk",
@@ -57,7 +57,7 @@
    "status": "ok",
    "items": 1,
    "error": "",
-   "sha256": "d9b5f99aab5662cc16df70450741d35d9fc28d0dbc1d33b887e0da9b4ba832cd"
+   "sha256": "351cd9694f518b9658453ddf852e2d6bbdff08ebab83f088e5b6afc0b252c8aa"
   },
   {
    "id": "cert-fr",
@@ -67,7 +67,7 @@
    "status": "ok",
    "items": 24,
    "error": "",
-   "sha256": "0889c829b7c4b539e910549603ff6d2c434f7d420cc092fda61f77f1265cd747"
+   "sha256": "516e64a2fd36a6f2d685e1d776ca80e37ef03b3f59f35a86d49d960c7cbade9d"
   },
   {
    "id": "ecb-press",
@@ -85,7 +85,7 @@
    "publisher": "ECB Banking Supervision",
    "url": "https://www.bankingsupervision.europa.eu/rss/press.html",
    "status": "ok",
-   "items": 3,
+   "items": 2,
    "error": "",
    "sha256": "12ec806c15446d433d1eb71626481070ebdc58c7b4a4014bfeeef36dda11140d"
   },
@@ -95,7 +95,7 @@
    "publisher": "EBA",
    "url": "https://www.eba.europa.eu/rss.xml",
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "error": "",
    "sha256": "dcd75febe0ce12cde5a55609c025da30975b871fb063d45c97779c7c5f184ad2"
   },
@@ -135,9 +135,9 @@
    "publisher": "US Federal Register",
    "url": "https://www.federalregister.gov/api/v1/documents.json",
    "status": "ok",
-   "items": 19,
+   "items": 20,
    "error": "",
-   "sha256": "87b8c46340579169f58cefdc0d07aed41be7d8ea66334c7f3b550efdc7bd18a0"
+   "sha256": "6d767d27778b79737a01b567d0f6d1507789c48b6104703d93e2be77912a7efc"
   },
   {
    "id": "microsoft-security",
@@ -145,9 +145,9 @@
    "publisher": "Microsoft",
    "url": "https://www.microsoft.com/en-us/security/blog/feed/",
    "status": "ok",
-   "items": 8,
+   "items": 9,
    "error": "",
-   "sha256": "e09f325da1ead70da4fa7a6304042947b11d7f7e14232cf87bcc0b368c6da1dc"
+   "sha256": "d826c1e9e366e926f67c338af82fa4841b7c9d81fe03d61513d280c22eef601c"
   },
   {
    "id": "unit42",
@@ -157,7 +157,7 @@
    "status": "ok",
    "items": 6,
    "error": "",
-   "sha256": "6173cc401243cfe6f175b889b5d12dae0e950a7f33e24f16b153bd8d397a735a"
+   "sha256": "4b7e7121b55f1aa5ca5ae5cd1bcee534c1a8d6e75dfdef41b1eefe65b92b683b"
   },
   {
    "id": "the-record",
@@ -167,7 +167,7 @@
    "status": "ok",
    "items": 5,
    "error": "",
-   "sha256": "f8472b97e46f3a9843f6085069689e4a0b2965ae536bbc46230dc21b8bd17fb0"
+   "sha256": "9b58a6f16f1cd744a0335edde87126c2493c2fce7997d3f71c8a55d055151599"
   },
   {
    "id": "bleepingcomputer",
@@ -177,7 +177,7 @@
    "status": "ok",
    "items": 15,
    "error": "",
-   "sha256": "2abc82269ea0d6991d816cfa402665c834323e2fec015691f221ef9e8adb66c3"
+   "sha256": "270358bfc5ba6141ce959d3312f644739ac3af042e30ab2a0bf1c259cacfe38c"
   },
   {
    "id": "securityweek",
@@ -187,7 +187,7 @@
    "status": "ok",
    "items": 10,
    "error": "",
-   "sha256": "6a6bdf33cd8412a16692261ba4b85678a1234179b54ac96f5c6b8c0ff8cb83c3"
+   "sha256": "3f84cc92b907caaa5bafe8f352cdc35699c331fb757d72f2a36e45650a370f8f"
   },
   {
    "id": "krebsonsecurity",
@@ -195,9 +195,9 @@
    "publisher": "Krebs on Security",
    "url": "https://krebsonsecurity.com/feed/",
    "status": "ok",
-   "items": 3,
+   "items": 2,
    "error": "",
-   "sha256": "ac474703a312042a1a93a76d8b57ac80ef9d957c236e0b057d6ddacd8aa0cd8d"
+   "sha256": "cc7d52abcd2fcb095df40aa323401ab90fc767418b31fac08daf133261cbbe55"
   },
   {
    "id": "ransomware-live",
@@ -207,7 +207,7 @@
    "status": "ok",
    "items": 100,
    "error": "",
-   "sha256": "2e2caaa720d746b584b1f801f151091e6f0f7432981c00cde962ffd9a681f088"
+   "sha256": "79636b5c516e6998f376806fa46f710f53144d0d5dad99b049a67f30af1c4cb9"
   },
   {
    "id": "first-epss",
@@ -215,14 +215,14 @@
    "publisher": "FIRST",
    "url": "https://api.first.org/data/v1/epss",
    "status": "ok",
-   "items": 77,
+   "items": 65,
    "error": "",
-   "sha256": "d3aed330be949605dcf92828aa9ea5c2f53a947f1693953ae365b723c60a2f15,71f304bdedbd438715f9a8ade7e9849cfd1d1aeb2d58e1fcacb6900719aac00f"
+   "sha256": "10f56383f4ce3cceb072cb6af5ba4e545878d8e146a21f297ffc1cf00563758c,07cb44b38a0ec94ba07174e79ca60dfe59bb5e587460ebfb70af8aef6faff501"
   }
  ],
  "kev": {
-  "catalog_version": "2026.12.29",
-  "date_released": "2026-12-29T17:48:43.0698Z",
-  "count": 1874
+  "catalog_version": "2026.12.30",
+  "date_released": "2026-12-30T15:51:05.4745Z",
+  "count": 1882
  }
 }
