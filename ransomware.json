@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-31T13:18:53Z",
- "snapshot_date": "2026-12-31",
+ "generated_at": "2027-01-01T13:50:05Z",
+ "snapshot_date": "2027-01-01",
  "window": {
-  "since": "2026-12-17",
-  "until": "2026-12-31",
+  "since": "2026-12-18",
+  "until": "2027-01-01",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -12,7 +12,7 @@
   "claims": 100,
   "sample_size": 100,
   "first": "2026-12-28",
-  "last": "2026-12-31",
+  "last": "2027-01-01",
   "by_group": [
    [
     "N0n",
@@ -20,27 +20,19 @@
    ],
    [
     "Red John",
-    10
+    9
+   ],
+   [
+    "Wasp",
+    8
    ],
    [
     "qilin",
     8
    ],
    [
-    "payload",
-    7
-   ],
-   [
-    "thegentlemen",
-    7
-   ],
-   [
     "Booba Project",
     6
-   ],
-   [
-    "Wasp",
-    5
    ],
    [
     "rhysida",
@@ -51,12 +43,28 @@
     5
    ],
    [
+    "thegentlemen",
+    5
+   ],
+   [
+    "payload",
+    4
+   ],
+   [
     "BrainCipher",
     3
    ],
    [
-    "Kodot",
-    3
+    "Paradox",
+    2
+   ],
+   [
+    "osiris",
+    2
+   ],
+   [
+    "m3rx",
+    2
    ],
    [
     "everest",
@@ -65,35 +73,35 @@
    [
     "2027 Dataleaks",
     2
-   ],
-   [
-    "Dark Project",
-    2
-   ],
-   [
-    "Falcon",
-    2
    ]
   ],
   "by_country": [
    [
     "US",
-    44
+    47
    ],
    [
     "unknown",
-    11
+    10
    ],
    [
-    "DE",
-    5
+    "ES",
+    3
    ],
    [
-    "IT",
-    4
+    "AU",
+    3
    ],
    [
     "JP",
+    3
+   ],
+   [
+    "DE",
+    3
+   ],
+   [
+    "IT",
     3
    ],
    [
@@ -109,16 +117,12 @@
     2
    ],
    [
-    "ES",
-    2
-   ],
-   [
     "TW",
     2
    ],
    [
-    "KH",
-    2
+    "SE",
+    1
    ],
    [
     "CH",
@@ -130,10 +134,6 @@
    ],
    [
     "MX",
-    1
-   ],
-   [
-    "EG",
     1
    ]
   ],
