@@ -29,7 +29,7 @@ No bee owned the workflow itself. The weekly forager lost 52 of 114 dated press 
 
 1. One full cycle has ended: bee pull request, three verdicts, merge, promotion. The bee also checks this itself and stops if `knowledge/` holds no validated object.
 2. The guard, the architect and the arbiter can review its pull requests, by scheduled task or in a thread.
-3. The analyst approves the scheduled task (proposal in `hive/schedule.md`).
+3. The analyst approves the scheduled task (proposal in `hive/schedule.md`), created with no connectors and no web tools.
 
 **Review after 3 months or 5 merged changes, whichever comes first.** The analyst keeps, narrows or retires the bee. If fewer than half of its changes met their measure, the default is to retire it.
 
