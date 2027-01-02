@@ -46,7 +46,7 @@ One draft per entity. Draft an item only when you opened at least one of its sou
 
 Check each draft against the errors the guard and the architect have already sent back:
 
-- **Materiality follows the claim, not the evidence.** A draft that names a victim or attacker, or supports a conclusion, is `material`. Then it needs two independent publishers whose pages you opened; an article that repeats another one does not count. If you do not have them, keep the item in the digest as a lead and say which corroboration is missing.
+- **Materiality follows the claim, not the evidence.** A draft that names a victim or attacker, or supports a conclusion, is `material`. Then it needs two independent publishers whose pages you opened; an article that repeats another one does not count. If you do not have them, keep the item in the digest as a lead under the exception in law 6: name the publisher, mark it *uncorroborated*, say whether you opened the page, and rest no title, rating or conclusion on it.
 - **Evidence belongs to its own entity.** Never support a judgement about one CVE, victim or campaign with something reported about another.
 - **Keep the source's own strength.** "Tried to" is not "did"; "potentially" is not "is"; the source's doubt stays attached to the exact point it doubts. When only one publisher makes a claim, name it in the sentence.
 - **Preconditions and scope:** give the widest scope the vendor states. A narrower one leads readers to exclude exposed systems.
