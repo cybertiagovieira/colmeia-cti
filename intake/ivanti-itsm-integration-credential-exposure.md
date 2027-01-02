@@ -50,7 +50,7 @@ produced_by:
   task: TASK-20261228-forager-weekly
 validated_by: []
 created: 2026-12-28
-last_updated: 2026-12-30
+last_updated: 2027-01-02
 review_by: 2027-03-28
 attack_ids: [T1199, T1078.004, T1098.001, T1555.006, T1087.004, T1069.003, T1580, T1114.002, T1119]
 cve_ids: []
@@ -62,37 +62,39 @@ raf_link: []
 
 ## Summary
 
-Ivanti reports that a database holding credentials that customers shared with Ivanti IT Service Management (ITSM) was accessed, and it suspended its commercial ITSM cloud environments. Ivanti tells all commercial ITSM customers to consider shared credentials compromised and reports that hundreds of customers have seen attempted exploitation (Ivanti alone; uncorroborated). Microsoft reports that an actor it tracks as Storm-3429 used such secrets against customers' Entra ID app registrations to read directory, Intune and, in some tenants, mailbox data (the actor name and this account of what was read are Microsoft's alone; uncorroborated).
+Ivanti reports that a database holding credentials that customers shared with Ivanti IT Service Management (ITSM) was accessed, and it suspended its commercial ITSM cloud environments (Ivanti alone; uncorroborated). Ivanti tells all commercial ITSM customers to consider shared credentials compromised and reports that hundreds of customers have seen attempted exploitation (Ivanti alone; uncorroborated). Microsoft reports that an actor it tracks as Storm-3429 used such secrets against customers' Entra ID app registrations to read directory, Intune and, in some tenants, mailbox data (the actor name and this account of what was read are Microsoft's alone; uncorroborated).
 
 ## Facts
 
-**The exposure (Ivanti's advisory [4], created 2026-12-21, last modified 2026-12-29, read 2026-12-30; uncorroborated unless another source is cited)**
+**The exposure (Ivanti's advisory [4], created 2026-12-21, last modified 2026-12-29, read 2026-12-30)**
 
-- The page says "all" Ivanti ITSM cloud environments are suspended, and separately that the FedRAMP environment was not taken offline. Ivanti identified an accessed database storing credentials that customers shared with ITSM, which "may have been impacted". [4][1] BleepingComputer also reports the suspension. [3]
+Everything in this section has one origin, Ivanti, and is uncorroborated. Where Microsoft [1], SecurityWeek [2] or BleepingComputer [3] is cited, it relays Ivanti and adds no second origin.
+
+- The page says "all" Ivanti ITSM cloud environments are suspended, and separately that the FedRAMP environment was not taken offline. Ivanti identified an accessed database storing credentials that customers shared with ITSM, which "may have been impacted". [4] Microsoft relays the database access and BleepingComputer the suspension. [1][3]
 - First activity was recorded on 2026-12-17, initially contained to the WAZ environment; from 2026-12-20 Ivanti observed activity in other environments, with suspicious logins initially from Hong Kong, China and Singapore. [4]
 - Update of 2026-12-22: the shared credentials "should be considered compromised and should be rotated", for all ITSM commercial customers; Ivanti has "received reports from hundreds of customers who have seen attempted exploitation". The same update says inbound traffic that appears to be from ITSM, particularly service-principal traffic, should be considered malicious and prohibited. [4]
 - Elsewhere the same page says harvested credentials have been used on "a limited number of customers' environments". [4] SecurityWeek, relaying Ivanti on 2026-12-22, said at least one customer environment was compromised [2] (relayed by SecurityWeek; not re-verified, page refused on 2026-12-30).
-- Customer data: as reported on 2026-12-22, Ivanti was "only aware of a handful of customers whose data may have been impacted" [2][3]; the advisory as read on 2026-12-30 says one customer whose tenant data may have been impacted [4].
+- Customer data: as SecurityWeek and BleepingComputer quoted Ivanti on 2026-12-22, it was "only aware of a handful of customers whose data may have been impacted" [2][3]; the advisory as read on 2026-12-30 says one customer whose tenant data may have been impacted [4].
 - The advisory calls it an automated attack originating from AI tooling, "including at least ARTEX", that abused legitimate functionality. Ivanti does not believe at this time that a zero-day was used, and says its investigation is ongoing. [4] No CVE is named for this incident.
 - ITAM, on the same platform, is also suspended, and credentials shared with it should be treated as compromised. The FedRAMP environment was not taken offline; Ivanti had "currently" seen no impact on it and was still monitoring. [4]
 - The advisory's rotation list includes Entra ID, mail, directory, SAML, business-application and file-transfer credentials. [4]
 
 **Activity in customer tenants**
 
-- Nomios says it observed failed and successful authentication with application credentials, followed by Microsoft Graph requests for directory information and resources reachable through the integrations. [2] (Relayed by SecurityWeek; not re-verified, and not used for the confidence rating.)
-- Microsoft's earliest observed successful service-principal sign-in was on 2026-12-18 at 08:13 UTC, using client secrets of single-tenant app registrations. [1]
-- Microsoft observed a sign-in wave from 2026-12-19 22:16 UTC from 23 IP addresses, each used against 13 to 24 tenants. Most of the actor's sign-in attempts succeeded, which Microsoft says strongly suggests that it held valid client secrets before the campaign started. [1]
-- Microsoft tracks the actor as Storm-3429 and assesses that it used an agentic offensive framework. [1] SecurityWeek and BleepingComputer report this attribution from Microsoft. [2][3]
+- Nomios says it observed failed and successful authentication with application credentials, followed by Microsoft Graph requests for directory information and resources reachable through the integrations. [2] (One origin, Nomios, relayed by SecurityWeek; uncorroborated, not re-verified, and not used for the confidence rating.)
 
 **Microsoft only [1]** (uncorroborated)
 
+- Microsoft's earliest observed successful service-principal sign-in was on 2026-12-18 at 08:13 UTC, using client secrets of single-tenant app registrations. [1]
+- Microsoft observed a sign-in wave from 2026-12-19 22:16 UTC from 23 IP addresses, each used against 13 to 24 tenants. Most of the actor's sign-in attempts succeeded, which Microsoft says strongly suggests that it held valid client secrets before the campaign started. [1]
+- Microsoft tracks the actor as Storm-3429 and assesses that it used an agentic offensive framework. [1] SecurityWeek and BleepingComputer repeat this from Microsoft and add no second origin. [2][3]
 - These app-only sign-ins involve no user sign-in and no multifactor prompt.
 - After signing in, in many cases the actor mapped tenant details, users, groups, directory roles and applications through Microsoft Graph and, where permitted, Intune-managed devices.
 - In some tenants it searched mailboxes for terms such as "password", "secret" and "api key" and retrieved selected messages.
 - It tried to add client secrets and certificates to other applications; most requests failed, but additions succeeded in multiple tenants and were later used to sign in. Verified new secrets expire in December 2028 and certificates in January 2027.
 - In a subset of tenants where the applications had Azure access, it retrieved storage account keys and Azure Kubernetes Service cluster-admin credentials, and tried to list Key Vault secrets, keys and certificates. Azure accepted a run-command request on a virtual machine; execution is not confirmed.
 
-**Behaviour behind the ATT&CK ids** (mapping and descriptions from Microsoft [1])
+**Behaviour behind the ATT&CK ids** (mapping and descriptions from Microsoft only [1]; uncorroborated)
 
 - T1199: credentials shared with Ivanti turn a trusted vendor integration into a way into the tenant.
 - T1078.004: sign-in as the integrations' service principals with valid client secrets.
@@ -111,12 +113,12 @@ Ivanti reports that a database holding credentials that customers shared with Iv
 
 ## Uncertainties
 
-- The Storm-3429 attribution is Microsoft's alone; other publications repeat it.
-- The number of customers whose environments were actually compromised is not established. Ivanti's "hundreds" counts attempted exploitation; its "limited number" counts use of credentials; Microsoft reports successful additions of credentials in multiple tenants [1].
+- The Storm-3429 attribution is Microsoft's alone and uncorroborated; other publications repeat it.
+- The number of customers whose environments were actually compromised is not established. Ivanti's "hundreds" counts attempted exploitation; its "limited number" counts use of credentials; Microsoft alone reports successful additions of credentials in multiple tenants (uncorroborated) [1].
 - Why the customer-data figure moved from "a handful" to one is not explained in the advisory.
 - The SecurityWeek page, source of the Nomios observation and of the compromised-environment sentence, was read on 2026-12-29 and refused on 2026-12-30; Nomios' own advisory was not opened.
 - Microsoft's sign-in figures give no total of tenants affected, and a successful sign-in does not by itself show what data was accessed (forager's caution).
-- BleepingComputer reported on 2026-12-09 a maximum-severity ITSM flaw, CVE-2026-126124, patched in Ivanti's cloud as of 2026-11-08, and exploitation attempts against ITSM of unclear target [5]. No source opened links it to this incident.
+- BleepingComputer reported on 2026-12-09 a maximum-severity ITSM flaw, CVE-2026-126124, patched in Ivanti's cloud as of 2026-11-08, and exploitation attempts against ITSM of unclear target (one publisher; uncorroborated) [5]. No source opened links it to this incident.
 - A shared tool does not link this incident to other ARTEX-related activity; no source opened makes such a link.
 - The suspension is read here as covering the commercial environments, since the advisory says both "all" and that FedRAMP was not taken offline.
 - T1552.008 is not carried: no chat messages are reported (forager's mapping decision).
@@ -142,3 +144,4 @@ Ivanti reports that a database holding credentials that customers shared with Iv
 - 2026-12-30 — corrected after third verdicts (run 2026-12-30-forager-004): confidence rests on Ivanti and Microsoft only, SecurityWeek-relayed statements marked not re-verified, added Microsoft's sign-in success finding, labelled single-publisher statements
 - 2026-12-30 — aligned with the single-publisher rule (run 2026-12-30-forager-007): recommendation and 2LoD lines rest on what both Ivanti and Microsoft support; Ivanti-only and Microsoft-only points moved to Facts and Uncertainties and marked uncorroborated
 - 2026-12-30 — single-source precautions (run 2026-12-30-forager-008): listed Ivanti's and Microsoft's advice, attributed, under the recommendation and removed the duplicate entries from Uncertainties
+- 2027-01-02 — origin labelling (run 2027-01-02-forager-001): the exposure section and Summary marked as Ivanti only, relays no longer read as second sources, single-origin activity bullets moved under Microsoft only or marked
