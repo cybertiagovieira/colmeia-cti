@@ -43,11 +43,11 @@ produced_by:
   task: TASK-20261228-forager-weekly
 validated_by: []
 created: 2026-12-28
-last_updated: 2026-12-30
+last_updated: 2027-01-02
 review_by: 2027-03-28
 attack_ids: [T1195.002, T1059.001, T1059.003, T1059.005, T1547.001, T1218.011, T1555.003, T1555.004, T1552.001, T1552.004, T1033, T1518, T1016, T1005, T1048.002]
 cve_ids: []
-sectors: [financial-services]
+sectors: []
 geographies: []
 related: []
 raf_link: []
@@ -65,7 +65,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - It targets browser and Windows Credential Manager data, DPAPI material, SSH keys, and Amazon Web Services and Git credentials, and is configured to upload to a path on `deutz-diagnose[.]de`. [1][2][4] It also targets stored Wi-Fi keys or profiles. [2][4]
 - Field Effect and Blackpoint each detected it on 2026-12-03 across multiple customer environments. [2][4]
 - Delivery came through the DEUTZ updater: Microsoft reports payloads written by `DeutzUpdateTool.exe`; Blackpoint traced the activity to the same process from its endpoint telemetry. [1][4]
-- The update channel was compromised: Microsoft reports that threat actors breached the hosting service of the company's update channel [1]; Blackpoint presents the incident as a compromised update mechanism and reports DEUTZ statements placing it at an external service provider [4].
+- The update channel was compromised: Microsoft reports that threat actors breached the hosting service of the company's update channel [1]; Blackpoint presents the incident as a compromised update mechanism and reports DEUTZ statements placing it at an external service provider [4]. (The hosting-service detail is Microsoft's alone and the DEUTZ statements are relayed by Blackpoint alone; each uncorroborated.)
 - `deutz-diagnose[.]de` is a domain that legitimate DEUTZ software uses. [1][4]
 
 **Microsoft only [1]** (uncorroborated)
@@ -87,19 +87,19 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 **Blackpoint only [4]** (published 2026-12-07; uncorroborated)
 
 - Blackpoint assesses that threat actors will likely continue to abuse trusted software-update channels over the next 12 months.
-- Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it [1].
+- Blackpoint names the toolkit ZZStealer and identified no function for receiving or executing remote commands in the components it recovered. It recorded that the PowerShell component checks for Chromium App-Bound Encryption and found no functionality able to bypass it. Microsoft reports early beacon variants that download PowerShell from `deutz-diagnose[.]de` and execute it (Microsoft only; uncorroborated) [1].
 - As reported by Blackpoint (DEUTZ's own statements were not opened; its hosts are refused by the network policy): on 2026-12-03 DEUTZ said the SerDia Update Tool is operated by an external service provider, that the source of the malware was disabled, the receiving server taken offline and further distribution through the channel prevented, with updates then unavailable; on 2026-12-07 it confirmed that the incident occurred at one of its service providers.
 
-**Behaviour behind the ATT&CK ids** (descriptions from Microsoft [1]; mapping from Microsoft except where marked as the hive's)
+**Behaviour behind the ATT&CK ids** (descriptions from Microsoft [1]; mapping from Microsoft except where marked as the hive's). A description that cites no other publisher is Microsoft's alone and uncorroborated.
 
-- T1195.002: payloads delivered through the diagnostic software updater (Field Effect maps the same id to re-delivery by the updater [2]).
+- T1195.002: payloads delivered through the diagnostic software updater (also Blackpoint [4]; Field Effect maps the same id to re-delivery by the updater [2]).
 - T1059.005: Windows Script Host runs the campaign VBScript files.
 - T1059.001: a hidden PowerShell helper, run with execution-policy bypass, attempts browser-key recovery.
 - T1059.003: `cmd.exe` used for discovery and registry queries.
 - T1547.001: scripts and a shortcut written to the all-users Startup folder and launched at sign-in.
 - T1218.011: campaign DLLs invoked through `rundll32`.
-- T1555.003: browser credential databases collected and DPAPI key recovery attempted (also [2]).
-- T1555.004: stored Windows credentials enumerated and credential-store files targeted (also [2]).
+- T1555.003: browser credential databases collected and DPAPI key recovery attempted (also [2][4]).
+- T1555.004: stored Windows credentials enumerated and credential-store files targeted (also [2][4]).
 - T1552.001: AWS, Git, netrc and remote-access configuration files targeted.
 - T1552.004: SSH private keys and selected key files targeted (also [2]).
 - T1033, T1518 and T1016: `whoami`, installed-program enumeration and `ipconfig` respectively. T1033 and T1518 are the hive's mapping; Microsoft's table lists these commands under T1082 and T1016.
@@ -108,7 +108,7 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 **Context**
 
-- A report of 2026-12-21 by France's C4 (ANSSI, COMCYBER, DGA, DGSE and DGSI), published by CERT-FR, names Artex among agentic offensive environments and reports more mass compromises facilitated by them in 2026. It says these platforms lower the technical level needed for large attacks and have been misused by various malicious actors. It does not mention DEUTZ or SerDia. [3]
+- One origin, uncorroborated: a report of 2026-12-21 by France's C4 (ANSSI, COMCYBER, DGA, DGSE and DGSI), published by CERT-FR, names Artex among agentic offensive environments and reports more mass compromises facilitated by them in 2026. It says these platforms lower the technical level needed for large attacks and have been misused by various malicious actors. It does not mention DEUTZ or SerDia. [3]
 
 ## Inferences
 
@@ -117,11 +117,11 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 
 ## Uncertainties
 
-- The start time, scale, seven revisions and framework assessment rest on Microsoft alone.
+- The start time, scale, seven revisions and framework assessment rest on Microsoft alone and are uncorroborated.
 - **Agentic tooling (Microsoft only, uncorroborated):** Microsoft reads the rapid script iteration as consistent with agentic tooling, and says iterative scripts and naming patterns alone do not prove that a framework directed the operation.
-- **How the channel was compromised:** only Microsoft describes a breach of the hosting service. Field Effect had not determined the delivery route on 2026-12-04.
-- **Disagreement or gap on `deutz-diagnose[.]de`:** Microsoft and Blackpoint treat it as a domain used by legitimate DEUTZ software. Field Effect had not determined who operates it and reported from public records that it appears to use DNS infrastructure separate from DEUTZ and Sontheim, with a first TLS certificate on 2026-10-29.
-- The absence of a remote-command function in the components Blackpoint recovered does not show that no remote code was fetched, given the download-and-execute variants Microsoft reports.
+- **How the channel was compromised:** only Microsoft describes a breach of the hosting service (uncorroborated). Field Effect had not determined the delivery route on 2026-12-04.
+- **Disagreement or gap on `deutz-diagnose[.]de`:** Microsoft and Blackpoint treat it as a domain used by legitimate DEUTZ software. Field Effect had not determined who operates it and reported from public records that it appears to use DNS infrastructure separate from DEUTZ and Sontheim, with a first TLS certificate on 2026-10-29 (Field Effect only; uncorroborated).
+- The absence of a remote-command function in the components Blackpoint recovered does not show that no remote code was fetched, given the download-and-execute variants that Microsoft alone reports (uncorroborated).
 - How much data was actually taken is not established.
 - Whether any financial entity was affected is unknown.
 - **Grading:** Field Effect and Blackpoint are not in the source registry; C3 is provisional for both. CERT-FR is not in the registry either; A2 matches `scripts/feeds.yaml`.
@@ -141,3 +141,4 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - 2026-12-30 — corrected after third verdicts (run 2026-12-30-forager-004): neutral title, labelled single-publisher statements, set Microsoft's remote-download report beside Blackpoint's finding, named C4
 - 2026-12-30 — corrected after architect verdict (run 2026-12-30-forager-005): replaced T1082 with T1033 and T1518 (hive mapping)
 - 2026-12-30 — aligned with the single-publisher rule (run 2026-12-30-forager-007): rebuilt the reuse judgement on Microsoft and C4, moved single-publisher points from Inferences and 2LoD to Facts or Uncertainties, marked them uncorroborated
+- 2027-01-02 — origin labelling (run 2027-01-02-forager-001): marked remaining single-origin statements, including the C4 context; removed the financial-services sector label, which no source supports
