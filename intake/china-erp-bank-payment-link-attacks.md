@@ -1,7 +1,7 @@
 ---
 id: campaign--china-erp-bank-payment-link-attacks
 type: campaign
-title: "Attacks on ERP-to-bank payment links at Chinese payment institutions"
+title: "ERP-to-bank payment links in China: attack pattern reported by Caixin, uncorroborated"
 aliases: []
 status: draft
 proposal: new
@@ -34,7 +34,7 @@ produced_by:
   task: TASK-20261229-forager-weekly
 validated_by: []
 created: 2026-12-29
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 review_by: 2027-03-29
 attack_ids: [T1190]
 cve_ids: []
@@ -46,7 +46,7 @@ raf_link: []
 
 ## Summary
 
-Caixin reports that attackers targeted settlement accounts at more than 50 Chinese payment institutions by compromising corporate ERP and office systems and sending payment instructions through existing bank connections. The bank sees an instruction arriving over a trusted channel, so the pattern can be reused against corporate clients anywhere.
+Caixin reports that attackers targeted settlement accounts at more than 50 Chinese payment institutions by compromising corporate ERP and office systems and sending payment instructions through existing bank connections. This is a single original report and remains uncorroborated.
 
 ## Facts
 
@@ -56,7 +56,7 @@ Caixin reports that attackers targeted settlement accounts at more than 50 Chine
 
 ## Inferences
 
-- It is likely (55-80%) that the pattern will be tried in other markets, because host-to-host corporate payment channels are common and rely on client-side security.
+- None drawn on spread or scale: one uncorroborated report does not support them. If confirmed, the pattern would matter for any bank offering host-to-host corporate payment channels.
 
 ## Uncertainties
 
@@ -75,3 +75,4 @@ Caixin reports that attackers targeted settlement accounts at more than 50 Chine
 ## Change log
 
 - 2026-12-29 — created by forager (run 2026-12-29-forager-001)
+- 2027-01-02 — retitled and estimate removed to meet the law 6 exception for single-publisher claims
