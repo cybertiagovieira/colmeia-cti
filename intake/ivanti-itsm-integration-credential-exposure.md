@@ -54,7 +54,7 @@ last_updated: 2027-01-02
 review_by: 2027-03-28
 attack_ids: [T1199, T1078.004, T1098.001, T1555.006, T1087.004, T1069.003, T1580, T1114.002, T1119]
 cve_ids: []
-sectors: [financial-services]
+sectors: []
 geographies: []
 related: []
 raf_link: []
@@ -145,3 +145,4 @@ Everything in this section has one origin, Ivanti, and is uncorroborated. Where 
 - 2026-12-30 — aligned with the single-publisher rule (run 2026-12-30-forager-007): recommendation and 2LoD lines rest on what both Ivanti and Microsoft support; Ivanti-only and Microsoft-only points moved to Facts and Uncertainties and marked uncorroborated
 - 2026-12-30 — single-source precautions (run 2026-12-30-forager-008): listed Ivanti's and Microsoft's advice, attributed, under the recommendation and removed the duplicate entries from Uncertainties
 - 2027-01-02 — origin labelling (run 2027-01-02-forager-001): the exposure section and Summary marked as Ivanti only, relays no longer read as second sources, single-origin activity bullets moved under Microsoft only or marked
+- 2027-01-02 — sector label (run 2027-01-02-forager-002): removed `financial-services` from `sectors`; it came from the template default, no cited source supports it and no financial institution is reported as affected
