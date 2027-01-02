@@ -244,7 +244,7 @@ Remember these standing decisions for this project:
 2. This is a personal side project with one owner and no deadlines. Build the foundation first and skip timeline risks.
 3. Free sources and OSINT tools only. The Claude subscription is the only paid item: no licensed connectors or paid APIs. The feeds branch snapshot is the primary source.
 4. main is protected for a solo owner: pull request and the validate check required, 0 approvals, no admin bypass (set 2026-12-19). I merge every pull request. Require a reviewer again once a second person joins.
-5. Bee pull requests are authored by my GitHub account, cybertiagovieira; the guard, architect and arbiter GitHub triggers filter on that author.
+5. Bee pull requests are authored by my GitHub account, cybertiagovieira; the validation run accepts only that author.
 6. Validation happens inside the hive: after the guard and the architect approve, the arbiter tries to refute the work and their verdicts, and decides accept, return or escalate (ADR-0003, decided 2026-12-29).
 ```
 
@@ -263,10 +263,9 @@ Orientation check. Read only: create nothing, open no branch or pull request.
 ```text
 Propose these scheduled tasks inside this project, as hive/schedule.md describes:
 - the forager's weekly run, Monday 06:37 Europe/Lisbon. A scheduled task called colmeia-forager already does this outside the project: propose the replacement with the same prompt, and remind me to turn the old one off once the new one exists;
-- the guard's and the architect's reviews on pull_request opened and synchronize, with base main, head starting with bee/, not draft, author cybertiagovieira;
-- the arbiter's review on pull_request labeled, with label verdicts-ready and the same base, head, draft and author filters;
+- the validation run, colmeia-validar-pr, weekdays 09:22 Europe/Lisbon: guard, then architect, then arbiter on every open bee pull request. It exists since 2 January 2027: do not propose a second one;
 - the architect's promotion task on pull_request closed when merged, head starting with bee/, skipping heads that start with bee/architect/ or bee/curator/.
-For each one, show me the trigger, the filters and the saved prompt. Create nothing until I approve that task.
+For each new one, show me the trigger, the filters and the saved prompt. Create nothing until I approve that task.
 ```
 
 ### Kickoff message 4: review the forager pull requests already open
