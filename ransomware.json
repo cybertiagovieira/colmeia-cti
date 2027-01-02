@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T13:50:05Z",
- "snapshot_date": "2027-01-01",
+ "generated_at": "2027-01-02T12:28:28Z",
+ "snapshot_date": "2027-01-02",
  "window": {
-  "since": "2026-12-18",
-  "until": "2027-01-01",
+  "since": "2026-12-19",
+  "until": "2027-01-02",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -11,23 +11,15 @@
  "ransomware": {
   "claims": 100,
   "sample_size": 100,
-  "first": "2026-12-28",
-  "last": "2027-01-01",
+  "first": "2026-12-29",
+  "last": "2027-01-02",
   "by_group": [
    [
     "N0n",
     18
    ],
    [
-    "Red John",
-    9
-   ],
-   [
-    "Wasp",
-    8
-   ],
-   [
-    "qilin",
+    "Redpipe",
     8
    ],
    [
@@ -35,15 +27,23 @@
     6
    ],
    [
+    "Paradox",
+    5
+   ],
+   [
+    "lockbit5",
+    5
+   ],
+   [
+    "Wasp",
+    5
+   ],
+   [
     "rhysida",
     5
    ],
    [
-    "play",
-    5
-   ],
-   [
-    "thegentlemen",
+    "Red John",
     5
    ],
    [
@@ -51,41 +51,45 @@
     4
    ],
    [
-    "BrainCipher",
+    "Whitearmor",
     3
    ],
    [
-    "Paradox",
+    "Kodot",
+    3
+   ],
+   [
+    "qilin",
+    3
+   ],
+   [
+    "CuckLeaks",
     2
    ],
    [
-    "osiris",
+    "h4x0r LAaB",
     2
    ],
    [
-    "m3rx",
-    2
-   ],
-   [
-    "everest",
-    2
-   ],
-   [
-    "2027 Dataleaks",
+    "Eclipse",
     2
    ]
   ],
   "by_country": [
    [
     "US",
-    47
+    43
    ],
    [
     "unknown",
-    10
+    17
    ],
    [
-    "ES",
+    "DE",
+    5
+   ],
+   [
+    "IT",
     3
    ],
    [
@@ -93,47 +97,43 @@
     3
    ],
    [
-    "JP",
-    3
-   ],
-   [
-    "DE",
-    3
-   ],
-   [
-    "IT",
-    3
-   ],
-   [
     "FR",
-    3
+    2
    ],
    [
-    "CA",
-    3
+    "EG",
+    2
+   ],
+   [
+    "CN",
+    2
+   ],
+   [
+    "IN",
+    2
    ],
    [
     "BR",
     2
    ],
    [
-    "TW",
-    2
-   ],
-   [
-    "SE",
+    "GB",
     1
    ],
    [
-    "CH",
+    "MC",
     1
    ],
    [
-    "MM",
+    "KH",
     1
    ],
    [
-    "MX",
+    "TR",
+    1
+   ],
+   [
+    "ES",
     1
    ]
   ],

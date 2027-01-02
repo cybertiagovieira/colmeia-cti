@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T13:50:05Z",
- "snapshot_date": "2027-01-01",
+ "generated_at": "2027-01-02T12:28:28Z",
+ "snapshot_date": "2027-01-02",
  "window": {
-  "since": "2026-12-18",
-  "until": "2027-01-01",
+  "since": "2026-12-19",
+  "until": "2027-01-02",
   "days": 14
  },
  "tlp": "CLEAR",
@@ -50,8 +50,23 @@
    "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
    "cvss": null,
    "published": null,
-   "epss": 0.09362,
-   "epss_percentile": 0.9568,
+   "epss": 0.10898,
+   "epss_percentile": 0.9614,
+   "tier": "P2"
+  },
+  {
+   "cve": "CVE-2026-160777",
+   "kev": true,
+   "kev_added": "2026-12-31",
+   "ransomware": "Unknown",
+   "vendor": "Halo Service Solutions",
+   "product": "HaloPSA",
+   "title": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "description": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords,…",
+   "cvss": null,
+   "published": null,
+   "epss": 0.08548,
+   "epss_percentile": 0.95366,
    "tier": "P2"
   },
   {
@@ -66,7 +81,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.0739,
-   "epss_percentile": 0.94767,
+   "epss_percentile": 0.94771,
    "tier": "P2"
   },
   {
@@ -81,22 +96,22 @@
    "cvss": null,
    "published": null,
    "epss": 0.06258,
-   "epss_percentile": 0.93966,
+   "epss_percentile": 0.93973,
    "tier": "P2"
   },
   {
-   "cve": "CVE-2026-146859",
+   "cve": "CVE-2026-149566",
    "kev": true,
-   "kev_added": "2026-12-18",
+   "kev_added": "2026-12-30",
    "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab OS Command Injection Vulnerability",
-   "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the…",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter",
+   "title": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+   "description": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
    "cvss": null,
    "published": null,
-   "epss": 0.0556,
-   "epss_percentile": 0.93311,
+   "epss": 0.04528,
+   "epss_percentile": 0.92083,
    "tier": "P2"
   },
   {
@@ -111,22 +126,7 @@
    "cvss": 9.2,
    "published": "2026-12-29",
    "epss": 0.03891,
-   "epss_percentile": 0.90877,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-146888",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab OS Command Injection Vulnerability",
-   "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.03843,
-   "epss_percentile": 0.90764,
+   "epss_percentile": 0.90886,
    "tier": "P2"
   },
   {
@@ -141,37 +141,22 @@
    "cvss": null,
    "published": null,
    "epss": 0.03327,
-   "epss_percentile": 0.89353,
+   "epss_percentile": 0.89363,
    "tier": "P2"
   },
   {
-   "cve": "CVE-2026-152079",
+   "cve": "CVE-2026-13403",
    "kev": true,
-   "kev_added": "2026-12-18",
+   "kev_added": "2026-12-30",
    "ransomware": "Unknown",
-   "vendor": "Acronis",
-   "product": "Acronis Backup",
-   "title": "Acronis Backup OS Command Injection Vulnerability",
-   "description": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "title": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+   "description": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
    "cvss": null,
    "published": null,
    "epss": 0.03171,
-   "epss_percentile": 0.88822,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-155112",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab OS Command Injection Vulnerability",
-   "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and a…",
-   "cvss": null,
-   "published": null,
-   "epss": 0.03128,
-   "epss_percentile": 0.88663,
+   "epss_percentile": 0.88833,
    "tier": "P2"
   },
   {
@@ -186,37 +171,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.03033,
-   "epss_percentile": 0.88316,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-146868",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab and MiVoice",
-   "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-   "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context…",
-   "cvss": null,
-   "published": null,
-   "epss": 0.02451,
-   "epss_percentile": 0.85391,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-149566",
-   "kev": true,
-   "kev_added": "2026-12-30",
-   "ransomware": "Unknown",
-   "vendor": "Broadcom",
-   "product": "VMware vCenter",
-   "title": "Broadcom VMware vCenter OS Command Injection Vulnerability",
-   "description": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.02206,
-   "epss_percentile": 0.83692,
+   "epss_percentile": 0.88327,
    "tier": "P2"
   },
   {
@@ -231,7 +186,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.02174,
-   "epss_percentile": 0.8345,
+   "epss_percentile": 0.83464,
    "tier": "P2"
   },
   {
@@ -246,7 +201,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.02113,
-   "epss_percentile": 0.82962,
+   "epss_percentile": 0.82976,
    "tier": "P2"
   },
   {
@@ -261,22 +216,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01835,
-   "epss_percentile": 0.80275,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-155111",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-   "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting…",
-   "cvss": 8.1,
-   "published": "2026-12-18",
-   "epss": 0.01739,
-   "epss_percentile": 0.79157,
+   "epss_percentile": 0.80288,
    "tier": "P2"
   },
   {
@@ -291,37 +231,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01693,
-   "epss_percentile": 0.78588,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-13403",
-   "kev": true,
-   "kev_added": "2026-12-30",
-   "ransomware": "Unknown",
-   "vendor": "Trellix",
-   "product": "Trellix HX Console",
-   "title": "Trellix HX Console Server-Side Request Forgery Vulnerability",
-   "description": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.0167,
-   "epss_percentile": 0.78287,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-146857",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab SQL Injection Vulnerability",
-   "description": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiali…",
-   "cvss": null,
-   "published": null,
-   "epss": 0.01634,
-   "epss_percentile": 0.77832,
+   "epss_percentile": 0.78607,
    "tier": "P2"
   },
   {
@@ -336,22 +246,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01601,
-   "epss_percentile": 0.7735,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-160777",
-   "kev": true,
-   "kev_added": "2026-12-31",
-   "ransomware": "Unknown",
-   "vendor": "Halo Service Solutions",
-   "product": "HaloPSA",
-   "title": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-   "description": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords,…",
-   "cvss": null,
-   "published": null,
-   "epss": 0.01446,
-   "epss_percentile": 0.74947,
+   "epss_percentile": 0.7737,
    "tier": "P2"
   },
   {
@@ -366,22 +261,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01399,
-   "epss_percentile": 0.74177,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-146879",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-   "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of…",
-   "cvss": null,
-   "published": null,
-   "epss": 0.01376,
-   "epss_percentile": 0.73769,
+   "epss_percentile": 0.74199,
    "tier": "P2"
   },
   {
@@ -396,7 +276,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01346,
-   "epss_percentile": 0.73158,
+   "epss_percentile": 0.73184,
    "tier": "P2"
   },
   {
@@ -411,7 +291,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01298,
-   "epss_percentile": 0.72184,
+   "epss_percentile": 0.72208,
    "tier": "P2"
   },
   {
@@ -426,7 +306,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.01024,
-   "epss_percentile": 0.65452,
+   "epss_percentile": 0.6548,
    "tier": "P2"
   },
   {
@@ -441,37 +321,7 @@
    "cvss": null,
    "published": null,
    "epss": 0.00983,
-   "epss_percentile": 0.6426,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-152070",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Acronis",
-   "product": "Acronis Backup",
-   "title": "Acronis Backup Improper Authorization Vulnerability",
-   "description": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.00916,
-   "epss_percentile": 0.62139,
-   "tier": "P2"
-  },
-  {
-   "cve": "CVE-2026-155117",
-   "kev": true,
-   "kev_added": "2026-12-18",
-   "ransomware": "Unknown",
-   "vendor": "Mitel",
-   "product": "MiCollab",
-   "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
-   "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
-   "cvss": null,
-   "published": null,
-   "epss": 0.0057,
-   "epss_percentile": 0.48434,
+   "epss_percentile": 0.64289,
    "tier": "P2"
   },
   {
@@ -501,7 +351,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.04567,
-   "epss_percentile": 0.92135,
+   "epss_percentile": 0.92143,
    "tier": "P3"
   },
   {
@@ -516,7 +366,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.03737,
-   "epss_percentile": 0.90511,
+   "epss_percentile": 0.9052,
    "tier": "P3"
   },
   {
@@ -531,7 +381,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.03661,
-   "epss_percentile": 0.90315,
+   "epss_percentile": 0.90325,
    "tier": "P3"
   },
   {
@@ -546,7 +396,7 @@
    "cvss": 9.3,
    "published": "2026-12-21",
    "epss": 0.03204,
-   "epss_percentile": 0.88935,
+   "epss_percentile": 0.88945,
    "tier": "P3"
   },
   {
@@ -561,7 +411,7 @@
    "cvss": 9.3,
    "published": "2026-12-22",
    "epss": 0.03138,
-   "epss_percentile": 0.88704,
+   "epss_percentile": 0.88714,
    "tier": "P3"
   },
   {
@@ -576,7 +426,37 @@
    "cvss": 9.3,
    "published": "2026-12-30",
    "epss": 0.03084,
-   "epss_percentile": 0.88504,
+   "epss_percentile": 0.88515,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-162952",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "A vulnerability was detected in D-Link DIR-868L 2.03b01/2.05WWB02. This affects the function SetSysEmailSettings of the file /etc/events/SENDMAIL.php of the component HNAP1. Performing a manipulation of the argument SMTPServerAddress results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
+   "cvss": 8.5,
+   "published": "2026-12-31",
+   "epss": 0.02957,
+   "epss_percentile": 0.88036,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-162960",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "A security vulnerability has been detected in Linksys RE6700 1.2.07.001. Affected is the function systemCommand/pingstart in the library mod_form.so. The manipulation of the argument command/ping_times/ping_size leads to os command injection. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used.",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.02892,
+   "epss_percentile": 0.87767,
    "tier": "P3"
   },
   {
@@ -591,7 +471,7 @@
    "cvss": 9.3,
    "published": "2026-12-30",
    "epss": 0.02854,
-   "epss_percentile": 0.87586,
+   "epss_percentile": 0.87597,
    "tier": "P3"
   },
   {
@@ -606,7 +486,7 @@
    "cvss": 9.3,
    "published": "2026-12-23",
    "epss": 0.02438,
-   "epss_percentile": 0.85311,
+   "epss_percentile": 0.85324,
    "tier": "P3"
   },
   {
@@ -621,7 +501,7 @@
    "cvss": 9.8,
    "published": "2026-12-29",
    "epss": 0.02153,
-   "epss_percentile": 0.83292,
+   "epss_percentile": 0.83307,
    "tier": "P3"
   },
   {
@@ -636,7 +516,37 @@
    "cvss": 8.6,
    "published": "2026-12-21",
    "epss": 0.02071,
-   "epss_percentile": 0.82609,
+   "epss_percentile": 0.82624,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-162750",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "A security flaw has been discovered in InHand Networks IR302 up to 3.5.119. Affected by this issue is some unknown functionality of the file tcpdump.cgi. Performing a manipulation of the argument iface results in os command injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 3.5.120 can resolve…",
+   "cvss": 8.6,
+   "published": "2026-12-31",
+   "epss": 0.0184,
+   "epss_percentile": 0.80356,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163464",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "Guaardvark before 3.6.0 contains a missing authentication vulnerability that allows unauthenticated remote attackers to reach POST /api/swarm/launch because auth_guard.py omits it from protected route lists. Attackers can submit a plan that swarm coding agents execute with permission prompts disabled, achieving remote code execution as the Guaardvark user.",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.01589,
+   "epss_percentile": 0.77213,
    "tier": "P3"
   },
   {
@@ -651,7 +561,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.01354,
-   "epss_percentile": 0.73341,
+   "epss_percentile": 0.73366,
    "tier": "P3"
   },
   {
@@ -666,7 +576,7 @@
    "cvss": 8.6,
    "published": "2026-12-22",
    "epss": 0.01317,
-   "epss_percentile": 0.72555,
+   "epss_percentile": 0.72582,
    "tier": "P3"
   },
   {
@@ -681,7 +591,22 @@
    "cvss": 9.3,
    "published": "2026-12-21",
    "epss": 0.01221,
-   "epss_percentile": 0.70516,
+   "epss_percentile": 0.70541,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163465",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "Guaardvark before 3.7.0 contains a missing authentication vulnerability in plugin control routes of backend/api/plugins_api.py because /api/plugins is absent from the auth_guard protected prefix lists. Unauthenticated remote attackers can start, stop, install and reconfigure plugins, rewriting a plugin's service_url to redirect chat and render requests to attacker-controlled servers.",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.01209,
+   "epss_percentile": 0.70258,
    "tier": "P3"
   },
   {
@@ -696,7 +621,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.012,
-   "epss_percentile": 0.70021,
+   "epss_percentile": 0.70045,
    "tier": "P3"
   },
   {
@@ -711,7 +636,7 @@
    "cvss": 8.5,
    "published": "2026-12-30",
    "epss": 0.01117,
-   "epss_percentile": 0.68006,
+   "epss_percentile": 0.68031,
    "tier": "P3"
   },
   {
@@ -726,7 +651,7 @@
    "cvss": 8.5,
    "published": "2026-12-21",
    "epss": 0.01078,
-   "epss_percentile": 0.66999,
+   "epss_percentile": 0.67028,
    "tier": "P3"
   },
   {
@@ -741,7 +666,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.01078,
-   "epss_percentile": 0.67,
+   "epss_percentile": 0.67028,
    "tier": "P3"
   },
   {
@@ -756,7 +681,7 @@
    "cvss": 9.4,
    "published": "2026-12-22",
    "epss": 0.01067,
-   "epss_percentile": 0.66754,
+   "epss_percentile": 0.66781,
    "tier": "P3"
   },
   {
@@ -771,7 +696,7 @@
    "cvss": 9.3,
    "published": "2026-12-29",
    "epss": 0.01064,
-   "epss_percentile": 0.66621,
+   "epss_percentile": 0.66649,
    "tier": "P3"
   },
   {
@@ -786,52 +711,37 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.0106,
-   "epss_percentile": 0.66506,
+   "epss_percentile": 0.66535,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-155680",
+   "cve": "CVE-2026-163473",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "GuruxDLMS.c before 9.0.2608.1701 contains an out-of-bounds write vulnerability in apdu_parsePDU() that allows remote unauthenticated attackers to overflow the 8-byte sourceSystemTitle field via unciphered AARQ requests. Attackers can send a crafted AARQ with an oversized calling-AP-title before association to overwrite invokeID, addresses, authentication level, and password descriptor, corrupting…",
-   "cvss": 8.8,
-   "published": "2026-12-18",
-   "epss": 0.01057,
-   "epss_percentile": 0.66414,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-155295",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "A security vulnerability has been detected in TOTOLINK X6000R 9.4.0cu.1640_B20260528. Impacted is the function getVpnAccountCfg/setVpnAccountCfg/delVpnAccountCfg of the component shttpd. The manipulation leads to missing authentication. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used.",
+   "description": "Stormkit before 2026.09.29.1 contains a missing authentication vulnerability in the GET /admin/git/github/callback handler that only validates a JWT state token also issued to anonymous visitors. Unauthenticated attackers can complete the manifest flow with their own GitHub App to overwrite GitHub credentials, taking over login, repository access, and webhook-triggered builds.",
    "cvss": 9.3,
-   "published": "2026-12-18",
-   "epss": 0.01047,
-   "epss_percentile": 0.66126,
+   "published": "2026-12-31",
+   "epss": 0.01009,
+   "epss_percentile": 0.65064,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-157741",
+   "cve": "CVE-2026-163474",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the…",
-   "cvss": 9.8,
-   "published": "2026-12-29",
-   "epss": 0.01019,
-   "epss_percentile": 0.65316,
+   "description": "Stormkit before 2026.09.28.1 contains a missing authentication vulnerability in handlerInboundWebhooks() that allows unauthenticated attackers to trigger deployments by sending unsigned Git provider webhooks. Attackers knowing a connected repository name can forge pull request payloads pointing to attacker-controlled repositories, running build scripts with environment variables and Git access to…",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.01009,
+   "epss_percentile": 0.65064,
    "tier": "P3"
   },
   {
@@ -846,7 +756,7 @@
    "cvss": 9.3,
    "published": "2026-12-22",
    "epss": 0.0097,
-   "epss_percentile": 0.6386,
+   "epss_percentile": 0.63889,
    "tier": "P3"
   },
   {
@@ -861,7 +771,7 @@
    "cvss": 8.5,
    "published": "2026-12-22",
    "epss": 0.00968,
-   "epss_percentile": 0.6379,
+   "epss_percentile": 0.63818,
    "tier": "P3"
   },
   {
@@ -876,7 +786,22 @@
    "cvss": 10.0,
    "published": "2026-12-30",
    "epss": 0.00957,
-   "epss_percentile": 0.63434,
+   "epss_percentile": 0.63463,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-157741",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the…",
+   "cvss": 9.8,
+   "published": "2026-12-29",
+   "epss": 0.0095,
+   "epss_percentile": 0.6325,
    "tier": "P3"
   },
   {
@@ -891,7 +816,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.00938,
-   "epss_percentile": 0.62861,
+   "epss_percentile": 0.62888,
    "tier": "P3"
   },
   {
@@ -906,7 +831,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.00925,
-   "epss_percentile": 0.62384,
+   "epss_percentile": 0.62414,
    "tier": "P3"
   },
   {
@@ -921,7 +846,52 @@
    "cvss": 9.3,
    "published": "2026-12-29",
    "epss": 0.00893,
-   "epss_percentile": 0.61414,
+   "epss_percentile": 0.61444,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163495",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "ComfyUI-Login before 1.0.1 contains an authentication bypass vulnerability in the check_login_status middleware in password.py that skips login checks for paths ending in .js, .css, .css.map or .ico. Unauthenticated attackers can call /userdata/{file} routes with such suffixed file names to read, rename, overwrite and delete user data files including saved workflows and comfy.settings.json.",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.00878,
+   "epss_percentile": 0.61022,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-162896",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "OAuth2 Proxy 7.5.1 before 7.15.5 contains an authentication bypass vulnerability that allows unauthenticated attackers to reach protected resources by exploiting inconsistent skip-auth path interpretation in isAllowedPath() and GetRequestPath(). Attackers can send paths with encoded dot segments, leading double slashes, or servlet matrix parameters that match --skip-auth-route or --skip-auth-rege…",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.00877,
+   "epss_percentile": 0.61002,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163768",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "WGDashboard 4.3.0 before 4.3.5 contains an improper restriction of excessive authentication attempts vulnerability that allows unauthenticated attackers to take over client accounts by brute-forcing six-digit reset tokens. Attackers knowing a client's email can request a token, guess all values via /client/api/resetPassword, reset the password and TOTP secret, and read WireGuard private keys.",
+   "cvss": 9.3,
+   "published": "2027-01-01",
+   "epss": 0.00861,
+   "epss_percentile": 0.60505,
    "tier": "P3"
   },
   {
@@ -936,7 +906,7 @@
    "cvss": 9.3,
    "published": "2026-12-30",
    "epss": 0.00859,
-   "epss_percentile": 0.60427,
+   "epss_percentile": 0.60452,
    "tier": "P3"
   },
   {
@@ -951,7 +921,22 @@
    "cvss": 8.6,
    "published": "2026-12-23",
    "epss": 0.00859,
-   "epss_percentile": 0.60405,
+   "epss_percentile": 0.6043,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163630",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "imagemagick-webui before 1.1.10 contains an authentication bypass vulnerability that allows unauthenticated attackers to forge login tokens using a default, publicly published jwt_secret value. Attackers can sign HS256 tokens for any user id to impersonate that user and read, modify, or delete their images, even with REQUIRE_LOGIN enabled.",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.00837,
+   "epss_percentile": 0.59709,
    "tier": "P3"
   },
   {
@@ -966,7 +951,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.00832,
-   "epss_percentile": 0.59544,
+   "epss_percentile": 0.5957,
    "tier": "P3"
   },
   {
@@ -981,7 +966,22 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.00823,
-   "epss_percentile": 0.5926,
+   "epss_percentile": 0.59284,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163740",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "Dolibarr ERP CRM 8.0.0 through 24.0.4 contains an authentication bypass vulnerability in check_user_password_ldap() that allows unauthenticated attackers to log in by submitting an empty password. Attackers who know a login name, including an administrator's, can exploit directories treating empty-password binds as unauthenticated success via WebDAV, SOAP, or OpenID-enabled logins to open that us…",
+   "cvss": 9.3,
+   "published": "2027-01-01",
+   "epss": 0.00818,
+   "epss_percentile": 0.59114,
    "tier": "P3"
   },
   {
@@ -996,7 +996,7 @@
    "cvss": 9.3,
    "published": "2026-12-30",
    "epss": 0.00814,
-   "epss_percentile": 0.58939,
+   "epss_percentile": 0.58965,
    "tier": "P3"
   },
   {
@@ -1011,22 +1011,7 @@
    "cvss": 9.1,
    "published": "2026-12-23",
    "epss": 0.00792,
-   "epss_percentile": 0.58197,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-155911",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "LinkPi ENC1 builds 20231130 through 20260930 contain a missing authentication vulnerability in /link/relay.php that allows unauthenticated attackers to invoke arbitrary Link\\Ctx class methods via the JSON url parameter. Attackers can call Root::delResFile with a crafted data parameter that is concatenated into an exec() call to execute shell commands as root.",
-   "cvss": 9.3,
-   "published": "2026-12-18",
-   "epss": 0.00718,
-   "epss_percentile": 0.55557,
+   "epss_percentile": 0.58222,
    "tier": "P3"
   },
   {
@@ -1041,7 +1026,22 @@
    "cvss": 9.4,
    "published": "2026-12-21",
    "epss": 0.00703,
-   "epss_percentile": 0.54983,
+   "epss_percentile": 0.5501,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163527",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "MONAI Label 0.1.0 before 0.8.9 contains an insecure default initialization vulnerability that allows unauthenticated attackers to access the server because start_server binds to all interfaces while MONAI_LABEL_AUTH_ENABLE defaults to false. Attackers with network access can read and modify studies, images and labels through datastore endpoints and invoke administrative API operations.",
+   "cvss": 9.3,
+   "published": "2026-12-31",
+   "epss": 0.00698,
+   "epss_percentile": 0.54834,
    "tier": "P3"
   },
   {
@@ -1056,22 +1056,22 @@
    "cvss": 9.4,
    "published": "2026-12-31",
    "epss": 0.00673,
-   "epss_percentile": 0.53715,
+   "epss_percentile": 0.53741,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-162896",
+   "cve": "CVE-2026-163741",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "OAuth2 Proxy 7.5.1 before 7.15.5 contains an authentication bypass vulnerability that allows unauthenticated attackers to reach protected resources by exploiting inconsistent skip-auth path interpretation in isAllowedPath() and GetRequestPath(). Attackers can send paths with encoded dot segments, leading double slashes, or servlet matrix parameters that match --skip-auth-route or --skip-auth-rege…",
+   "description": "OpenGRC before 1.1.0 contains a missing authentication vulnerability in the vendor portal survey access page that allows unauthenticated attackers to overwrite vendor user passwords via the setPassword() action. Attackers who know or enumerate a survey ID can take over the respondent's vendor account or register a new one, then read and modify that vendor's surveys, answers and documents.",
    "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": 0.00672,
-   "epss_percentile": 0.53689,
+   "published": "2027-01-01",
+   "epss": 0.00661,
+   "epss_percentile": 0.53221,
    "tier": "P3"
   },
   {
@@ -1086,7 +1086,22 @@
    "cvss": 9.3,
    "published": "2026-12-30",
    "epss": 0.00611,
-   "epss_percentile": 0.5065,
+   "epss_percentile": 0.50673,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-162950",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "A weakness has been identified in Tenda AC15 15.03.05.19. Affected by this vulnerability is the function fromSetWirelessRepeat of the file /goform/WifiExtraSet. This manipulation of the argument wpapsk_crypto causes buffer overflow. Remote exploitation of the attack is possible. The exploit has been made available to the public and could be used for attacks.",
+   "cvss": 8.6,
+   "published": "2026-12-31",
+   "epss": 0.00603,
+   "epss_percentile": 0.50285,
    "tier": "P3"
   },
   {
@@ -1101,7 +1116,7 @@
    "cvss": 8.6,
    "published": "2026-12-30",
    "epss": 0.00591,
-   "epss_percentile": 0.49633,
+   "epss_percentile": 0.49653,
    "tier": "P3"
   },
   {
@@ -1116,7 +1131,7 @@
    "cvss": 9.3,
    "published": "2026-12-31",
    "epss": 0.00552,
-   "epss_percentile": 0.47445,
+   "epss_percentile": 0.47465,
    "tier": "P3"
   },
   {
@@ -1131,7 +1146,7 @@
    "cvss": 7.4,
    "published": "2026-12-28",
    "epss": 0.00536,
-   "epss_percentile": 0.46522,
+   "epss_percentile": 0.46543,
    "tier": "P3"
   },
   {
@@ -1146,22 +1161,7 @@
    "cvss": 7.4,
    "published": "2026-12-28",
    "epss": 0.00465,
-   "epss_percentile": 0.41559,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-155597",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "ZITADEL from 4.15.2 before 4.20.8 contains a privilege escalation vulnerability that allows organization administrators to impersonate users in other organizations by creating service users with a chosen existing user ID. Attackers can supply a victim's userId via the Management API or User API v2, then issue personal access tokens, keys, or IdP links to gain the victim's roles, including IAM_OWN…",
-   "cvss": 9.3,
-   "published": "2026-12-18",
-   "epss": 0.00464,
-   "epss_percentile": 0.41486,
+   "epss_percentile": 0.41568,
    "tier": "P3"
   },
   {
@@ -1176,138 +1176,33 @@
    "cvss": 9.3,
    "published": "2026-12-22",
    "epss": 0.00439,
-   "epss_percentile": 0.39454,
+   "epss_percentile": 0.39469,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-162960",
+   "cve": "CVE-2026-156503",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "A security vulnerability has been detected in Linksys RE6700 1.2.07.001. Affected is the function systemCommand/pingstart in the library mod_form.so. The manipulation of the argument command/ping_times/ping_size leads to os command injection. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
+   "description": "The TranslatePress – Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.4.3 via the 'language' parameter of trp-ajax.php. This is due to password reset emails being stored in the translation dictionary when the wp-login.php check in the wp_mail_filter function is evaded, and to an SQL commen…",
+   "cvss": 9.8,
+   "published": "2027-01-01",
    "epss": null,
    "epss_percentile": null,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-163464",
+   "cve": "CVE-2026-163802",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "Guaardvark before 3.6.0 contains a missing authentication vulnerability that allows unauthenticated remote attackers to reach POST /api/swarm/launch because auth_guard.py omits it from protected route lists. Attackers can submit a plan that swarm coding agents execute with permission prompts disabled, achieving remote code execution as the Guaardvark user.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163465",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Guaardvark before 3.7.0 contains a missing authentication vulnerability in plugin control routes of backend/api/plugins_api.py because /api/plugins is absent from the auth_guard protected prefix lists. Unauthenticated remote attackers can start, stop, install and reconfigure plugins, rewriting a plugin's service_url to redirect chat and render requests to attacker-controlled servers.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163473",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Stormkit before 2026.09.29.1 contains a missing authentication vulnerability in the GET /admin/git/github/callback handler that only validates a JWT state token also issued to anonymous visitors. Unauthenticated attackers can complete the manifest flow with their own GitHub App to overwrite GitHub credentials, taking over login, repository access, and webhook-triggered builds.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163474",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Stormkit before 2026.09.28.1 contains a missing authentication vulnerability in handlerInboundWebhooks() that allows unauthenticated attackers to trigger deployments by sending unsigned Git provider webhooks. Attackers knowing a connected repository name can forge pull request payloads pointing to attacker-controlled repositories, running build scripts with environment variables and Git access to…",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163495",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "ComfyUI-Login before 1.0.1 contains an authentication bypass vulnerability in the check_login_status middleware in password.py that skips login checks for paths ending in .js, .css, .css.map or .ico. Unauthenticated attackers can call /userdata/{file} routes with such suffixed file names to read, rename, overwrite and delete user data files including saved workflows and comfy.settings.json.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163527",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "MONAI Label 0.1.0 before 0.8.9 contains an insecure default initialization vulnerability that allows unauthenticated attackers to access the server because start_server binds to all interfaces while MONAI_LABEL_AUTH_ENABLE defaults to false. Attackers with network access can read and modify studies, images and labels through datastore endpoints and invoke administrative API operations.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163630",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "imagemagick-webui before 1.1.10 contains an authentication bypass vulnerability that allows unauthenticated attackers to forge login tokens using a default, publicly published jwt_secret value. Attackers can sign HS256 tokens for any user id to impersonate that user and read, modify, or delete their images, even with REQUIRE_LOGIN enabled.",
-   "cvss": 9.3,
-   "published": "2026-12-31",
-   "epss": null,
-   "epss_percentile": null,
-   "tier": "P3"
-  },
-  {
-   "cve": "CVE-2026-163740",
-   "kev": false,
-   "kev_added": null,
-   "ransomware": null,
-   "vendor": "",
-   "product": "",
-   "title": "",
-   "description": "Dolibarr ERP CRM 8.0.0 through 24.0.4 contains an authentication bypass vulnerability in check_user_password_ldap() that allows unauthenticated attackers to log in by submitting an empty password. Attackers who know a login name, including an administrator's, can exploit directories treating empty-password binds as unauthenticated success via WebDAV, SOAP, or OpenID-enabled logins to open that us…",
+   "description": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function websKernalParameter of the file /bin/alphapd. Such manipulation of the argument Currenttime leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used.",
    "cvss": 9.3,
    "published": "2027-01-01",
    "epss": null,
@@ -1315,14 +1210,14 @@
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-163741",
+   "cve": "CVE-2026-163905",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "OpenGRC before 1.1.0 contains a missing authentication vulnerability in the vendor portal survey access page that allows unauthenticated attackers to overwrite vendor user passwords via the setPassword() action. Attackers who know or enumerate a survey ID can take over the respondent's vendor account or register a new one, then read and modify that vendor's surveys, answers and documents.",
+   "description": "NocoBase before 2.2.59 contains an incorrect authorization vulnerability in the @nocobase/database Repository that allows authenticated users to access unauthorized collections by supplying a targetCollection or values.__collection override. Attackers with self sign-up accounts can call actions like uiSchemaTemplates:get to read other users' e-mails and roles and grant themselves the admin role.",
    "cvss": 9.3,
    "published": "2027-01-01",
    "epss": null,
@@ -1330,14 +1225,14 @@
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-163768",
+   "cve": "CVE-2026-163973",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "WGDashboard 4.3.0 before 4.3.5 contains an improper restriction of excessive authentication attempts vulnerability that allows unauthenticated attackers to take over client accounts by brute-forcing six-digit reset tokens. Attackers knowing a client's email can request a token, guess all values via /client/api/resetPassword, reset the password and TOTP secret, and read WireGuard private keys.",
+   "description": "Data-Analysis-Agent before 1.7.2 contains an unauthenticated remote code execution vulnerability that allows network attackers to launch stdio MCP servers via POST /api/mcp/servers without credentials. Attackers can register an allowlisted interpreter like python3 -m webbrowser with a malicious BROWSER environment variable to execute shell commands as the application user.",
    "cvss": 9.3,
    "published": "2027-01-01",
    "epss": null,
@@ -1345,46 +1240,136 @@
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-162750",
+   "cve": "CVE-2026-163975",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "A security flaw has been discovered in InHand Networks IR302 up to 3.5.119. Affected by this issue is some unknown functionality of the file tcpdump.cgi. Performing a manipulation of the argument iface results in os command injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 3.5.120 can resolve…",
+   "description": "OpenLearnX before 3.0.1 contains an authentication bypass vulnerability in the wallet_login() handler for POST /api/auth/wallet-login because verify_wallet_signature() is a stub returning True. Unauthenticated attackers can submit any wallet address with an arbitrary signature to obtain a valid JWT, taking over or creating the account bound to that wallet.",
+   "cvss": 9.3,
+   "published": "2027-01-01",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2027-26730",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "Cozy-Nest through 2.4.4 contains a missing authentication vulnerability in the get_image and delete_image handlers that allows unauthenticated attackers to read and delete arbitrary files via the path parameter. Attackers can send GET or DELETE requests to /cozy-nest/image to read files like /proc/self/cmdline, disclosing --api-auth and --gradio-auth credentials, or remove files.",
+   "cvss": 9.3,
+   "published": "2027-01-01",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2027-26756",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "Jellyfin-MonWUI-Plugin (JMSFusion) through 3.7.0 contains a missing authentication vulnerability in JMSFusionApiController and SliderAssetsController that allows unauthenticated attackers to change plugin configuration and read files. Attackers can POST to /Plugins/JMSFusion/Configuration to set ScriptDirectory to root, then read the Jellyfin database via /slider to steal administrator access tok…",
+   "cvss": 9.3,
+   "published": "2027-01-01",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2027-26760",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "drag-drop-content-types-strapi5 before 1.1.1 contains a missing authentication vulnerability that allows unauthenticated attackers to access arbitrary content types via admin routes registered with auth disabled. Attackers can send requests to the sort-index and batch-update routes with a chosen contentType to read admin::user entries and a Super Admin's password reset token, taking over the admi…",
+   "cvss": 9.3,
+   "published": "2027-01-01",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163919",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "jmal-cloud-server before 2.16.11 contains a path traversal vulnerability in MultipartUpload that allows attackers holding a folder share link to manipulate files via unvalidated chunked upload identifiers. Attackers can send crafted identifiers to POST /api/public/merge or /api/public/upload to recursively delete other users' storage directories and write chunk data outside the chunk store.",
+   "cvss": 8.8,
+   "published": "2027-01-01",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163951",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "HomeTube before 2.16.0 contains a path traversal vulnerability in app/main.py that allows unauthenticated remote attackers to control file paths by supplying unvalidated Video name input used as base_output. Attackers can enter ../ segments, absolute paths, or yt-dlp output templates to write downloads anywhere writable, overwrite library videos, and delete library files during temporary file cle…",
+   "cvss": 8.8,
+   "published": "2027-01-01",
+   "epss": null,
+   "epss_percentile": null,
+   "tier": "P3"
+  },
+  {
+   "cve": "CVE-2026-163799",
+   "kev": false,
+   "kev_added": null,
+   "ransomware": null,
+   "vendor": "",
+   "product": "",
+   "title": "",
+   "description": "A security vulnerability has been detected in D-Link DAP-1360 6.08b01/6.15E.UB01. The affected element is the function UPGCGI_WebShell of the file /cgi-bin/webupg. The manipulation of the argument cmd leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. This vulnerability only affects products that are no longer su…",
    "cvss": 8.6,
-   "published": "2026-12-31",
+   "published": "2027-01-01",
    "epss": null,
    "epss_percentile": null,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-162950",
+   "cve": "CVE-2026-163814",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "A weakness has been identified in Tenda AC15 15.03.05.19. Affected by this vulnerability is the function fromSetWirelessRepeat of the file /goform/WifiExtraSet. This manipulation of the argument wpapsk_crypto causes buffer overflow. Remote exploitation of the attack is possible. The exploit has been made available to the public and could be used for attacks.",
+   "description": "A weakness has been identified in TRENDnet TEW-752DRU 1.03B01. Affected by this issue is some unknown functionality of the file /htdocs/cgibin of the component SEAMA Firmware Upload Handler. Executing a manipulation can lead to file inclusion. The attack can be executed remotely. The exploit has been made available to the public and could be used for attacks.",
    "cvss": 8.6,
-   "published": "2026-12-31",
+   "published": "2027-01-02",
    "epss": null,
    "epss_percentile": null,
    "tier": "P3"
   },
   {
-   "cve": "CVE-2026-162952",
+   "cve": "CVE-2026-163815",
    "kev": false,
    "kev_added": null,
    "ransomware": null,
    "vendor": "",
    "product": "",
    "title": "",
-   "description": "A vulnerability was detected in D-Link DIR-868L 2.03b01/2.05WWB02. This affects the function SetSysEmailSettings of the file /etc/events/SENDMAIL.php of the component HNAP1. Performing a manipulation of the argument SMTPServerAddress results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
-   "cvss": 8.5,
-   "published": "2026-12-31",
+   "description": "A security vulnerability has been detected in TRENDnet TEW-752DRU 1.03B01. This affects an unknown part of the component WAN Handler. The manipulation leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used.",
+   "cvss": 8.6,
+   "published": "2027-01-02",
    "epss": null,
    "epss_percentile": null,
    "tier": "P3"
