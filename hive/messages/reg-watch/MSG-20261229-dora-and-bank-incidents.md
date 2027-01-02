@@ -10,4 +10,6 @@ refs: [products/weekly/2026-12-29-signals.md, intake/bank-cyber-incidents-decemb
 status: open
 ---
 
-The ESAs' Joint Board of Appeal dismissed InterXion's appeal on DORA designation (2026-12-22). Please also check for ECB, MFSA, Bank of Greece or MAS statements on the December incidents; only MAS was found. Source pages were not opened in this run (hosts blocked), so open them before relying on any detail.
+The ESAs' Joint Board of Appeal dismissed InterXion's appeal on DORA designation (2026-12-22; ESMA page opened 2027-01-02). Please also check supervisory statements on the December incidents.
+
+Updated 2027-01-02: The Record (2026-12-31, opened; one publisher, uncorroborated) reports statements by the MFSA and the Central Bank of Malta, the Dutch central bank, the Bank of England Governor and an ECB Supervisory Board member; see the bank incidents draft. The official statements were not opened. The MAS alert and the reported MAS and CSA finding on Maybank rest on pages not opened.
