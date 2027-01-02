@@ -6,7 +6,10 @@ name: collect-feeds
 
 on:
   schedule:
-    - cron: "23 5 * * *" # daily 05:23 UTC, ahead of the Monday forager run (06:37 Lisbon)
+    # GitHub starts these hours late (6 to 9 hours in December 2026). The evening run is the one
+    # that is ready before the Monday forager run (06:37 Lisbon); the other refreshes the day.
+    - cron: "47 17 * * *"
+    - cron: "23 5 * * *"
   workflow_dispatch:
   pull_request:
     branches: [main]
@@ -45,9 +48,27 @@ jobs:
       - name: Unit tests of the collector (offline)
         run: python -m unittest tests.test_collect_feeds -v
 
-      # No secrets: every feed is public. Two NVD calls a day fit the keyless rate limit.
+      # Press feeds list only their last few days, so the new snapshot builds on the last one.
+      # A failed fetch stops the job: publishing without it would drop the items carried so far.
+      - name: Fetch the previous snapshot
+        run: |
+          set -euo pipefail
+          status=0
+          git ls-remote --exit-code origin refs/heads/feeds > /dev/null || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "No feeds branch yet: nothing to carry forward."
+            exit 0
+          fi
+          [ "$status" -eq 0 ]
+          git fetch --quiet --depth=1 origin feeds
+          git show FETCH_HEAD:signals.json > "$RUNNER_TEMP/previous.json"
+
+      # No secrets: every feed is public. Four NVD calls a day fit the keyless rate limit.
       - name: Collect the feeds
-        run: python scripts/collect_feeds.py --out "$RUNNER_TEMP/feeds"
+        run: |
+          args=(--out "$RUNNER_TEMP/feeds")
+          if [ -f "$RUNNER_TEMP/previous.json" ]; then args+=(--previous "$RUNNER_TEMP/previous.json"); fi
+          python scripts/collect_feeds.py "${args[@]}"
 
       - name: Job summary
         run: head -c 60000 "$RUNNER_TEMP/feeds/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"

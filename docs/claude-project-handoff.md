@@ -59,7 +59,7 @@ Go to **claude.ai › Customize** (skills and plugins) and make sure these are e
 | `q01-q15-coverage-check` | sector-analyst, architect |
 | `deep-research` | rfi-investigator |
 
-The 5 hive skills (`hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`, `arbiter-adversarial-review`) and the 14 bee profiles load from the repository; you don't enable them. The registry also names 7 skills that don't exist yet (`forager-intake`, `vuln-sentinel`, `actor-campaign-tracker`, `third-party-watch`, `reg-watch`, `challenger-2lod`, `curator`). For the pilot, each bee's profile in `.claude/agents/` covers them.
+The 6 hive skills (`hive-protocol`, `forager-intake`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`, `arbiter-adversarial-review`) and the 14 bee profiles load from the repository; you don't enable them. The registry also names 6 skills that don't exist yet (`vuln-sentinel`, `actor-campaign-tracker`, `third-party-watch`, `reg-watch`, `challenger-2lod`, `curator`). For the pilot, each bee's profile in `.claude/agents/` covers them.
 
 ### Step 2: Create the project
 
@@ -253,7 +253,7 @@ Remember these standing decisions for this project:
 ```text
 Orientation check. Read only: create nothing, open no branch or pull request.
 1. Read the constitution, hive/registry.yaml, hive/schedule.md, hive/decisions/, knowledge/INDEX.md and the latest feeds snapshot (git fetch --depth=1 origin feeds, then git show origin/feeds:SUMMARY.md).
-2. Confirm you can see: main on the repository, the 14 bee profiles in .claude/agents/, the 5 hive skills in .claude/skills/, and the account skills the registry names.
+2. Confirm you can see: main on the repository, the 14 bee profiles in .claude/agents/, the 6 hive skills in .claude/skills/, and the account skills the registry names.
 3. Under law 9, list every blocker (GitHub access, network domains, skills, anything else) and what would unblock each.
 4. Summarise the hive's current state and the first task of each of the three pilot bees: forager, guard with architect and arbiter, monthly producer.
 ```
@@ -283,7 +283,7 @@ Pull requests #8 and #10 are forager runs that never got a review. For each one,
 | `CLAUDE.md` (graphify rules; bees skip them in the cloud) | `.claude/settings.json` (permission rules, hooks, `env`) |
 | `.claude/rules/hive-constitution.md` | `.mcp.json` (the repository has none) |
 | `.claude/agents/*.md` (14 bee profiles) | Path-specific rules |
-| `.claude/skills/*/SKILL.md` (5 hive skills) | The local graphify tool |
+| `.claude/skills/*/SKILL.md` (6 hive skills) | The local graphify tool |
 | Project instructions (Block B), project memory (`MEMORY.md`) | Your local Claude memory and local plugins |
 
 ---
@@ -317,7 +317,7 @@ Pull requests #8 and #10 are forager runs that never got a review. For each one,
 
 ## 7. Known gaps to fix by pull request (human-only paths)
 
-1. **Feed timing:** GitHub runs the 05:23 UTC snapshot hours late, so the Monday 06:37 forager reads Sunday's. Either accept a snapshot that is a day old or move the forager to Monday evening in `hive/schedule.md`.
+1. **Feed timing (addressed 2026-12-30):** GitHub ran the 05:23 UTC snapshot hours late, so the Monday 06:37 forager read Sunday's. A second collection at 17:47 UTC now finishes overnight. Check on the first Monday that the snapshot is from Sunday evening or later.
 2. **7 domain skills** named in the registry don't exist yet (step 1). Build them during the pilot.
 
 ---

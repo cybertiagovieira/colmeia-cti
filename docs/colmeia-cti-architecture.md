@@ -144,7 +144,7 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 | `queen-dispatch`: triage, decomposition, dispatch and synthesis | In the kit | Queen |
 | `guard-fact-validation`: sources, corroboration, Admiralty, injection | In the kit | Guard |
 | `architect-structure-validation`: schemas, templates, duplicates | In the kit | Architect |
-| `forager-intake`: collection, normalisation, de-duplication | To build | Forager |
+| `forager-intake`: collection, normalisation, de-duplication | Built | Forager |
 | `vuln-sentinel`: KEV, EPSS, vendor advisories | To build | Vulnerability sentinel |
 | `actor-campaign-tracker`: profiles, ATT&CK, alerts | To build | Actor tracker |
 | `third-party-watch`: adverse news and ratings | To build | Third-party watch |
