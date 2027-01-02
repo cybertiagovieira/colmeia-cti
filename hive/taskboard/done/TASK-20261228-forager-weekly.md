@@ -27,4 +27,4 @@ Correction run 2026-12-29-forager-002: the digest's pages and Field Effect were 
 
 ## Notes for the next bee
 
-Favo is empty, so all drafts are `new`. After the guard and architect verdicts both drafts are `material` with more than one publisher. Still single-source: the DEUTZ start time, scale, revisions, framework assessment and description of a hosting-service breach (Microsoft), DEUTZ's statements (relayed by Blackpoint), and the Storm-3429 name (Microsoft).
+Favo is empty, so all drafts are `new`. After the guard and architect verdicts both drafts are `material` with more than one publisher. Still single-source: the DEUTZ start time, scale, revisions, framework assessment and description of a hosting-service breach (Microsoft), DEUTZ's statements (relayed by Blackpoint), Ivanti's own account of the exposure (Ivanti), and the Storm-3429 name and tenant-activity detail (Microsoft).
