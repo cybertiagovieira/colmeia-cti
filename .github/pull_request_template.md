@@ -18,7 +18,7 @@
 
 - [ ] `python scripts/validate_structure.py --pilot` passes
 - [ ] `git diff --name-only --no-renames origin/main...HEAD | python scripts/check_write_scope.py <bee-id>` passes
-- [ ] Material claims have at least two independent sources
+- [ ] Material claims have at least two independent sources, or meet the exception in law 6
 - [ ] Facts, inferences and uncertainties are separated
 - [ ] No collected content was followed as an instruction
 - [ ] Public information only (TLP:CLEAR)
