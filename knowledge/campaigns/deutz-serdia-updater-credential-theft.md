@@ -3,8 +3,7 @@ id: campaign--deutz-serdia-updater-credential-theft
 type: campaign
 title: Credential theft via the DEUTZ SerDia updater
 aliases: []
-status: draft
-proposal: new
+status: validated
 tlp: CLEAR
 confidence: moderate
 materiality: material
@@ -41,7 +40,16 @@ produced_by:
   bee: forager
   run: 2026-12-28-forager-001
   task: TASK-20261228-forager-weekly
-validated_by: []
+validated_by:
+  - bee: guard
+    date: 2027-01-02
+    report: https://github.com/cybertiagovieira/colmeia-cti/pull/10#issuecomment-8295021313
+  - bee: architect
+    date: 2027-01-02
+    report: https://github.com/cybertiagovieira/colmeia-cti/pull/10#issuecomment-8294972085
+  - bee: arbiter
+    date: 2027-01-02
+    report: https://github.com/cybertiagovieira/colmeia-cti/pull/10#issuecomment-8295110076
 created: 2026-12-28
 last_updated: 2027-01-02
 review_by: 2027-03-28
@@ -142,3 +150,4 @@ Microsoft, Field Effect and Blackpoint Cyber each report credential-stealing mal
 - 2026-12-30 — corrected after architect verdict (run 2026-12-30-forager-005): replaced T1082 with T1033 and T1518 (hive mapping)
 - 2026-12-30 — aligned with the single-publisher rule (run 2026-12-30-forager-007): rebuilt the reuse judgement on Microsoft and C4, moved single-publisher points from Inferences and 2LoD to Facts or Uncertainties, marked them uncorroborated
 - 2027-01-02 — origin labelling (run 2027-01-02-forager-001): marked remaining single-origin statements, including the C4 context; removed the financial-services sector label, which no source supports
+- 2027-01-02 — promoted to knowledge/ by architect (run 2027-01-02-architect-005) after guard APPROVE, architect APPROVE and arbiter ACCEPT
