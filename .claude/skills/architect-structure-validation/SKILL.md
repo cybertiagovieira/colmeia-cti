@@ -7,6 +7,8 @@ description: Structural validation and promotion by the Colmeia CTI architect be
 
 ## A. Review a bee pull request
 
+**Pull requests from the engineer** (head branch `bee/engineer/...`): run step 1, then your part of `hive-change-review` in place of steps 2–4. They hold no drafts, so there is nothing to promote.
+
 1. Run the deterministic checks (bee id from the head branch `bee/<bee-id>/...`):
    ```bash
    python scripts/validate_structure.py --pilot --json

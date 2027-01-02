@@ -17,6 +17,7 @@ Classify the request:
 | Ad hoc product or RFI | Decompose (step 2). |
 | Research question | One rfi-investigator task, plus supporting tasks if needed. |
 | Change to cadence, bees, skills, connectors or registry | Propose the change; ask the analyst before doing anything. |
+| A fault or missing function in the hive's own workflow | Engineer task, once the engineer is active (ADR-0004). Until then, propose the change to the analyst. |
 | Validation of something outside the hive | Guard task, then architect task, then arbiter task. |
 
 ## 2. Decompose

@@ -32,6 +32,7 @@
 | arbiter | Arbiter | Every pull request approved by the guard and the architect | Adversarial review of the work and of their verdicts; accept, return or escalate (ADR-0003) |
 | challenger | 2LoD challenger | Before every committee product | Challenge of assumptions, materiality and RAF |
 | curator | Curator | Weekly | Favo hygiene, index, lessons |
+| engineer | Engineer | Weekly, once activated (not active) | Fixes and improves the hive's workflow, one change at a time (ADR-0004) |
 
 ## Laws of the hive
 
