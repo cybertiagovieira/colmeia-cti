@@ -27,7 +27,7 @@ Run: <YYYY-MM-DD>-architect-<NNN>
 
 Changes required: <numbered list, or none>
 ```
-6. **Hand over to the arbiter.** Run `scripts/verdict_gate.py` as in step 1 of `arbiter-adversarial-review`. If it says `READY`, add the label `verdicts-ready` to the pull request, which starts the arbiter. If it says `WAIT`, the guard adds it when it finishes.
+6. **Hand over to the arbiter.** Run `scripts/verdict_gate.py` as in step 1 of `arbiter-adversarial-review`. If it says `READY`, the arbiter can start: the validation run does that (`hive/schedule.md`). Never start it, or tell it what you concluded, yourself.
 
 **Updated branch.** If a new commit only merges `main` into the branch, the gate still counts your earlier verdict: when it reports one for you on this head, stop without reviewing again.
 
