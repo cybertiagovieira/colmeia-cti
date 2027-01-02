@@ -1,8 +1,12 @@
 """Tests for the Colmeia CTI structural validators (synthetic fixtures only)."""
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
+import io
+import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -148,6 +152,98 @@ class WriteScopeTests(unittest.TestCase):
             else:
                 owned.add("*" + pattern)
         self.assertEqual(owned, set(check_write_scope.HUMAN_ONLY))
+
+
+class EngineerExceptionTests(unittest.TestCase):
+    """ADR-0004: the engineer may change a few machinery files, and nothing that judges it."""
+
+    EXCEPTED = check_write_scope.MACHINERY_EXCEPTIONS["engineer"]
+    PROFILE = "---\nname: forager\ndescription: d\nmodel: sonnet\nskills:\n  - hive-protocol\n---\n\n# Forager\n"
+
+    def setUp(self):
+        self.scopes = check_write_scope.load_scopes(HERE.parent / "hive" / "registry.yaml")
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+
+    def run_gate(self, path, text=None, bee="engineer"):
+        """Exit code of the real command, as CI calls it, on one changed file."""
+        if text is not None:
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text(text, encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            return check_write_scope.main([bee, path, "--root", str(self.root)])
+
+    def test_only_the_engineer_has_an_exception(self):
+        self.assertEqual(set(check_write_scope.MACHINERY_EXCEPTIONS), {"engineer"})
+        self.assertEqual(self.run_gate(".claude/agents/forager.md", self.PROFILE), 0)
+        self.assertEqual(self.run_gate(".claude/agents/forager.md", self.PROFILE, bee="forager"), 1)
+
+    def test_nothing_that_judges_the_engineer_is_excepted(self):
+        closed = [
+            "CLAUDE.md", "SECURITY.md", "requirements.txt", "hive/registry.yaml", "hive/schedule.md",
+            "hive/project-instructions.md", "hive/decisions/lessons.md", "schemas/task.schema.json",
+            ".claude/settings.json", ".claude/rules/hive-constitution.md", ".claude/hooks/x.sh",
+            ".claude/skills/hive-protocol/SKILL.md", ".claude/skills/queen-dispatch/SKILL.md",
+            ".claude/skills/hive-improvement/SKILL.md", ".claude/skills/hive-change-review/SKILL.md",
+            ".claude/skills/guard-fact-validation/SKILL.md", ".claude/skills/forager-intake/run.sh",
+            ".claude/skills/architect-structure-validation/SKILL.md",
+            ".claude/skills/arbiter-adversarial-review/SKILL.md", ".github/workflows/validate.yml",
+            "scripts/check_write_scope.py", "scripts/verdict_gate.py", "scripts/validate_structure.py",
+            "scripts/build_index.py", "scripts/hive_safety.py", "scripts/new.py", "tests/test_validators.py",
+            "tests/test_verdict_gate.py", "intake/x.md", "knowledge/actors/x.md", "validation/source-registry.yaml",
+        ]
+        closed += [f".claude/agents/{b}.md" for b in
+                   ("engineer", "queen", "guard", "architect", "arbiter", "challenger", "curator")]
+        for path in closed:
+            with self.subTest(path=path):
+                self.assertEqual(self.run_gate(path, self.PROFILE), 1)
+
+    def test_excepted_paths_are_exact_and_profiles_are_workers(self):
+        registry = check_write_scope.yaml.safe_load((HERE.parent / "hive" / "registry.yaml").read_text(encoding="utf-8"))
+        workers = {b["id"] for b in registry["bees"] if b["caste"] == "worker"}
+        profiles = {Path(p).stem for p in self.EXCEPTED if p.startswith(".claude/agents/")}
+        self.assertEqual(profiles, workers)
+        self.assertEqual([p for p in self.EXCEPTED if set(p) & set("*?[")], [])
+
+    def test_proposals_are_allowed(self):
+        self.assertEqual(self.run_gate("hive/decisions/ADR-0005-x.md", "x"), 0)
+
+    def test_deletion_and_links_are_refused(self):
+        self.assertEqual(self.run_gate("tests/test_collect_feeds.py"), 1)
+        (self.root / "scripts").mkdir()
+        (self.root / "other.py").write_text("", encoding="utf-8")
+        try:
+            (self.root / "scripts" / "collect_feeds.py").symlink_to(self.root / "other.py")
+        except OSError:
+            self.skipTest("links need a privilege on this system")
+        self.assertEqual(self.run_gate("scripts/collect_feeds.py"), 1)
+
+    def test_a_profile_may_instruct_but_not_gain_powers(self):
+        path = ".claude/agents/forager.md"
+        bad = {
+            "hooks": self.PROFILE.replace("model:", "hooks: {}\nmodel:"),
+            "permission mode": self.PROFILE.replace("model:", "permissionMode: bypassPermissions\nmodel:"),
+            "windows line ends": self.PROFILE.replace("model:", "tools: Bash\nmodel:").replace("\n", "\r\n"),
+            "inline command": self.PROFILE + "Today: !`date`\n",
+            "fenced command": self.PROFILE + "```!\ndate\n```\n",
+            "no front-matter": "# Forager\n",
+            "broken front-matter": "---\nname: [\n---\n",
+        }
+        for name, text in bad.items():
+            with self.subTest(case=name):
+                self.assertEqual(self.run_gate(path, text), 1)
+
+    def test_current_worker_files_pass(self):
+        files = [p for p in self.EXCEPTED if (HERE.parent / p).is_file()]
+        self.assertEqual(check_write_scope.check_exceptions("engineer", files, HERE.parent), [])
+
+    def test_every_bee_has_a_profile_and_hive_skills_exist(self):
+        profiles = {p.stem for p in (HERE.parent / ".claude" / "agents").glob("*.md")}
+        self.assertEqual(profiles, set(self.scopes))
+        text = (HERE.parent / ".claude" / "agents" / "engineer.md").read_text(encoding="utf-8")
+        for skill in re.findall(r"^  - (.+)$", text, re.MULTILINE):
+            self.assertTrue((HERE.parent / ".claude" / "skills" / skill / "SKILL.md").is_file(), skill)
 
 
 if __name__ == "__main__":

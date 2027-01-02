@@ -54,7 +54,7 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 
 ## Bee catalogue
 
-**The hive has a queen, 8 workers and 5 control bees; six of them start from skills or code that already exist.** Each bee is a profile in `.claude/agents/` that wraps a domain skill in the common protocol.
+**The hive has a queen, 8 workers and 6 control bees; six of them start from skills or code that already exist.** Each bee is a profile in `.claude/agents/` that wraps a domain skill in the common protocol.
 
 | Bee | Description | Value proposition | Audience | Frequency | Existing base |
 | --- | --- | --- | --- | --- | --- |
@@ -72,6 +72,7 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [scheduled
 | **Arbiter** · `arbiter` | Tries to refute the work and the guard's and architect's verdicts, then decides: accept, return or escalate | The hive catches its own mistakes | Internal | Every pull request both approved | Kit skill `arbiter-adversarial-review`; ADR-0003 |
 | **2LoD challenger** · `challenger` | Challenges assumptions, materiality and alignment with the RAF | Conclusions that hold up in committee | 2LoD analyst | Before every committee product | New |
 | **Curator** · `curator` | De-duplicates, ages indicators, maintains the index and memory | The favo does not rot | Internal | Weekly | New |
+| **Engineer** · `engineer` | Watches runs, verdicts, pull requests and branches; fixes or improves one thing at a time by pull request | The hive's own faults are found by the hive | Internal, 2LoD analyst | Weekly, once activated | Kit skills `hive-improvement` and `hive-change-review`; ADR-0004 |
 
 ## Hive protocol
 

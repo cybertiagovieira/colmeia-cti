@@ -15,12 +15,13 @@ Create each scheduled task inside the hive project, so it runs as a thread with 
 | actor-tracker | Weekly, Wednesday 07:23; alerts on event | Schedule + API | `CRON_TZ=Europe/Lisbon 23 7 * * 3` | Actor and campaign watch; alert from fire payload |
 | third-party-watch | Weekly, Thursday 07:11; screening on request | Schedule + API | `CRON_TZ=Europe/Lisbon 11 7 * * 4` | Third-party watch; screening from fire payload |
 | curator | Weekly, Saturday 09:41 | Schedule | `CRON_TZ=Europe/Lisbon 41 9 * * 6` | Hygiene, index, lessons |
+| engineer | **Not active** (ADR-0004). Proposed: weekly, Friday 07:43 | Schedule, to be created only after the first full cycle and with the analyst's approval | `CRON_TZ=Europe/Lisbon 43 7 * * 5` | Review of the week's runs, verdicts, pull requests and branches; at most one change |
 | monthly-producer | Monthly, day 3 at 07:17, covering the prior calendar month | Schedule | `CRON_TZ=Europe/Lisbon 17 7 3 * *` | AI, Cloud and Digital Assets briefings |
 | sector-analyst | Monthly, day 10 at 07:29; on request | Schedule + API | `CRON_TZ=Europe/Lisbon 29 7 10 * *` | Next sector in the queue; sector from fire payload |
 | guard | Every bee pull request | Validation run `colmeia-validar-pr`, first | `CRON_TZ=Europe/Lisbon 22 9 * * 1-5` | Factual verdict as PR comment |
 | architect | Every bee pull request | Validation run, second | Same run | Structural verdict as PR comment |
 | arbiter | Every bee pull request approved by the guard and the architect | Validation run, last | Same run, only when `scripts/verdict_gate.py` says `READY` | Adversarial review and decision as PR comment |
-| architect (promotion) | After a bee pull request merges | GitHub `pull_request.closed` | Is merged `true`; head starts with `bee/` | Promotion PR; skip if head starts with `bee/architect/` or `bee/curator/` |
+| architect (promotion) | After a bee pull request merges | GitHub `pull_request.closed` | Is merged `true`; head starts with `bee/` | Promotion PR; skip if head starts with `bee/architect/`, `bee/curator/` or `bee/engineer/` |
 | rfi-investigator | On request | Project conversation + API | — | RFI from fire payload |
 | challenger | Before every committee product | Project conversation | — | Challenge verdict |
 

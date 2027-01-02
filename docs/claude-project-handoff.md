@@ -11,7 +11,7 @@
 | Hive concept | Project feature | Where it comes from |
 | --- | --- | --- |
 | Queen (coordinator) | The project conversation, with **Project coordinator** on | Project instructions (Block B) + `queen-dispatch` skill |
-| Bees (14) | Threads, one per task, each on branch `bee/<bee-id>/<task-id>` | `.claude/agents/*.md` + `hive-protocol` skill, loaded from the repo |
+| Bees (15, the engineer not active yet) | Threads, one per task, each on branch `bee/<bee-id>/<task-id>` | `.claude/agents/*.md` + `hive-protocol` skill, loaded from the repo |
 | Favo (shared knowledge) | The GitHub repository `cybertiagovieira/colmeia-cti` | Attached as the project's repository |
 | Constitution | Loaded at the start of every thread | `.claude/rules/hive-constitution.md` |
 | Standing decisions | Project memory (`MEMORY.md`) | Kickoff message 1 (section 4) |
@@ -294,13 +294,13 @@ Pull requests #8 and #10 are forager runs that never got a review. For each one,
 | --- | --- | --- |
 | `.claude/rules/hive-constitution.md` | The laws of the hive, loaded in every thread | Humans |
 | `hive/project-instructions.md` | Source of Block B | Humans |
-| `hive/registry.yaml` | 14 bees: role, cadence, skills, connectors, write scope | Humans |
+| `hive/registry.yaml` | 15 bees: role, cadence, skills, connectors, write scope | Humans |
 | `hive/schedule.md` | Cadences, cron, GitHub filters, network domains | Humans |
-| `.claude/agents/*.md` | Bee profiles: queen, forager, vuln-sentinel, actor-tracker, third-party-watch, monthly-producer, sector-analyst, reg-watch, rfi-investigator, guard, architect, arbiter, challenger, curator | Humans |
+| `.claude/agents/*.md` | Bee profiles: queen, forager, vuln-sentinel, actor-tracker, third-party-watch, monthly-producer, sector-analyst, reg-watch, rfi-investigator, guard, architect, arbiter, challenger, curator, engineer | Humans; the engineer may propose changes to worker profiles (ADR-0004) |
 | `.claude/skills/` | `hive-protocol`, `queen-dispatch`, `guard-fact-validation`, `architect-structure-validation`, `arbiter-adversarial-review` | Humans |
 | `hive/taskboard/{open,doing,done}/` | The blackboard: tasks | Queen creates; bees move their own |
 | `hive/messages/<bee-id>/` | Bee inboxes | Bees |
-| `hive/decisions/` | ADR-0001 (architecture), ADR-0002 (feeds branch), ADR-0003 (arbiter), `lessons.md` | Queen, curator |
+| `hive/decisions/` | ADR-0001 (architecture), ADR-0002 (feeds branch), ADR-0003 (arbiter), ADR-0004 (engineer), `lessons.md` | Queen, curator; the engineer adds ADRs |
 | `intake/` | Quarantine for drafts | Worker bees |
 | `knowledge/<type>/`, `knowledge/INDEX.md` | Canonical, validated knowledge (empty so far) | Architect, curator |
 | `products/{weekly,monthly,adhoc}/` | Audience products | Producing bee |

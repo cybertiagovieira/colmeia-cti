@@ -1,10 +1,11 @@
 # Colmeia CTI — bee registry
 # writes: glob patterns matched with fnmatch ("*" also matches "/").
-# Enforced in CI by scripts/check_write_scope.py. Human-only paths are refused for every bee.
+# Enforced in CI by scripts/check_write_scope.py. Human-only paths are refused for every bee;
+# the engineer's one exception (ADR-0004) is listed file by file in that script, not here.
 # Changing this file is a human decision (pull request merged by a person).
 
 version: "0.1"
-updated: "2026-12-29"
+updated: "2027-01-02"
 
 bees:
   - id: queen
@@ -174,3 +175,16 @@ bees:
     skills: [hive-protocol, curator]
     connectors: [github]
     writes: ["knowledge/*", "intake/*", "validation/reports/*", "hive/decisions/*", "hive/taskboard/*", "hive/messages/*"]
+
+  # Designed, not active: no scheduled task and no run before the first full cycle ends (ADR-0004).
+  - id: engineer
+    name: Engineer
+    caste: control
+    description: Watches how the hive works (runs, verdicts, pull requests, branches) and fixes or improves one thing at a time, by pull request.
+    value: The hive's own faults are found by the hive, not by the analyst.
+    audience: [internal, 2LoD analyst]
+    cadence: weekly, once activated
+    triggers: [schedule]
+    skills: [hive-improvement]
+    connectors: [github]
+    writes: ["hive/decisions/ADR-*", "hive/taskboard/*", "hive/messages/*"]

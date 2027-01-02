@@ -1,6 +1,6 @@
 # Colmeia CTI — pilot starter kit
 
-A kit for setting up the test version of the Cyber Threat Intelligence hive: a **favo** (shared knowledge in structured, versioned folders), a **queen** (coordination) and **13 specialised bees** that read before they produce and only write to canonical knowledge after validation.
+A kit for setting up the test version of the Cyber Threat Intelligence hive: a **favo** (shared knowledge in structured, versioned folders), a **queen** (coordination) and **14 specialised bees** that read before they produce and only write to canonical knowledge after validation.
 
 Architecture document: [Colmeia CTI — Reference architecture and pilot](https://claude.ai/artifact/88hNV4tcnMfLHsHgERX7z5) (copy in `docs/colmeia-cti-architecture.md`). Context of the conversation that started this project: `docs/conversation-context.md`.
 
@@ -12,7 +12,7 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | --- | --- |
 | `.claude/rules/hive-constitution.md` | Hive constitution: the laws every bee follows; Claude Code loads it automatically in every session |
 | `hive/project-instructions.md` | The queen's instructions, to paste into the project (Projects, beta) |
-| `hive/registry.yaml` | Registry of the 14 bees: role, cadence, skills, connectors and the folders they may write to |
+| `hive/registry.yaml` | Registry of the 15 bees: role, cadence, skills, connectors and the folders they may write to |
 | `hive/schedule.md` | Cadences, triggers (calendar, GitHub, API) and network domains |
 | `hive/taskboard/` | Taskboard: `open/`, `doing/`, `done/` |
 | `hive/messages/` | Each bee's inbox |
@@ -25,8 +25,8 @@ Architecture document: [Colmeia CTI — Reference architecture and pilot](https:
 | `scripts/` | Structural validator, write-scope check, verdict gate (`verdict_gate.py`), knowledge index builder (`build_index.py`), shared safety screens (`hive_safety.py`) and the free OSINT feed collector (`collect_feeds.py`, feed list in `feeds.yaml`) |
 | `tests/` | Validator and collector tests, with synthetic data (no network) |
 | `SECURITY.md` | How to report a vulnerability, and the controls that protect the hive |
-| `.claude/agents/` | Profiles of the 14 bees |
-| `.claude/skills/` | 5 base skills: common protocol, queen dispatch, factual validation, structural validation, adversarial review |
+| `.claude/agents/` | Profiles of the 15 bees (the engineer is designed but not active: ADR-0004) |
+| `.claude/skills/` | Base skills: common protocol, queen dispatch, factual validation, structural validation, adversarial review, hive improvement (`hive-improvement`) and review of hive changes (`hive-change-review`) |
 | `.github/` | Pull request template, the `validate` check on every PR, the daily `collect-feeds` workflow, Dependabot, and CODEOWNERS for human-only paths |
 | `docs/` | Architecture document, diagram, project reference and conversation context |
 
@@ -64,7 +64,7 @@ The cloud environment can block news and agency sites (the first forager run was
 - **Ransomware claims:** counts by group and country from ransomware.live (F6, unverified), without victim names.
 - **Safety:** every string is cleaned and screened for prompt injection, and flagged items are listed under *Suspicious items*.
 
-Bees read it without web access: `git fetch --depth=1 origin feeds && git show origin/feeds:SUMMARY.md`. To add a feed, add it to `scripts/feeds.yaml` in a pull request (human-only). Run the workflow by hand from the Actions tab (*collect-feeds → Run workflow*) once it is on `main`.
+Bees read it without web access: `git fetch --depth=1 origin feeds && git show origin/feeds:SUMMARY.md`. To add a feed, add it to `scripts/feeds.yaml` in a pull request (human-only, or the engineer once active). Run the workflow by hand from the Actions tab (*collect-feeds → Run workflow*) once it is on `main`.
 
 ## Validate locally
 
@@ -83,5 +83,5 @@ python scripts/collect_feeds.py --out /tmp/feeds          # a live snapshot, as 
 - The repository is public: tasks, lessons, products and the questions the hive asks are visible to anyone. Nothing that reveals the bank's interests goes in.
 - No internal bank data: counterparty, supplier or intelligence-requirement lists reveal exposures and stay out of the pilot.
 - Keys and secrets never go in the repository.
-- Bees never change `CLAUDE.md`, `.claude/`, `schemas/`, `scripts/`, `tests/`, `.github/`, `docs/`, `hive/registry.yaml`, `hive/schedule.md`, any `README.md` or `TEMPLATE.md`: these are human-only paths (full list in `scripts/check_write_scope.py`), and the write-scope check fails if they try.
+- Bees never change `CLAUDE.md`, `.claude/`, `schemas/`, `scripts/`, `tests/`, `.github/`, `docs/`, `hive/registry.yaml`, `hive/schedule.md`, any `README.md` or `TEMPLATE.md`: these are human-only paths (full list in `scripts/check_write_scope.py`), and the write-scope check fails if they try. One exception: the engineer may propose changes to the worker profiles, worker skills and collection code listed in that script (ADR-0004).
 - The validator also refuses credentials, unexpected file types, future dates and knowledge objects without their body sections, and flags instruction-like text for the guard. See `SECURITY.md`.
