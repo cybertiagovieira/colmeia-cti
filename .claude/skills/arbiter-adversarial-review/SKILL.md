@@ -25,8 +25,6 @@ If the script says a page is full, fetch the next pages too and pass them all in
 - `WAIT`: a verdict is missing, or judges older content. Say which, and stop without a verdict.
 - `RETURN`: a validator did not approve. The work is already back with its producer; stop.
 
-Then remove the `verdicts-ready` label, so that the next approved commit can trigger you again.
-
 ## 2. Blind pass
 
 Do not open the guard's or the architect's comment yet.
